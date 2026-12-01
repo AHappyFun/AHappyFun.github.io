@@ -1,0 +1,2786 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-site-style="bento">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+<title>Loy-经济学入门（中）——企业、货币与政策 | 锅巴的Blogs</title>
+<link rel="canonical" href="https://loy.net.cn/2026/10/30/Loy-%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%85%A5%E9%97%A8%EF%BC%88%E4%B8%AD%EF%BC%89/">
+<meta name="description" content="个人技术博客">
+<meta name="keywords" content="经济">
+
+<link rel="alternate" href="/atom.xml" title="锅巴的Blogs" type="application/atom+xml">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script>
+  (function () {
+    var available = ['bento', 'knowledge'];
+    var saved = localStorage.getItem('site-style');
+    if (available.indexOf(saved) !== -1) {
+      document.documentElement.setAttribute('data-site-style', saved);
+    } else if (saved) {
+      localStorage.setItem('site-style', 'bento');
+    }
+  })();
+</script>
+
+<!-- Style -->
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="description" content="个人技术博客">
+<meta property="og:type" content="article">
+<meta property="og:title" content="锅巴的Blogs">
+<meta property="og:url" content="https://loy.net.cn/">
+<meta property="og:site_name" content="锅巴的Blogs">
+<meta property="og:description" content="个人技术博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-10-29T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-30T05:53:57.971Z">
+<meta property="article:author" content="锅巴">
+<meta property="article:tag" content="经济">
+<meta name="twitter:card" content="summary">
+
+  
+    <style id="cat-game-disabled">.cat-container,.cat-win-label{display:none!important}</style>
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body data-cat-game-enabled="false">
+  <a class="skip-link" href="#mainContent">跳到正文</a>
+  <header class="header">
+  <div class="container header__inner">
+    <a href="/" class="header__brand" aria-label="锅巴的Blogs首页">
+      <span class="header__logo">锅巴的Blogs</span>
+      <span class="header__edition">MAKE · WRITE · SHARE</span>
+      <span class="knowledge-status" aria-hidden="true"><i></i><i></i><i></i></span>
+    </a>
+
+    <div class="header__social">
+      
+        <a href="https://github.com/ahappyfun" target="_blank" rel="noopener" class="header__social-link" title="GitHub" aria-label="GitHub">
+          
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          
+        </a>
+      
+        <a href="https://www.zhihu.com/people/zai-tian-bian-wang-hai" target="_blank" rel="noopener" class="header__social-link" title="知乎" aria-label="知乎">
+          
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm-1.09 16.5H8.96l-.73.96-.72.96H6.54l.69-.96L8 16.5H6.36v-1.14h3.96v.6l.59.54zm1.83-.84h1.3l.34 2.28h-1.3l-.34-2.28zm3.33 0h1.3l.34 2.28h-1.3l-.34-2.28z"/></svg>
+          
+        </a>
+      
+        <a href="https://space.bilibili.com/267724734" target="_blank" rel="noopener" class="header__social-link" title="B站" aria-label="B站">
+          
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.562 3.76v7.36c-.038 1.51-.558 2.765-1.562 3.76-1.004.996-2.263 1.52-3.773 1.574H5.333c-1.51-.054-2.769-.578-3.773-1.574C.556 20.112.036 18.857 0 17.346v-7.36c.036-1.51.556-2.765 1.56-3.76 1.004-.996 2.263-1.52 3.773-1.574h.774l-1.174-1.12a1.154 1.154 0 01-.36-.853c0-.334.12-.628.36-.88.24-.252.535-.38.881-.38.347 0 .641.128.881.38L9.053 4.5h5.894l2.118-2.12c.24-.252.534-.38.881-.38.347 0 .641.128.881.38.24.252.36.546.36.88 0 .335-.12.629-.36.854l-1.174 1.12-.84.32zm-8.56 5.187c-.347 0-.641.128-.881.38-.24.252-.36.546-.36.88v5.333c0 .334.12.628.36.88.24.252.534.38.881.38.346 0 .64-.128.88-.38.24-.252.36-.546.36-.88v-5.333c0-.334-.12-.628-.36-.88-.24-.252-.534-.38-.88-.38zm5.894 0c-.347 0-.641.128-.881.38-.24.252-.36.546-.36.88v5.333c0 .334.12.628.36.88.24.252.534.38.881.38.346 0 .64-.128.88-.38.24-.252.36-.546.36-.88v-5.333c0-.334-.12-.628-.36-.88-.24-.252-.534-.38-.88-.38z"/></svg>
+          
+        </a>
+      
+    </div>
+
+    <nav class="header__nav" id="headerNav" aria-label="主导航">
+      
+        
+        <a href="/" class="header__link">首页</a>
+      
+        
+        <a href="/tags/" class="header__link">标签</a>
+      
+        
+        <a href="/search/" class="header__link">搜索</a>
+      
+        
+        <a href="/about/" class="header__link">关于</a>
+      
+    </nav>
+
+    <div class="header__actions">
+      
+        <label class="style-picker" for="stylePicker">
+          <span class="sr-only">选择网站设计风格</span>
+          <select id="stylePicker" aria-label="网站设计风格">
+            <option value="bento">Bento</option>
+            <option value="knowledge">Knowledge OS</option>
+          </select>
+        </label>
+      
+      <button class="theme-toggle" id="themeToggle" aria-label="切换明暗模式">
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="headerNav">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+  <div class="layout-wrapper">
+    <aside class="sidebar" id="sidebar">
+  <div class="sidebar__inner">
+    <div class="sidebar__section">
+      <h3 class="sidebar__title">分类</h3>
+      <div class="category-filter category-filter--sidebar" role="tablist" aria-label="按分类筛选">
+        <button type="button" class="category-filter__tab is-active" role="tab" aria-selected="true" data-category="all">
+          全部 <span class="category-filter__count">200</span>
+        </button>
+        
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="技术">
+            技术 <span class="category-filter__count">76</span>
+          </button>
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="认知">
+            认知 <span class="category-filter__count">76</span>
+          </button>
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="Art">
+            Art <span class="category-filter__count">25</span>
+          </button>
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="Loy">
+            Loy <span class="category-filter__count">9</span>
+          </button>
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="AI">
+            AI <span class="category-filter__count">6</span>
+          </button>
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="Dev">
+            Dev <span class="category-filter__count">5</span>
+          </button>
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="Game">
+            Game <span class="category-filter__count">2</span>
+          </button>
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="Design">
+            Design <span class="category-filter__count">1</span>
+          </button>
+        
+      </div>
+    </div>
+
+    <div class="sidebar__section">
+      <h3 class="sidebar__title">文章列表</h3>
+      
+        <div class="sidebar__count">共 200 篇文章</div>
+        <nav class="sidebar__list">
+          
+          
+            
+              
+              <div class="sidebar__year" data-year="2026">2026</div>
+            
+            <a href="/2026/11/30/Loy-%E7%9B%B8%E5%86%8C%E6%B8%85%E7%90%86/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-30T10:10:00.000Z">11-30</time>
+              <span class="sidebar__post-title">Loy-相册清理：先决定留什么，剩下的自然就少了</span>
+            </a>
+          
+            
+            <a href="/2026/11/26/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%89%8B%E6%9C%BA%E9%87%8C%E4%B8%8A%E5%8D%83%E4%B8%AA%E8%81%94%E7%B3%BB%E4%BA%BA%E8%BF%98%E6%98%AF%E6%B2%A1%E4%BA%BA%E8%AF%B4%E8%AF%9D%E2%80%94%E2%80%94%E5%AD%A4%E7%8B%AC%E7%9A%84%E7%8E%B0%E4%BB%A3%E6%80%A7/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-25T16:00:00.000Z">11-26</time>
+              <span class="sidebar__post-title">Mind-为什么手机里上千个联系人还是没人说话——孤独的现代性</span>
+            </a>
+          
+            
+            <a href="/2026/11/25/Art-%E8%89%B2%E5%BD%A9%E9%9D%A2%E7%A7%AF/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-24T16:00:00.000Z">11-25</time>
+              <span class="sidebar__post-title">Art-色彩面积——主色与强调色的分配</span>
+            </a>
+          
+            
+            <a href="/2026/11/24/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%84%A4%E6%80%92%E8%A6%81%E5%88%86%E5%9C%BA%E5%90%88%E5%8F%91%E2%80%94%E2%80%94%E6%83%85%E7%BB%AA%E7%9A%84%E7%A4%BE%E4%BC%9A%E5%BB%BA%E6%9E%84/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-23T16:00:00.000Z">11-24</time>
+              <span class="sidebar__post-title">Mind-为什么愤怒要分场合发——情绪的社会建构</span>
+            </a>
+          
+            
+            <a href="/2026/11/23/Art-%E5%8F%8D%E5%85%89%E4%B8%8E%E7%8E%AF%E5%A2%83%E5%85%89/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-22T16:00:00.000Z">11-23</time>
+              <span class="sidebar__post-title">Art-反光与环境光——给阴影找到光的来源</span>
+            </a>
+          
+            
+            <a href="/2026/11/20/Art-%E8%99%9A%E4%B8%8E%E5%AE%9E%E8%BE%B9%E7%BC%98/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-19T16:00:00.000Z">11-20</time>
+              <span class="sidebar__post-title">Art-虚与实——绘画中的边缘控制</span>
+            </a>
+          
+            
+            <a href="/2026/11/19/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%8B%E5%8F%8B%E5%9C%88%E9%87%8C%E7%9A%84%E4%B8%8D%E6%98%AF%E4%BD%A0%E2%80%94%E2%80%94%E5%8D%B0%E8%B1%A1%E7%AE%A1%E7%90%86/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-18T16:00:00.000Z">11-19</time>
+              <span class="sidebar__post-title">Mind-为什么朋友圈里的不是你——印象管理</span>
+            </a>
+          
+            
+            <a href="/2026/11/19/Unity-SurfaceCacheGI/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-18T16:00:00.000Z">11-19</time>
+              <span class="sidebar__post-title">Unity-Surface Cache GI 实时全局光照原理与工程取舍</span>
+            </a>
+          
+            
+            <a href="/2026/11/18/Art-%E6%8A%BD%E8%B1%A1%E4%B8%8E%E7%AE%80%E5%8C%96/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-17T16:00:00.000Z">11-18</time>
+              <span class="sidebar__post-title">Art-抽象与简化——决定形体要保留什么</span>
+            </a>
+          
+            
+            <a href="/2026/11/17/Art-%E5%86%99%E7%94%9F%E4%B8%8E%E8%A7%82%E5%AF%9F/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-16T16:00:00.000Z">11-17</time>
+              <span class="sidebar__post-title">Art-写生与观察——从对象中选出值得记录的信息</span>
+            </a>
+          
+            
+            <a href="/2026/11/17/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9D%90%E4%B8%8A%E9%82%A3%E4%B8%AA%E4%BD%8D%E5%AD%90%E5%B0%B1%E6%8D%A2%E4%BA%86%E4%B8%AA%E4%BA%BA%E2%80%94%E2%80%94%E8%A7%92%E8%89%B2%E7%90%86%E8%AE%BA/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-16T16:00:00.000Z">11-17</time>
+              <span class="sidebar__post-title">Mind-为什么坐上那个位子就换了个人——角色理论</span>
+            </a>
+          
+            
+            <a href="/2026/11/13/Art-%E8%89%B2%E5%BD%A9%E6%83%85%E7%BB%AA/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-12T16:00:00.000Z">11-13</time>
+              <span class="sidebar__post-title">Art-色彩温度与情绪——让冷暖有参照</span>
+            </a>
+          
+            
+            <a href="/2026/11/12/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%89%80%E6%9C%89%E4%BA%BA%E9%83%BD%E5%9C%A8%E6%8B%BC%E5%91%BD%E5%8D%B4%E6%B2%A1%E6%9C%89%E6%9B%B4%E5%A5%BD%E2%80%94%E2%80%94%E5%86%85%E5%8D%B7%E4%B8%8E%E9%9B%B6%E5%92%8C%E5%8D%9A%E5%BC%88/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-11T16:00:00.000Z">11-12</time>
+              <span class="sidebar__post-title">Mind-为什么所有人都在拼命却没有更好——内卷与零和博弈</span>
+            </a>
+          
+            
+            <a href="/2026/11/11/Art-%E7%AC%94%E8%A7%A6%E4%B8%8E%E7%BB%98%E7%94%BB%E6%80%A7/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-10T16:00:00.000Z">11-11</time>
+              <span class="sidebar__post-title">Art-笔触与绘画性——方向、尺度与密度</span>
+            </a>
+          
+            
+            <a href="/2026/11/10/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BF%A1%E4%BB%BB%E8%83%BD%E5%BD%93%E9%92%B1%E8%8A%B1%E2%80%94%E2%80%94%E7%A4%BE%E4%BC%9A%E8%B5%84%E6%9C%AC/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-09T16:00:00.000Z">11-10</time>
+              <span class="sidebar__post-title">Mind-为什么信任能当钱花——社会资本</span>
+            </a>
+          
+            
+            <a href="/2026/11/09/Art-%E8%B4%9F%E7%A9%BA%E9%97%B4/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-08T16:00:00.000Z">11-09</time>
+              <span class="sidebar__post-title">Art-负空间——让留白参与构图</span>
+            </a>
+          
+            
+            <a href="/2026/11/06/Art-%E9%BB%84%E9%87%91%E6%AF%94%E4%BE%8B%E4%B8%8E%E6%9E%84%E5%9B%BE%E8%8A%82%E5%A5%8F/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-05T16:00:00.000Z">11-06</time>
+              <span class="sidebar__post-title">Art-黄金比例与构图节奏</span>
+            </a>
+          
+            
+            <a href="/2026/11/05/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%B8%AE%E4%BD%A0%E7%9A%84%E4%BA%BA%E5%BE%80%E5%BE%80%E6%98%AF%E6%B3%9B%E6%B3%9B%E4%B9%8B%E4%BA%A4%E2%80%94%E2%80%94%E5%BC%B1%E5%85%B3%E7%B3%BB%E7%9A%84%E5%8A%9B%E9%87%8F/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-04T16:00:00.000Z">11-05</time>
+              <span class="sidebar__post-title">Mind-为什么帮你的人往往是泛泛之交——弱关系的力量</span>
+            </a>
+          
+            
+            <a href="/2026/11/04/AI-%E9%80%86%E5%90%91%E5%B7%A5%E7%A8%8B%E7%9A%84%E5%8E%9F%E7%90%86%E4%B8%8E%E5%AE%9E%E9%AA%8C/" class="sidebar__item" data-category="AI" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-03T16:00:00.000Z">11-04</time>
+              <span class="sidebar__post-title">AI-逆向工程的原理与实验</span>
+            </a>
+          
+            
+            <a href="/2026/11/04/Art-%E6%9D%90%E8%B4%A8%E4%B8%8E%E9%AB%98%E5%85%89/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-03T16:00:00.000Z">11-04</time>
+              <span class="sidebar__post-title">Art-材质与高光——静物和肖像里的光泽</span>
+            </a>
+          
+            
+            <a href="/2026/11/04/Art-%E7%BE%8E%E6%9C%AF%E8%B0%83%E8%89%B2%E4%B8%8E%E7%9B%B4%E6%96%B9%E5%9B%BE/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-03T16:00:00.000Z">11-04</time>
+              <span class="sidebar__post-title">Art-美术调色与直方图——从明暗组织到颜色判断</span>
+            </a>
+          
+            
+            <a href="/2026/11/03/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%AF%B9%E8%87%AA%E5%B7%B1%E4%BA%BA%E5%92%8C%E5%A4%96%E4%BA%BA%E7%94%A8%E4%B8%A4%E5%A5%97%E8%A7%84%E5%88%99%E2%80%94%E2%80%94%E5%B7%AE%E5%BA%8F%E6%A0%BC%E5%B1%80/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-02T16:00:00.000Z">11-03</time>
+              <span class="sidebar__post-title">Mind-为什么对自己人和外人用两套规则——差序格局</span>
+            </a>
+          
+            
+            <a href="/2026/11/02/Loy-%E6%89%8B%E6%9C%BA%E6%91%84%E5%BD%B1%E6%8C%87%E5%8D%97/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-02T07:10:00.000Z">11-02</time>
+              <span class="sidebar__post-title">Loy-手机摄影指南</span>
+            </a>
+          
+            
+            <a href="/2026/11/02/Art-%E8%A7%A3%E5%89%96%E4%B8%8E%E6%AF%94%E4%BE%8B/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-01T16:00:00.000Z">11-02</time>
+              <span class="sidebar__post-title">Art-解剖与比例——从头身比到动作结构</span>
+            </a>
+          
+            
+            <a href="/2026/10/31/Loy-%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%85%A5%E9%97%A8%EF%BC%88%E4%B8%8B%EF%BC%89/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-30T16:00:00.000Z">10-31</time>
+              <span class="sidebar__post-title">Loy-经济学入门（下）——金融周期、制度与经济思想</span>
+            </a>
+          
+            
+            <a href="/2026/10/30/Art-%E7%BA%BF%E6%80%A7%E9%80%8F%E8%A7%86/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-29T16:00:00.000Z">10-30</time>
+              <span class="sidebar__post-title">Art-线性透视——从消失点到画面结构</span>
+            </a>
+          
+            
+            <a href="/2026/10/30/Loy-%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%85%A5%E9%97%A8%EF%BC%88%E4%B8%AD%EF%BC%89/" class="sidebar__item is-active" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-29T16:00:00.000Z">10-30</time>
+              <span class="sidebar__post-title">Loy-经济学入门（中）——企业、货币与政策</span>
+            </a>
+          
+            
+            <a href="/2026/10/30/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%80%8E%E4%B9%88%E5%86%B3%E5%AE%9A%E6%AF%94%E5%86%B3%E5%AE%9A%E4%BB%80%E4%B9%88%E6%9B%B4%E9%87%8D%E8%A6%81%E2%80%94%E2%80%94%E7%A8%8B%E5%BA%8F%E6%AD%A3%E4%B9%89/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-29T16:00:00.000Z">10-30</time>
+              <span class="sidebar__post-title">Mind-为什么怎么决定比决定什么更重要——程序正义</span>
+            </a>
+          
+            
+            <a href="/2026/10/30/Base-RTX%E5%85%A8%E5%85%89%E8%BF%BD%E4%B8%8E%E6%B7%B7%E5%90%88%E5%85%89%E8%BF%BD%E5%85%A8%E6%99%AF/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-29T16:00:00.000Z">10-30</time>
+              <span class="sidebar__post-title">Base-RTX全光追与混合光追全景</span>
+            </a>
+          
+            
+            <a href="/2026/10/29/AI-%E5%9F%BA%E6%A8%A1%E5%85%A8%E6%99%AF%E4%B8%8E%E9%80%89%E5%9E%8B/" class="sidebar__item" data-category="AI" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-28T16:00:00.000Z">10-29</time>
+              <span class="sidebar__post-title">AI-基模有哪些：九类基础模型与它们的能力边界</span>
+            </a>
+          
+            
+            <a href="/2026/10/29/Loy-2000%E8%87%B32026%E6%AC%A7%E7%BE%8E%E5%89%A7%E6%A6%9C%E5%8D%95/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-28T16:00:00.000Z">10-29</time>
+              <span class="sidebar__post-title">Loy-2000—2026 欧美剧榜单</span>
+            </a>
+          
+            
+            <a href="/2026/10/29/Loy-%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%85%A5%E9%97%A8%EF%BC%88%E4%B8%8A%EF%BC%89/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-28T16:00:00.000Z">10-29</time>
+              <span class="sidebar__post-title">Loy-经济学入门（上）——选择、价格与市场失灵</span>
+            </a>
+          
+            
+            <a href="/2026/10/29/Mind-%E6%8A%8A%E5%85%AD%E5%8D%81%E4%B8%89%E7%A7%8D%E6%80%9D%E7%BB%B4%E9%99%B7%E9%98%B1%E7%94%BB%E6%88%90%E4%B8%80%E5%BC%A0%E5%9C%B0%E5%9B%BE%E2%80%94%E2%80%94%E5%BF%83%E6%99%BA%E6%B8%85%E9%86%92%E6%80%BB%E9%9B%86%E7%AF%87/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-28T16:00:00.000Z">10-29</time>
+              <span class="sidebar__post-title">Mind-把六十三种思维陷阱画成一张地图——心智清醒总集篇</span>
+            </a>
+          
+            
+            <a href="/2026/10/28/AI-%E5%BB%BA%E6%A8%A1%E8%B7%AF%E7%BA%BF%E4%B8%8E%E9%80%89%E5%9E%8B/" class="sidebar__item" data-category="AI" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-27T16:00:00.000Z">10-28</time>
+              <span class="sidebar__post-title">AI-四条建模路线：能力边界、显存代价与选型</span>
+            </a>
+          
+            
+            <a href="/2026/10/28/Art-%E5%89%AA%E5%BD%B1%E4%B8%8E%E8%BD%AE%E5%BB%93%E5%8F%AF%E8%AF%BB%E6%80%A7/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-27T16:00:00.000Z">10-28</time>
+              <span class="sidebar__post-title">Art-剪影与轮廓可读性</span>
+            </a>
+          
+            
+            <a href="/2026/10/28/Loy-%E4%B8%AD%E5%9B%BD%E5%8E%86%E6%9C%9D%E5%8F%A4%E9%83%BD%E6%97%B6%E9%97%B4%E8%BD%B4/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-27T16:00:00.000Z">10-28</time>
+              <span class="sidebar__post-title">Loy-中国历朝古都的时间轴与都城志</span>
+            </a>
+          
+            
+            <a href="/2026/10/28/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%88%9A%E5%90%AC%E8%BF%87%E7%9A%84%E6%83%A8%E6%A1%88%E8%A2%AB%E9%AB%98%E4%BC%B0%E2%80%94%E2%80%94%E5%8F%AF%E5%BE%97%E6%80%A7%E5%90%AF%E5%8F%91/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-27T16:00:00.000Z">10-28</time>
+              <span class="sidebar__post-title">Mind-为什么刚听过的惨案被高估——可得性启发</span>
+            </a>
+          
+            
+            <a href="/2026/10/27/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E7%A0%94%E7%A9%B6%E8%80%85%E5%8F%AA%E7%9C%8B%E8%A7%81%E4%BB%96%E6%83%B3%E7%9C%8B%E8%A7%81%E7%9A%84%E2%80%94%E2%80%94%E8%A7%82%E5%AF%9F%E8%80%85%E6%9C%9F%E6%9C%9B%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-26T16:00:00.000Z">10-27</time>
+              <span class="sidebar__post-title">Mind-为什么研究者只看见他想看见的——观察者期望效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/26/Art-%E4%B8%89%E5%88%86%E6%B3%95%E4%B8%8E%E6%9E%84%E5%9B%BE%E5%8A%A8%E7%BA%BF/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-25T16:00:00.000Z">10-26</time>
+              <span class="sidebar__post-title">Art-三分法与构图动线：从 1797 年的比例建议到九宫格口诀</span>
+            </a>
+          
+            
+            <a href="/2026/10/26/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E7%9F%A5%E9%81%93%E8%87%AA%E5%B7%B1%E4%B8%8D%E7%9F%A5%E9%81%93%E6%89%8D%E6%98%AF%E8%81%AA%E6%98%8E%E7%9A%84%E5%BC%80%E5%A7%8B%E2%80%94%E2%80%94%E5%85%83%E8%AE%A4%E7%9F%A5%E4%B8%8E%E6%88%90%E9%95%BF%E5%9E%8B%E6%80%9D%E7%BB%B4/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-25T16:00:00.000Z">10-26</time>
+              <span class="sidebar__post-title">Mind-为什么知道自己不知道才是聪明的开始——元认知与成长型思维</span>
+            </a>
+          
+            
+            <a href="/2026/10/25/Art-%E8%A1%A5%E8%89%B2%E4%B8%8E%E8%A7%86%E8%A7%89%E6%AE%8B%E5%83%8F/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-24T16:00:00.000Z">10-25</time>
+              <span class="sidebar__post-title">Art-补色与视觉残像：眼睛补出来的对立色</span>
+            </a>
+          
+            
+            <a href="/2026/10/25/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%90%8C%E6%A0%B7%E7%9A%84%E6%89%93%E5%87%BB%E6%9C%89%E4%BA%BA%E5%80%92%E4%B8%8B%E6%9C%89%E4%BA%BA%E6%9B%B4%E5%BC%BA%E2%80%94%E2%80%94%E5%BF%83%E7%90%86%E9%9F%A7%E6%80%A7/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-24T16:00:00.000Z">10-25</time>
+              <span class="sidebar__post-title">Mind-为什么同样的打击有人倒下有人更强——心理韧性</span>
+            </a>
+          
+            
+            <a href="/2026/10/24/Art-%E8%89%B2%E5%BD%A9%E9%80%8F%E8%A7%86%E4%B8%8E%E7%A9%BA%E6%B0%94%E9%80%8F%E8%A7%86/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-23T16:00:00.000Z">10-24</time>
+              <span class="sidebar__post-title">Art-色彩透视与空气透视：远不是画小一点，是被空气吃掉</span>
+            </a>
+          
+            
+            <a href="/2026/10/24/Mind-%E6%83%B3%E8%B5%A2%E5%BE%88%E9%9A%BE%EF%BC%8C%E6%83%B3%E4%B8%8D%E8%BE%93%E5%BE%88%E7%AE%80%E5%8D%95%E2%80%94%E2%80%94%E9%80%86%E5%90%91%E6%80%9D%E8%80%83/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-23T16:00:00.000Z">10-24</time>
+              <span class="sidebar__post-title">Mind-想赢很难，想不输很简单——逆向思考</span>
+            </a>
+          
+            
+            <a href="/2026/10/23/Art-%E5%90%8C%E6%97%B6%E5%AF%B9%E6%AF%94/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-22T16:00:00.000Z">10-23</time>
+              <span class="sidebar__post-title">Art-同时对比：颜色是被邻居逼出来的</span>
+            </a>
+          
+            
+            <a href="/2026/10/23/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%81%9A%E4%BA%86%E5%A5%BD%E4%BA%8B%E4%B9%8B%E5%90%8E%E6%9B%B4%E5%AE%B9%E6%98%93%E6%94%BE%E7%BA%B5%E2%80%94%E2%80%94%E9%81%93%E5%BE%B7%E8%AE%B8%E5%8F%AF%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-22T16:00:00.000Z">10-23</time>
+              <span class="sidebar__post-title">Mind-为什么做了好事之后更容易放纵——道德许可效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/22/AI-ComfyUI%E7%94%9F%E6%88%90%E6%B8%B8%E6%88%8F%E8%B5%84%E4%BA%A7%E7%9A%84%E5%AE%9E%E8%B7%B5/" class="sidebar__item" data-category="AI" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-21T16:00:00.000Z">10-22</time>
+              <span class="sidebar__post-title">AI-ComfyUI生成游戏资产的实践</span>
+            </a>
+          
+            
+            <a href="/2026/10/22/Art-%E6%98%8E%E6%9A%97%E5%AF%B9%E7%85%A7%E6%B3%95/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-21T16:00:00.000Z">10-22</time>
+              <span class="sidebar__post-title">Art-明暗对照法：用光与影组织画面</span>
+            </a>
+          
+            
+            <a href="/2026/10/22/Mind-%E5%A6%82%E4%BD%95%E5%B8%AE%E5%8A%A9%E6%AD%A3%E5%9C%A8%E8%A2%AB%E4%B8%BA%E9%9A%BE%E7%9A%84%E4%BA%BA%E2%80%94%E2%80%94%E6%97%81%E8%A7%82%E8%80%85%E5%B9%B2%E9%A2%84/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-21T16:00:00.000Z">10-22</time>
+              <span class="sidebar__post-title">Mind-如何帮助正在被为难的人——旁观者干预</span>
+            </a>
+          
+            
+            <a href="/2026/10/21/Art-%E7%BE%8E%E6%BC%AB%E7%94%BB%E9%A3%8E%E6%8A%80%E6%B3%95/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-20T16:00:00.000Z">10-21</time>
+              <span class="sidebar__post-title">Art-美漫画风技法入门：从墨线到小圆点</span>
+            </a>
+          
+            
+            <a href="/2026/10/21/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%89%E4%BA%BA%E5%AE%81%E8%A6%81%E9%94%99%E8%AF%AF%E7%AD%94%E6%A1%88%E4%B9%9F%E4%B8%8D%E8%A6%81%E6%82%AC%E8%80%8C%E6%9C%AA%E5%86%B3%E2%80%94%E2%80%94%E8%AE%A4%E7%9F%A5%E9%97%AD%E5%90%88%E9%9C%80%E6%B1%82/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-20T16:00:00.000Z">10-21</time>
+              <span class="sidebar__post-title">Mind-为什么有人宁要错误答案也不要悬而未决——认知闭合需求</span>
+            </a>
+          
+            
+            <a href="/2026/10/20/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%99%BA%E5%95%86%E9%AB%98%E7%9A%84%E4%BA%BA%E4%B8%8D%E4%B8%80%E5%AE%9A%E8%BF%87%E5%BE%97%E5%A5%BD%E2%80%94%E2%80%94%E6%83%85%E7%BB%AA%E6%99%BA%E5%8A%9B/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-19T16:00:00.000Z">10-20</time>
+              <span class="sidebar__post-title">Mind-为什么智商高的人不一定过得好——情绪智力</span>
+            </a>
+          
+            
+            <a href="/2026/10/18/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E7%9C%8B%E5%BE%97%E8%A7%81%E8%BF%9B%E5%BA%A6%E6%9D%A1%E5%B0%B1%E8%83%BD%E5%9D%9A%E6%8C%81%E6%9B%B4%E4%B9%85%E2%80%94%E2%80%94%E5%8F%8D%E9%A6%88%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-17T16:00:00.000Z">10-18</time>
+              <span class="sidebar__post-title">Mind-为什么看得见进度条就能坚持更久——反馈效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/17/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B0%88%E5%88%A4%E9%87%8C%E5%85%88%E5%BC%80%E5%8F%A3%E7%9A%84%E4%BA%BA%E5%85%88%E8%BE%93%E2%80%94%E2%80%94%E8%B0%88%E5%88%A4%E5%BF%83%E7%90%86%E5%AD%A6/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-16T16:00:00.000Z">10-17</time>
+              <span class="sidebar__post-title">Mind-为什么谈判里先开口的人先输——谈判心理学</span>
+            </a>
+          
+            
+            <a href="/2026/10/15/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%80%E7%BE%A4%E8%81%AA%E6%98%8E%E4%BA%BA%E4%BC%9A%E4%B8%80%E8%B5%B7%E5%81%9A%E8%A0%A2%E5%86%B3%E5%AE%9A%E2%80%94%E2%80%94%E7%BE%A4%E4%BD%93%E6%80%9D%E7%BB%B4/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-14T16:00:00.000Z">10-15</time>
+              <span class="sidebar__post-title">Mind-为什么一群聪明人会一起做蠢决定——群体思维</span>
+            </a>
+          
+            
+            <a href="/2026/10/14/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9D%8F%E6%83%85%E7%BB%AA%E6%80%BB%E7%A0%B8%E5%9C%A8%E6%9C%80%E5%BC%B1%E7%9A%84%E4%BA%BA%E8%BA%AB%E4%B8%8A%E2%80%94%E2%80%94%E8%B8%A2%E7%8C%AB%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-13T16:00:00.000Z">10-14</time>
+              <span class="sidebar__post-title">Mind-为什么坏情绪总砸在最弱的人身上——踢猫效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/13/Dev-%E5%BC%80%E6%BA%90%E5%B0%8F%E8%BD%AF%E4%BB%B6%E6%B8%85%E5%8D%95/" class="sidebar__item" data-category="Dev" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-12T16:00:00.000Z">10-13</time>
+              <span class="sidebar__post-title">Dev-我收集的开源小软件清单</span>
+            </a>
+          
+            
+            <a href="/2026/10/13/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%A4%B9%E7%9D%80%E5%A4%B8%E7%9A%84%E6%89%B9%E8%AF%84%E6%89%8D%E5%90%AC%E5%BE%97%E8%BF%9B%E5%8E%BB%E2%80%94%E2%80%94%E4%B8%89%E6%98%8E%E6%B2%BB%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-12T16:00:00.000Z">10-13</time>
+              <span class="sidebar__post-title">Mind-为什么夹着夸的批评才听得进去——三明治效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/12/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E5%8F%AB%E8%87%AA%E5%B7%B1%E5%88%AB%E6%83%B3%E8%B6%8A%E5%BF%98%E4%B8%8D%E6%8E%89%E2%80%94%E2%80%94%E7%99%BD%E7%86%8A%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-11T16:00:00.000Z">10-12</time>
+              <span class="sidebar__post-title">Mind-为什么越叫自己别想越忘不掉——白熊效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/11/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E6%80%95%E5%87%BA%E9%94%99%E8%B6%8A%E5%87%BA%E9%94%99%E2%80%94%E2%80%94%E7%93%A6%E4%BC%A6%E8%BE%BE%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-10T16:00:00.000Z">10-11</time>
+              <span class="sidebar__post-title">Mind-为什么越怕出错越出错——瓦伦达效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/10/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B0%A3%E8%A8%80%E8%BF%87%E4%B8%80%E9%98%B5%E5%8F%8D%E8%80%8C%E6%9B%B4%E5%8F%AF%E4%BF%A1%E2%80%94%E2%80%94%E7%9D%A1%E7%9C%A0%E8%80%85%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-09T16:00:00.000Z">10-10</time>
+              <span class="sidebar__post-title">Mind-为什么谣言过一阵反而更可信——睡眠者效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/09/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A2%AB%E7%9C%8B%E8%A7%81%E5%B0%B1%E4%B8%8D%E4%B8%80%E6%A0%B7%E2%80%94%E2%80%94%E9%9C%8D%E6%A1%91%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-08T16:00:00.000Z">10-09</time>
+              <span class="sidebar__post-title">Mind-为什么被看见就不一样——霍桑效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/08/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A2%AB%E5%8F%AB%E6%88%90%E4%BB%80%E4%B9%88%E6%A0%B7%E5%B0%B1%E4%BC%9A%E5%8F%98%E6%88%90%E4%BB%80%E4%B9%88%E6%A0%B7%E2%80%94%E2%80%94%E6%A0%87%E7%AD%BE%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-07T16:00:00.000Z">10-08</time>
+              <span class="sidebar__post-title">Mind-为什么被叫成什么样就会变成什么样——标签效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/07/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%8D%E8%B4%B9%E4%B8%A4%E4%B8%AA%E5%AD%97%E8%83%BD%E6%94%B9%E5%86%99%E5%88%A4%E6%96%AD%E2%80%94%E2%80%94%E5%85%8D%E8%B4%B9%E7%9A%84%E5%8A%9B%E9%87%8F/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-06T16:00:00.000Z">10-07</time>
+              <span class="sidebar__post-title">Mind-为什么免费两个字能改写判断——免费的力量</span>
+            </a>
+          
+            
+            <a href="/2026/10/06/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%80%89%E9%A1%B9%E8%B6%8A%E5%A4%9A%E8%B6%8A%E9%80%89%E4%B8%8D%E5%87%BA%E6%9D%A5%E2%80%94%E2%80%94%E5%86%B3%E7%AD%96%E7%98%AB%E7%97%AA/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-05T16:00:00.000Z">10-06</time>
+              <span class="sidebar__post-title">Mind-为什么选项越多越选不出来——决策瘫痪</span>
+            </a>
+          
+            
+            <a href="/2026/10/05/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%88%B7%E4%B8%8D%E5%AE%8C%E7%9A%84%E7%9F%AD%E8%A7%86%E9%A2%91%E5%81%9C%E4%B8%8D%E4%B8%8B%E6%9D%A5%E2%80%94%E2%80%94%E5%A4%9A%E5%B7%B4%E8%83%BA%E4%B8%8E%E6%88%90%E7%98%BE%E6%9C%BA%E5%88%B6/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-04T16:00:00.000Z">10-05</time>
+              <span class="sidebar__post-title">Mind-为什么刷不完的短视频停不下来——多巴胺与成瘾机制</span>
+            </a>
+          
+            
+            <a href="/2026/10/04/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%88%E8%A2%AB%E7%8B%AE%E5%AD%90%E5%A4%A7%E5%BC%80%E5%8F%A3%E5%8F%8D%E8%80%8C%E6%9B%B4%E5%AE%B9%E6%98%93%E7%AD%94%E5%BA%94%E2%80%94%E2%80%94%E7%95%99%E9%9D%A2%E5%AD%90%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-03T16:00:00.000Z">10-04</time>
+              <span class="sidebar__post-title">Mind-为什么先被狮子大开口反而更容易答应——留面子效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/03/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E7%AD%94%E5%BA%94%E4%BA%86%E5%B0%8F%E4%BA%8B%E5%B0%B1%E9%9A%BE%E6%8B%92%E7%BB%9D%E5%A4%A7%E4%BA%8B%E2%80%94%E2%80%94%E7%99%BB%E9%97%A8%E6%A7%9B%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-02T16:00:00.000Z">10-03</time>
+              <span class="sidebar__post-title">Mind-为什么答应了小事就难拒绝大事——登门槛效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/02/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%80%E5%90%8E%E4%B8%89%E4%BB%B6%E8%AE%A9%E4%BA%BA%E7%AB%8B%E5%88%BB%E4%B8%8B%E5%8D%95%E2%80%94%E2%80%94%E7%A8%80%E7%BC%BA%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-01T16:00:00.000Z">10-02</time>
+              <span class="sidebar__post-title">Mind-为什么最后三件让人立刻下单——稀缺效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/01/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E7%A6%81%E6%AD%A2%E8%B6%8A%E6%83%B3%E8%A6%81%E2%80%94%E2%80%94%E7%A6%81%E6%9E%9C%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-30T16:00:00.000Z">10-01</time>
+              <span class="sidebar__post-title">Mind-为什么越禁止越想要——禁果效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/30/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BA%BA%E4%B8%80%E5%A4%9A%E5%B0%B1%E6%9C%89%E4%BA%BA%E5%81%B7%E6%87%92%E2%80%94%E2%80%94%E7%A4%BE%E4%BC%9A%E6%83%B0%E5%8C%96/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-29T16:00:00.000Z">09-30</time>
+              <span class="sidebar__post-title">Mind-为什么人一多就有人偷懒——社会惰化</span>
+            </a>
+          
+            
+            <a href="/2026/09/29/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E8%B6%8A%E6%8B%85%E5%BF%83%E7%9A%84%E4%BA%8B%E8%B6%8A%E4%BC%9A%E5%8F%91%E7%94%9F%E2%80%94%E2%80%94%E8%87%AA%E6%88%91%E5%AE%9E%E7%8E%B0%E9%A2%84%E8%A8%80/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-28T16:00:00.000Z">09-29</time>
+              <span class="sidebar__post-title">Mind-为什么你越担心的事越会发生——自我实现预言</span>
+            </a>
+          
+            
+            <a href="/2026/09/28/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%83%B3%E5%88%B0%E6%AD%BB%E4%BA%A1%E4%BC%9A%E8%AE%A9%E4%BA%BA%E6%9B%B4%E6%8E%92%E5%A4%96%E2%80%94%E2%80%94%E6%81%90%E6%80%96%E7%AE%A1%E7%90%86%E7%90%86%E8%AE%BA/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-27T16:00:00.000Z">09-28</time>
+              <span class="sidebar__post-title">Mind-为什么想到死亡会让人更排外——恐怖管理理论</span>
+            </a>
+          
+            
+            <a href="/2026/09/27/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8D%A2%E4%B8%AA%E8%AF%B4%E6%B3%95%E5%B0%B1%E6%8D%A2%E4%BA%86%E7%AD%94%E6%A1%88%E2%80%94%E2%80%94%E6%A1%86%E6%9E%B6%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-26T16:00:00.000Z">09-27</time>
+              <span class="sidebar__post-title">Mind-为什么换个说法就换了答案——框架效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/26/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A7%81%E5%A4%9A%E4%BA%86%E5%B0%B1%E9%A1%BA%E7%9C%BC%E4%BA%86%E2%80%94%E2%80%94%E6%9B%9D%E5%85%89%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-25T16:00:00.000Z">09-26</time>
+              <span class="sidebar__post-title">Mind-为什么见多了就顺眼了——曝光效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/25/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%A5%BD%E4%BA%BA%E6%8D%A2%E4%B8%AA%E6%83%85%E5%A2%83%E5%B0%B1%E5%8F%98%E5%9D%8F%E2%80%94%E2%80%94%E6%83%85%E5%A2%83%E7%9A%84%E5%8A%9B%E9%87%8F/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-24T16:00:00.000Z">09-25</time>
+              <span class="sidebar__post-title">Mind-为什么好人换个情境就变坏——情境的力量</span>
+            </a>
+          
+            
+            <a href="/2026/09/24/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%99%AE%E9%80%9A%E4%BA%BA%E4%B9%9F%E4%BC%9A%E6%8C%89%E4%B8%8B%E7%94%B5%E5%87%BB%E9%94%AE%E2%80%94%E2%80%94%E6%9D%83%E5%A8%81%E6%9C%8D%E4%BB%8E/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-23T16:00:00.000Z">09-24</time>
+              <span class="sidebar__post-title">Mind-为什么普通人也会按下电击键——权威服从</span>
+            </a>
+          
+            
+            <a href="/2026/09/23/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%9F%E5%BA%A7%E8%AF%B4%E4%BD%A0%E5%87%86%E5%BE%97%E5%90%93%E4%BA%BA%E2%80%94%E2%80%94%E5%B7%B4%E7%BA%B3%E5%A7%86%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-22T16:00:00.000Z">09-23</time>
+              <span class="sidebar__post-title">Mind-为什么星座说你准得吓人——巴纳姆效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/22/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%B2%A1%E5%81%9A%E5%AE%8C%E7%9A%84%E4%BA%8B%E6%80%BB%E5%9C%A8%E8%84%91%E5%AD%90%E9%87%8C%E6%89%93%E8%BD%AC%E2%80%94%E2%80%94%E8%94%A1%E6%A0%BC%E5%B0%BC%E5%85%8B%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-21T16:00:00.000Z">09-22</time>
+              <span class="sidebar__post-title">Mind-为什么没做完的事总在脑子里打转——蔡格尼克效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/21/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%94%B6%E4%BA%86%E5%B0%8F%E6%81%A9%E6%83%A0%E5%B0%B1%E6%AC%A0%E4%BA%86%E4%B8%80%E7%AC%94%E4%BA%BA%E6%83%85%E2%80%94%E2%80%94%E4%BA%92%E6%83%A0%E5%8E%9F%E7%90%86/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-20T16:00:00.000Z">09-21</time>
+              <span class="sidebar__post-title">Mind-为什么收了小恩惠就欠了一笔人情——互惠原理</span>
+            </a>
+          
+            
+            <a href="/2026/09/21/Base-WebGL%E6%8A%80%E6%9C%AF%E6%A6%82%E8%BF%B0/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-20T16:00:00.000Z">09-21</time>
+              <span class="sidebar__post-title">Base-WebGL技术概述</span>
+            </a>
+          
+            
+            <a href="/2026/09/20/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E7%99%BD%E7%BB%99%E7%9A%84%E9%92%B1%E4%B9%9F%E4%BC%9A%E8%A2%AB%E6%8B%92%E7%BB%9D%E2%80%94%E2%80%94%E6%9C%80%E5%90%8E%E9%80%9A%E7%89%92%E5%8D%9A%E5%BC%88/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-19T16:00:00.000Z">09-20</time>
+              <span class="sidebar__post-title">Mind-为什么白给的钱也会被拒绝——最后通牒博弈</span>
+            </a>
+          
+            
+            <a href="/2026/09/19/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%87%92%E5%BE%97%E6%94%B9%E7%9A%84%E9%82%A3%E4%B8%AA%E9%80%89%E9%A1%B9%E5%9C%A8%E6%9B%BF%E4%BD%A0%E5%81%9A%E5%86%B3%E5%AE%9A%E2%80%94%E2%80%94%E9%BB%98%E8%AE%A4%E6%95%88%E5%BA%94%E4%B8%8E%E5%8A%A9%E6%8E%A8/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-18T16:00:00.000Z">09-19</time>
+              <span class="sidebar__post-title">Mind-为什么懒得改的那个选项在替你做决定——默认效应与助推</span>
+            </a>
+          
+            
+            <a href="/2026/09/18/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E5%8F%AA%E7%9C%8B%E8%A7%81%E6%B4%BB%E4%B8%8B%E6%9D%A5%E7%9A%84%E4%BA%BA%E2%80%94%E2%80%94%E5%B9%B8%E5%AD%98%E8%80%85%E5%81%8F%E5%B7%AE/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-17T16:00:00.000Z">09-18</time>
+              <span class="sidebar__post-title">Mind-为什么你只看见活下来的人——幸存者偏差</span>
+            </a>
+          
+            
+            <a href="/2026/09/17/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E7%BC%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E8%A2%AB%E4%BB%80%E4%B9%88%E5%9B%B0%E4%BD%8F%E2%80%94%E2%80%94%E7%A8%80%E7%BC%BA%E5%BF%83%E6%80%81/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-16T16:00:00.000Z">09-17</time>
+              <span class="sidebar__post-title">Mind-为什么越缺什么越被什么困住——稀缺心态</span>
+            </a>
+          
+            
+            <a href="/2026/09/16/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E8%AE%B0%E5%BE%97%E7%9A%84%E4%BA%8B%E5%8F%AF%E8%83%BD%E6%98%AF%E5%81%87%E7%9A%84%E2%80%94%E2%80%94%E8%AE%B0%E5%BF%86%E9%87%8D%E6%9E%84/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-15T16:00:00.000Z">09-16</time>
+              <span class="sidebar__post-title">Mind-为什么你记得的事可能是假的——记忆重构</span>
+            </a>
+          
+            
+            <a href="/2026/09/15/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%8E%E7%9F%A5%E8%A6%81%E6%88%AA%E6%AD%A2%E8%BF%98%E6%98%AF%E5%88%B7%E6%89%8B%E6%9C%BA%E2%80%94%E2%80%94%E6%8B%96%E5%BB%B6%E4%B8%8E%E6%97%B6%E9%97%B4%E6%8A%98%E6%89%A3/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-14T16:00:00.000Z">09-15</time>
+              <span class="sidebar__post-title">Mind-为什么明知要截止还是刷手机——拖延与时间折扣</span>
+            </a>
+          
+            
+            <a href="/2026/09/14/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%A8%E7%A5%9E%E8%B4%AF%E6%B3%A8%E5%8F%8D%E8%80%8C%E4%B8%8D%E7%B4%AF%E2%80%94%E2%80%94%E5%BF%83%E6%B5%81/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-13T16:00:00.000Z">09-14</time>
+              <span class="sidebar__post-title">Mind-为什么全神贯注反而不累——心流</span>
+            </a>
+          
+            
+            <a href="/2026/09/13/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%81%87%E7%AC%91%E6%AF%94%E7%9C%9F%E7%B4%AF%E8%BF%98%E7%B4%AF%E2%80%94%E2%80%94%E6%83%85%E7%BB%AA%E5%8A%B3%E5%8A%A8/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-12T16:00:00.000Z">09-13</time>
+              <span class="sidebar__post-title">Mind-为什么假笑比真累还累——情绪劳动</span>
+            </a>
+          
+            
+            <a href="/2026/09/12/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E6%80%BB%E5%9C%A8%E5%92%8C%E5%88%AB%E4%BA%BA%E6%AF%94%E8%BE%83%E2%80%94%E2%80%94%E7%A4%BE%E4%BC%9A%E6%AF%94%E8%BE%83%E7%90%86%E8%AE%BA/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-11T16:00:00.000Z">09-12</time>
+              <span class="sidebar__post-title">Mind-为什么你总在和别人比较——社会比较理论</span>
+            </a>
+          
+            
+            <a href="/2026/09/11/Game-%E6%B1%BD%E8%BD%A6%E5%8F%98%E9%80%9F%E7%AE%B1%E9%BD%BF%E6%AF%94%E4%B8%8E%E6%9C%80%E7%BB%88%E4%BC%A0%E5%8A%A8%E6%AF%94/" class="sidebar__item" data-category="Game" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-10T16:00:00.000Z">09-11</time>
+              <span class="sidebar__post-title">Game-从 GT7 理解汽车变速箱齿比与最终传动比</span>
+            </a>
+          
+            
+            <a href="/2026/09/11/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%AF%B4%E5%87%BA%E5%8F%A3%E7%9A%84%E8%AF%9D%E4%BC%9A%E7%BB%91%E6%9E%B6%E4%BD%A0%E2%80%94%E2%80%94%E6%89%BF%E8%AF%BA%E4%B8%80%E8%87%B4%E6%80%A7/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-10T16:00:00.000Z">09-11</time>
+              <span class="sidebar__post-title">Mind-为什么说出口的话会绑架你——承诺一致性</span>
+            </a>
+          
+            
+            <a href="/2026/09/10/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%9C%E8%A5%BF%E4%B8%80%E5%88%B0%E6%89%8B%E5%B0%B1%E5%8F%98%E5%80%BC%E9%92%B1%E2%80%94%E2%80%94%E7%A6%80%E8%B5%8B%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-09T16:00:00.000Z">09-10</time>
+              <span class="sidebar__post-title">Mind-为什么东西一到手就变值钱——禀赋效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/09/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8D%A1%E6%9D%A5%E7%9A%84%E9%92%B1%E8%8A%B1%E5%BE%97%E6%9C%80%E5%BF%AB%E2%80%94%E2%80%94%E5%BF%83%E7%90%86%E8%B4%A6%E6%88%B7/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-08T16:00:00.000Z">09-09</time>
+              <span class="sidebar__post-title">Mind-为什么捡来的钱花得最快——心理账户</span>
+            </a>
+          
+            
+            <a href="/2026/09/08/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%80%E7%BE%A4%E4%BA%BA%E8%81%8A%E7%9D%80%E8%81%8A%E7%9D%80%E5%B0%B1%E5%8F%98%E6%9E%81%E7%AB%AF%E2%80%94%E2%80%94%E7%BE%A4%E4%BD%93%E6%9E%81%E5%8C%96/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-07T16:00:00.000Z">09-08</time>
+              <span class="sidebar__post-title">Mind-为什么一群人聊着聊着就变极端——群体极化</span>
+            </a>
+          
+            
+            <a href="/2026/09/07/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%80%E6%89%87%E7%A0%B4%E7%AA%97%E4%BC%9A%E6%AF%81%E6%8E%89%E6%95%B4%E6%9D%A1%E8%A1%97%E2%80%94%E2%80%94%E7%A0%B4%E7%AA%97%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-06T16:00:00.000Z">09-07</time>
+              <span class="sidebar__post-title">Mind-为什么一扇破窗会毁掉整条街——破窗效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/06/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%88%91%E4%BB%AC%E6%80%BB%E6%8A%A4%E7%9D%80%E8%87%AA%E5%B7%B1%E4%BA%BA%E2%80%94%E2%80%94%E7%A4%BE%E4%BC%9A%E8%AE%A4%E5%90%8C%E7%90%86%E8%AE%BA/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-05T16:00:00.000Z">09-06</time>
+              <span class="sidebar__post-title">Mind-为什么我们总护着自己人——社会认同理论</span>
+            </a>
+          
+            
+            <a href="/2026/09/05/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E7%AC%AC%E4%B8%80%E5%8D%B0%E8%B1%A1%E5%A6%82%E6%AD%A4%E9%A1%BD%E5%9B%BA%E2%80%94%E2%80%94%E5%85%89%E7%8E%AF%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-04T16:00:00.000Z">09-05</time>
+              <span class="sidebar__post-title">Mind-为什么第一印象如此顽固——光环效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/04/Mind-%E7%BB%9D%E6%9C%9B%E6%98%AF%E8%A2%AB%E8%AE%AD%E7%BB%83%E5%87%BA%E6%9D%A5%E7%9A%84%E2%80%94%E2%80%94%E4%B9%A0%E5%BE%97%E6%80%A7%E6%97%A0%E5%8A%A9/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-03T16:00:00.000Z">09-04</time>
+              <span class="sidebar__post-title">Mind-绝望是被训练出来的——习得性无助</span>
+            </a>
+          
+            
+            <a href="/2026/09/03/Game-GT7%E8%BD%A6%E8%BE%86%E8%B0%83%E6%95%99%E6%8C%87%E5%8D%97/" class="sidebar__item" data-category="Game" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-02T16:00:00.000Z">09-03</time>
+              <span class="sidebar__post-title">Game-GT7 车辆调教指南</span>
+            </a>
+          
+            
+            <a href="/2026/09/03/Mind-%E8%AE%B0%E5%BF%86%E5%8F%AA%E8%AE%B0%E5%BE%97%E9%AB%98%E6%BD%AE%E5%92%8C%E7%BB%93%E5%B0%BE%E2%80%94%E2%80%94%E5%B3%B0%E7%BB%88%E5%AE%9A%E5%BE%8B/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-02T16:00:00.000Z">09-03</time>
+              <span class="sidebar__post-title">Mind-记忆只记得高潮和结尾——峰终定律</span>
+            </a>
+          
+            
+            <a href="/2026/09/02/Mind-%E6%BB%A1%E8%B4%9F%E8%8D%B7%EF%BC%8C%E6%98%AF%E7%B3%BB%E7%BB%9F%E6%9C%80%E5%8D%B1%E9%99%A9%E7%9A%84%E6%97%B6%E5%88%BB%E2%80%94%E2%80%94%E6%8E%92%E9%98%9F%E8%AE%BA/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-01T16:00:00.000Z">09-02</time>
+              <span class="sidebar__post-title">Mind-满负荷，是系统最危险的时刻——排队论</span>
+            </a>
+          
+            
+            <a href="/2026/09/02/Mind-%E7%AC%AC%E4%B8%80%E4%B8%AA%E6%95%B0%E5%AD%97%E5%A6%82%E4%BD%95%E6%93%8D%E7%BA%B5%E4%BD%A0%E2%80%94%E2%80%94%E9%94%9A%E5%AE%9A%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-01T16:00:00.000Z">09-02</time>
+              <span class="sidebar__post-title">Mind-第一个数字如何操纵你——锚定效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/01/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BA%8F100%E6%AF%94%E8%B5%9A200%E6%9B%B4%E7%96%BC%E2%80%94%E2%80%94%E6%8D%9F%E5%A4%B1%E5%8E%8C%E6%81%B6/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-31T16:00:00.000Z">09-01</time>
+              <span class="sidebar__post-title">Mind-为什么亏100比赚200更疼——损失厌恶</span>
+            </a>
+          
+            
+            <a href="/2026/09/01/Mind-%E9%97%B2%E7%9D%80%E4%B8%BA%E4%BB%80%E4%B9%88%E6%AF%94%E5%BF%99%E4%B8%80%E5%A4%A9%E8%BF%98%E7%B4%AF%E2%80%94%E2%80%94%E6%97%A0%E8%81%8A/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-31T16:00:00.000Z">09-01</time>
+              <span class="sidebar__post-title">Mind-闲着为什么比忙一天还累——无聊</span>
+            </a>
+          
+            
+            <a href="/2026/09/01/UE4-RTGI/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-31T16:00:00.000Z">09-01</time>
+              <span class="sidebar__post-title">UE4-RTGI</span>
+            </a>
+          
+            
+            <a href="/2026/09/01/Unity-APV%E4%BD%93%E7%A7%AF%E6%8E%A2%E9%92%88/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-31T16:00:00.000Z">09-01</time>
+              <span class="sidebar__post-title">Unity-APV体积探针</span>
+            </a>
+          
+            
+            <a href="/2026/08/31/Loy-1990%E8%87%B32026%E6%82%AC%E7%96%91%E7%94%B5%E5%BD%B1%E6%A6%9C%E5%8D%95/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-30T16:00:00.000Z">08-31</time>
+              <span class="sidebar__post-title">Loy-1990—2026 悬疑电影榜单</span>
+            </a>
+          
+            
+            <a href="/2026/08/31/Loy-2015%E8%87%B32026%E8%B1%86%E7%93%A3%E7%94%B5%E5%BD%B1Top250/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-30T16:00:00.000Z">08-31</time>
+              <span class="sidebar__post-title">Loy-2015—2026 豆瓣电影 Top 250</span>
+            </a>
+          
+            
+            <a href="/2026/08/31/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%8E%E7%9F%A5%E9%81%93%E9%94%99%E4%B9%9F%E8%A6%81%E8%B7%9F%E7%9D%80%E8%AF%B4%E2%80%94%E2%80%94%E4%BB%8E%E4%BC%97/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-30T16:00:00.000Z">08-31</time>
+              <span class="sidebar__post-title">Mind-为什么明知道错也要跟着说——从众</span>
+            </a>
+          
+            
+            <a href="/2026/08/30/Art-%E5%83%8F%E7%90%86%E8%A7%A3%E9%9F%B3%E4%B9%90%E6%B5%81%E6%B4%BE%E4%B8%80%E6%A0%B7%E7%90%86%E8%A7%A3%E7%BE%8E%E6%9C%AF%E4%BD%93%E7%B3%BB/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-29T16:00:00.000Z">08-30</time>
+              <span class="sidebar__post-title">Art-像理解音乐流派一样理解美术体系</span>
+            </a>
+          
+            
+            <a href="/2026/08/30/Art-%E7%94%B5%E5%AD%90%E6%B8%B8%E6%88%8F%E7%BE%8E%E6%9C%AF%E9%A3%8E%E6%A0%BC%E4%BD%93%E7%B3%BB/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-29T16:00:00.000Z">08-30</time>
+              <span class="sidebar__post-title">Art-电子游戏美术风格体系——从视觉分类到概念原画研究</span>
+            </a>
+          
+            
+            <a href="/2026/08/30/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E4%B8%8D%E6%87%82%E8%B6%8A%E8%87%AA%E4%BF%A1%E2%80%94%E2%80%94%E8%BE%BE%E5%85%8B%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-29T16:00:00.000Z">08-30</time>
+              <span class="sidebar__post-title">Mind-为什么越不懂越自信——达克效应</span>
+            </a>
+          
+            
+            <a href="/2026/08/29/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BA%BA%E8%B6%8A%E5%A4%9A%E8%B6%8A%E6%B2%A1%E4%BA%BA%E5%B8%AE%E5%BF%99%E2%80%94%E2%80%94%E6%97%81%E8%A7%82%E8%80%85%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-28T16:00:00.000Z">08-29</time>
+              <span class="sidebar__post-title">Mind-为什么人越多越没人帮忙——旁观者效应</span>
+            </a>
+          
+            
+            <a href="/2026/08/28/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BA%BA%E4%BC%9A%E7%9B%B8%E4%BF%A1%E8%87%AA%E7%9B%B8%E7%9F%9B%E7%9B%BE%E7%9A%84%E4%BA%8B%E2%80%94%E2%80%94%E8%AE%A4%E7%9F%A5%E5%A4%B1%E8%B0%83/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-27T16:00:00.000Z">08-28</time>
+              <span class="sidebar__post-title">Mind-为什么人会相信自相矛盾的事——认知失调</span>
+            </a>
+          
+            
+            <a href="/2026/08/28/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E6%8A%95%E5%85%A5%E8%B6%8A%E9%9A%BE%E6%94%BE%E5%BC%83%E2%80%94%E2%80%94%E6%B2%89%E6%B2%A1%E6%88%90%E6%9C%AC%E8%B0%AC%E8%AF%AF/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-27T16:00:00.000Z">08-28</time>
+              <span class="sidebar__post-title">Mind-为什么越投入越难放弃——沉没成本谬误</span>
+            </a>
+          
+            
+            <a href="/2026/08/28/Base-UE%E4%B8%8EUnity6%E5%85%A8%E5%B1%80%E5%85%89%E7%85%A7%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-27T16:00:00.000Z">08-28</time>
+              <span class="sidebar__post-title">Base-UE与Unity6全局光照方案对比</span>
+            </a>
+          
+            
+            <a href="/2026/08/26/Mind-%E4%BA%BA%E7%B1%BB%E7%A4%BE%E4%BC%9A%E7%9A%84%E5%B7%A5%E4%BD%9C%E7%B1%BB%E5%9E%8B/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-25T16:00:00.000Z">08-26</time>
+              <span class="sidebar__post-title">Mind-人类社会的工作类型</span>
+            </a>
+          
+            
+            <a href="/2026/08/21/Design-%E5%A6%82%E4%BD%95%E5%BC%80%E5%8F%91%E4%B8%80%E4%B8%AARoguelike%E6%B8%B8%E6%88%8F/" class="sidebar__item" data-category="Design" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-20T16:00:00.000Z">08-21</time>
+              <span class="sidebar__post-title">Design-如何开发一个Roguelike游戏</span>
+            </a>
+          
+            
+            <a href="/2026/08/20/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E8%B6%8A%E6%83%B3%E6%94%B9%E5%8F%98%E4%B8%80%E4%B8%AA%E4%BA%BA%E4%BB%96%E8%B6%8A%E4%B8%8D%E5%8F%98%E2%80%94%E2%80%94%E8%87%AA%E6%88%91%E5%86%B3%E5%AE%9A%E7%90%86%E8%AE%BA/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-19T16:00:00.000Z">08-20</time>
+              <span class="sidebar__post-title">Mind-为什么你越想改变一个人他越不变——自我决定理论</span>
+            </a>
+          
+            
+            <a href="/2026/08/10/AI-%E6%8A%8A%E9%AB%98%E8%B4%A8%E9%87%8F%E7%94%BB%E9%9D%A2%E8%AE%AD%E7%BB%83%E6%88%90%E4%BD%8E%E9%85%8DShader%E7%9A%84%E6%8E%A2%E7%B4%A2/" class="sidebar__item" data-category="AI" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-09T16:00:00.000Z">08-10</time>
+              <span class="sidebar__post-title">AI-把高质量画面训练成低配Shader的探索</span>
+            </a>
+          
+            
+            <a href="/2026/08/09/Unity-URP14%E5%8D%87%E7%BA%A7URP17-RenderFeature%E9%80%82%E9%85%8DRenderGraph/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-08T16:00:00.000Z">08-09</time>
+              <span class="sidebar__post-title">Unity-URP14升级URP17-RenderFeature适配RenderGraph</span>
+            </a>
+          
+            
+            <a href="/2026/08/03/Art-%E4%BA%91%E7%9A%84%E5%88%86%E7%B1%BB/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-02T16:00:00.000Z">08-03</time>
+              <span class="sidebar__post-title">Art-云的分类——从国际云图集到观云识天</span>
+            </a>
+          
+            
+            <a href="/2026/07/29/Art-%E6%8E%92%E7%BA%BF%E6%8A%80%E6%B3%95%E5%8F%91%E5%B1%95%E5%8F%B2/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-07-28T16:00:00.000Z">07-29</time>
+              <span class="sidebar__post-title">Art-排线技法发展史</span>
+            </a>
+          
+            
+            <a href="/2026/07/21/Base-%E6%8A%80%E6%9C%AF%E7%BE%8E%E6%9C%AF%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%BA%90/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-07-20T16:00:00.000Z">07-21</time>
+              <span class="sidebar__post-title">Base-技术美术学习资源与提升路线</span>
+            </a>
+          
+            
+            <a href="/2026/07/20/Base-%E6%8A%80%E6%9C%AF%E7%BE%8E%E6%9C%AF%E7%B4%A0%E6%9D%90%E4%B8%8E%E5%B7%A5%E5%85%B7%E5%BA%93/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-07-19T16:00:00.000Z">07-20</time>
+              <span class="sidebar__post-title">Base-技术美术素材与工具库</span>
+            </a>
+          
+            
+            <a href="/2026/07/02/Dev-%E8%B7%A8%E5%B9%B3%E5%8F%B0%E6%A1%8C%E9%9D%A2%E5%BA%94%E7%94%A8/" class="sidebar__item" data-category="Dev" data-year="2026">
+              <time class="sidebar__date" datetime="2026-07-01T16:00:00.000Z">07-02</time>
+              <span class="sidebar__post-title">Dev-主流跨平台桌面应用技术栈</span>
+            </a>
+          
+            
+            <a href="/2026/06/30/Mind-%E6%8A%8A%E7%9B%B4%E8%A7%89%E8%AE%AD%E7%BB%83%E6%88%90%E6%B8%85%E6%A5%9A%E8%A1%A8%E8%BE%BE/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-06-29T16:00:00.000Z">06-30</time>
+              <span class="sidebar__post-title">Mind-把直觉训练成清楚表达</span>
+            </a>
+          
+            
+            <a href="/2026/06/23/Unity-XCode_Instruments%E7%9C%9F%E6%9C%BA%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%E6%8C%87%E5%8D%97/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-06-22T16:00:00.000Z">06-23</time>
+              <span class="sidebar__post-title">Unity-XCode_Instruments真机性能分析指南</span>
+            </a>
+          
+            
+            <a href="/2026/06/22/AI-%E4%BB%8E%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%AF%B9%E8%AF%9D%E5%88%B0Agent/" class="sidebar__item" data-category="AI" data-year="2026">
+              <time class="sidebar__date" datetime="2026-06-21T16:00:00.000Z">06-22</time>
+              <span class="sidebar__post-title">AI-从大模型对话、生图到Agent</span>
+            </a>
+          
+            
+            <a href="/2026/06/18/Unity-Jobs%E4%B8%8EBurst%E5%8E%9F%E7%90%86%E5%92%8C%E4%BC%98%E5%8C%96/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-06-17T16:00:00.000Z">06-18</time>
+              <span class="sidebar__post-title">Unity-Jobs与Burst原理和优化</span>
+            </a>
+          
+            
+            <a href="/2026/05/30/Unity-TA%E9%9D%A2%E8%AF%95%E5%A4%8D%E4%B9%A0%E5%A4%A7%E7%BA%B2/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-05-29T16:00:00.000Z">05-30</time>
+              <span class="sidebar__post-title">Unity-TA面试复习大纲</span>
+            </a>
+          
+            
+            <a href="/2026/03/31/Base-RHI%E7%BA%BF%E7%A8%8B%E4%B8%8E%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%91%BD%E4%BB%A4%E5%BD%95%E5%88%B6/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-30T16:00:00.000Z">03-31</time>
+              <span class="sidebar__post-title">Base-RHI线程与多线程命令录制</span>
+            </a>
+          
+            
+            <a href="/2026/03/31/Base-%E6%8F%8F%E8%BF%B0%E7%AC%A6%E4%B8%8EBindless%E8%B5%84%E6%BA%90%E7%BB%91%E5%AE%9A/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-30T16:00:00.000Z">03-31</time>
+              <span class="sidebar__post-title">Base-描述符与Bindless资源绑定</span>
+            </a>
+          
+            
+            <a href="/2026/03/22/Base-GPU%E7%A1%AC%E4%BB%B6%E6%9E%B6%E6%9E%84%E5%9F%BA%E7%A1%80/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-21T16:00:00.000Z">03-22</time>
+              <span class="sidebar__post-title">Base-GPU硬件架构基础</span>
+            </a>
+          
+            
+            <a href="/2026/03/21/Base-Shader%E5%88%86%E6%94%AF%E4%B8%8E%E7%BA%BF%E7%A8%8B%E5%8F%91%E6%95%A3/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-20T16:00:00.000Z">03-21</time>
+              <span class="sidebar__post-title">Base-Shader分支与GPU线程发散</span>
+            </a>
+          
+            
+            <a href="/2026/03/19/Unity-GPUDriven%E8%8D%89%E5%9C%B0%E6%B8%B2%E6%9F%93/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-18T16:00:00.000Z">03-19</time>
+              <span class="sidebar__post-title">Unity-GPUDriven草地渲染</span>
+            </a>
+          
+            
+            <a href="/2026/03/13/Base-Meshlet%E4%B8%8EMeshShader/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-12T16:00:00.000Z">03-13</time>
+              <span class="sidebar__post-title">Base-Meshlet与MeshShader</span>
+            </a>
+          
+            
+            <a href="/2026/03/12/Base-BVH%E6%9E%84%E5%BB%BA%E4%B8%8E%E9%81%8D%E5%8E%86/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-11T16:00:00.000Z">03-12</time>
+              <span class="sidebar__post-title">Base-BVH构建与遍历</span>
+            </a>
+          
+            
+            <a href="/2026/03/10/Base-GPU%E8%B5%84%E6%BA%90%E5%B1%8F%E9%9A%9C%E4%B8%8E%E5%90%8C%E6%AD%A5/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-09T16:00:00.000Z">03-10</time>
+              <span class="sidebar__post-title">Base-GPU资源屏障与同步</span>
+            </a>
+          
+            
+            <a href="/2026/03/10/Unity-RenderGraph%E6%9C%BA%E5%88%B6%E5%88%86%E6%9E%90/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-09T16:00:00.000Z">03-10</time>
+              <span class="sidebar__post-title">Unity-RenderGraph机制分析</span>
+            </a>
+          
+            
+            <a href="/2026/03/05/Base-%E8%B5%84%E6%BA%90%E6%B5%81%E5%BC%8F%E5%8A%A0%E8%BD%BD%E4%B8%8E%E9%A2%84%E7%AE%97%E7%AE%A1%E7%90%86/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-04T16:00:00.000Z">03-05</time>
+              <span class="sidebar__post-title">Base-资源流式加载与预算管理</span>
+            </a>
+          
+            
+            <a href="/2026/03/04/Base-%E8%99%9A%E6%8B%9F%E7%BA%B9%E7%90%86%E4%B8%8E%E6%8C%89%E9%9C%80%E5%88%86%E9%A1%B5/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-03T16:00:00.000Z">03-04</time>
+              <span class="sidebar__post-title">Base-虚拟纹理与按需分页</span>
+            </a>
+          
+            
+            <a href="/2026/02/10/Unity-SRP%E5%89%8D%E5%90%91%E6%B8%B2%E6%9F%93%E7%AE%A1%E7%BA%BF/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-02-09T16:00:00.000Z">02-10</time>
+              <span class="sidebar__post-title">Unity-SRP前向渲染管线</span>
+            </a>
+          
+            
+            <a href="/2026/01/30/Unity_BongoCat%E8%87%AA%E5%8A%A8%E5%BC%80%E7%AE%B1/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-01-29T16:00:00.000Z">01-30</time>
+              <span class="sidebar__post-title">Unity-BongoCat自动开箱</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2025">2025</div>
+            
+            <a href="/2025/11/11/Unity-URP%E5%BB%B6%E8%BF%9F%E6%B8%B2%E6%9F%93HBAO/" class="sidebar__item" data-category="技术" data-year="2025">
+              <time class="sidebar__date" datetime="2025-11-10T16:00:00.000Z">11-11</time>
+              <span class="sidebar__post-title">Unity-URP延迟渲染HBAO</span>
+            </a>
+          
+            
+            <a href="/2025/11/10/Unity-URP%E5%BB%B6%E8%BF%9F%E6%B8%B2%E6%9F%93Feature/" class="sidebar__item" data-category="技术" data-year="2025">
+              <time class="sidebar__date" datetime="2025-11-09T16:00:00.000Z">11-10</time>
+              <span class="sidebar__post-title">Unity-URP延迟渲染Feature</span>
+            </a>
+          
+            
+            <a href="/2025/10/20/Art-LookDev%E4%B8%8E%E8%B5%84%E4%BA%A7%E7%94%9F%E4%BA%A7%E6%A0%87%E5%87%86/" class="sidebar__item" data-category="Art" data-year="2025">
+              <time class="sidebar__date" datetime="2025-10-19T16:00:00.000Z">10-20</time>
+              <span class="sidebar__post-title">Art-LookDev与资产生产标准</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2024">2024</div>
+            
+            <a href="/2024/09/15/Base-%E5%89%8D%E5%90%91%E6%B8%B2%E6%9F%93%E4%B8%8E%E5%BB%B6%E8%BF%9F%E6%B8%B2%E6%9F%93/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-09-14T16:00:00.000Z">09-15</time>
+              <span class="sidebar__post-title">Base-前向渲染与延迟渲染</span>
+            </a>
+          
+            
+            <a href="/2024/06/15/UE5-MultiPass%E6%B7%BB%E5%8A%A0/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-06-14T16:00:00.000Z">06-15</time>
+              <span class="sidebar__post-title">UE5-MultiPass添加</span>
+            </a>
+          
+            
+            <a href="/2024/05/30/UE4-DeferredDecal/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-05-29T16:00:00.000Z">05-30</time>
+              <span class="sidebar__post-title">UE4-DeferredDecal</span>
+            </a>
+          
+            
+            <a href="/2024/05/28/Base-%E9%98%B4%E5%BD%B1ShadowMap/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-05-27T16:00:00.000Z">05-28</time>
+              <span class="sidebar__post-title">Base-阴影ShadowMap相关</span>
+            </a>
+          
+            
+            <a href="/2024/05/23/UE4-%E6%B7%BB%E5%8A%A0GlobalShader/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-05-22T16:00:00.000Z">05-23</time>
+              <span class="sidebar__post-title">UE4-添加GlobalShader</span>
+            </a>
+          
+            
+            <a href="/2024/05/20/UE4-DitherLODTransition/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-05-19T16:00:00.000Z">05-20</time>
+              <span class="sidebar__post-title">UE4-关于植被HISM屏占比LOD的选择和切换</span>
+            </a>
+          
+            
+            <a href="/2024/05/20/UE4-GPU%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96%E6%96%B9%E6%B3%95%E4%B8%8E%E5%AE%9E%E8%B7%B5/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-05-19T16:00:00.000Z">05-20</time>
+              <span class="sidebar__post-title">UE4-GPU性能优化方法与实践</span>
+            </a>
+          
+            
+            <a href="/2024/05/20/UE4-GPU%E4%BC%98%E5%8C%96ForPS5/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-05-19T16:00:00.000Z">05-20</time>
+              <span class="sidebar__post-title">UE4-GPU优化RazorForPS5</span>
+            </a>
+          
+            
+            <a href="/2024/05/20/UE4-HISM%E5%89%94%E9%99%A4%E6%9B%B4%E6%96%B0DFShadow/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-05-19T16:00:00.000Z">05-20</time>
+              <span class="sidebar__post-title">UE4-HISM剔除更新DFShadow</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2023">2023</div>
+            
+            <a href="/2023/09/11/UE5-%E5%88%9B%E5%BB%BA%E7%AE%80%E5%8D%95%E7%9A%84%E6%8F%92%E4%BB%B6Plugin/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-09-10T16:00:00.000Z">09-11</time>
+              <span class="sidebar__post-title">UE5-创建简单的插件Plugin</span>
+            </a>
+          
+            
+            <a href="/2023/09/11/UE5-%E8%87%AA%E5%AE%9A%E4%B9%89MeshPass/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-09-10T16:00:00.000Z">09-11</time>
+              <span class="sidebar__post-title">UE5-自定义MeshPass</span>
+            </a>
+          
+            
+            <a href="/2023/09/10/UE5-%E8%87%AA%E5%AE%9A%E4%B9%89ShadingModel/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-09-09T16:00:00.000Z">09-10</time>
+              <span class="sidebar__post-title">UE5-自定义ShadingModel</span>
+            </a>
+          
+            
+            <a href="/2023/09/08/UE5-%E8%87%AA%E5%AE%9A%E4%B9%89MeshComponent/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-09-07T16:00:00.000Z">09-08</time>
+              <span class="sidebar__post-title">UE5-自定义MeshComponent</span>
+            </a>
+          
+            
+            <a href="/2023/08/27/UE4-DistanceFieldShadow/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-08-26T16:00:00.000Z">08-27</time>
+              <span class="sidebar__post-title">UE4-距离场阴影DistanceFieldShadow</span>
+            </a>
+          
+            
+            <a href="/2023/08/27/UE4-GPUScene/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-08-26T16:00:00.000Z">08-27</time>
+              <span class="sidebar__post-title">UE4-GPUScene</span>
+            </a>
+          
+            
+            <a href="/2023/08/27/UE4-PSOCache/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-08-26T16:00:00.000Z">08-27</time>
+              <span class="sidebar__post-title">UE4-PSOCache</span>
+            </a>
+          
+            
+            <a href="/2023/03/26/Unity-URP%E5%BB%B6%E8%BF%9F%E6%B8%B2%E6%9F%93SSR/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-03-25T16:00:00.000Z">03-26</time>
+              <span class="sidebar__post-title">Unity-URP延迟渲染SSR</span>
+            </a>
+          
+            
+            <a href="/2023/03/21/Base-%E9%9D%A2%E8%AF%95%E9%97%AE%E9%A2%98%E6%B1%87%E6%80%BB/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-03-20T16:00:00.000Z">03-21</time>
+              <span class="sidebar__post-title">Base-面试问题汇总</span>
+            </a>
+          
+            
+            <a href="/2023/03/02/Shader-%E5%B9%B3%E9%9D%A2%E6%8A%95%E5%BD%B1%E9%98%B4%E5%BD%B1/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-03-01T16:00:00.000Z">03-02</time>
+              <span class="sidebar__post-title">Shader-平面投影阴影</span>
+            </a>
+          
+            
+            <a href="/2023/02/28/Base-%E7%90%83%E8%B0%90%E5%85%89%E7%85%A7%E4%B8%8E%E6%8E%A2%E9%92%88%E6%8F%92%E5%80%BC/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-27T16:00:00.000Z">02-28</time>
+              <span class="sidebar__post-title">Base-球谐光照与探针插值</span>
+            </a>
+          
+            
+            <a href="/2023/02/28/Unity-Lightmap%E7%83%98%E7%84%99%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%B5%81/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-27T16:00:00.000Z">02-28</time>
+              <span class="sidebar__post-title">Unity-Lightmap烘焙与数据流</span>
+            </a>
+          
+            
+            <a href="/2023/02/27/Unity-%E6%B8%B2%E6%9F%93%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-26T16:00:00.000Z">02-27</time>
+              <span class="sidebar__post-title">Unity-游戏渲染性能优化</span>
+            </a>
+          
+            
+            <a href="/2023/02/23/Unity-URP%E6%9E%B6%E6%9E%84/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-22T16:00:00.000Z">02-23</time>
+              <span class="sidebar__post-title">Unity-URP代码架构</span>
+            </a>
+          
+            
+            <a href="/2023/02/22/Unity-Shader%E5%8F%98%E4%BD%93%E4%B8%8E%E5%89%94%E9%99%A4/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-21T16:00:00.000Z">02-22</time>
+              <span class="sidebar__post-title">Unity-Shader变体与剔除</span>
+            </a>
+          
+            
+            <a href="/2023/02/21/Base-%E5%B9%B3%E9%9D%A2%E5%8F%8D%E5%B0%84%E4%B8%8E%E6%96%9C%E6%88%AA%E8%A7%86%E9%94%A5%E4%BD%93/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-20T16:00:00.000Z">02-21</time>
+              <span class="sidebar__post-title">Base-平面反射与斜截视锥体</span>
+            </a>
+          
+            
+            <a href="/2023/02/21/Base-%E6%B8%B2%E6%9F%93%E6%96%B9%E6%A1%88%E6%BC%94%E8%BF%9B%E6%80%BB%E8%A7%88/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-20T16:00:00.000Z">02-21</time>
+              <span class="sidebar__post-title">Base-渲染方案演进总览</span>
+            </a>
+          
+            
+            <a href="/2023/02/19/Base-TBDR%E6%9E%B6%E6%9E%84/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-18T16:00:00.000Z">02-19</time>
+              <span class="sidebar__post-title">Base-TBDR架构</span>
+            </a>
+          
+            
+            <a href="/2023/01/17/Unity-ComputeShader%E7%BA%BF%E7%A8%8B%E4%B8%8E%E8%B0%83%E5%BA%A6/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-01-16T16:00:00.000Z">01-17</time>
+              <span class="sidebar__post-title">Unity-ComputeShader线程与调度</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2022">2022</div>
+            
+            <a href="/2022/10/04/Dev-%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE-%E5%A4%AA%E9%98%B3%E7%B3%BB%E6%A8%A1%E6%8B%9F/" class="sidebar__item" data-category="Dev" data-year="2022">
+              <time class="sidebar__date" datetime="2022-10-03T16:00:00.000Z">10-04</time>
+              <span class="sidebar__post-title">Dev-开源项目-太阳系模拟</span>
+            </a>
+          
+            
+            <a href="/2022/05/02/Shader-%E7%A8%8B%E5%BA%8F%E5%8C%96%E5%99%AA%E5%A3%B0/" class="sidebar__item" data-category="技术" data-year="2022">
+              <time class="sidebar__date" datetime="2022-05-01T16:00:00.000Z">05-02</time>
+              <span class="sidebar__post-title">Shader-程序化噪声</span>
+            </a>
+          
+            
+            <a href="/2022/04/10/Base-%E7%BA%B9%E7%90%86%E6%A0%BC%E5%BC%8F%E4%B8%8EGPU%E5%8E%8B%E7%BC%A9/" class="sidebar__item" data-category="技术" data-year="2022">
+              <time class="sidebar__date" datetime="2022-04-09T16:00:00.000Z">04-10</time>
+              <span class="sidebar__post-title">Base-纹理格式与GPU压缩</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2021">2021</div>
+            
+            <a href="/2021/12/18/Unity-SRPBatcher/" class="sidebar__item" data-category="技术" data-year="2021">
+              <time class="sidebar__date" datetime="2021-12-17T16:00:00.000Z">12-18</time>
+              <span class="sidebar__post-title">Unity-SRP Batcher 原理与使用</span>
+            </a>
+          
+            
+            <a href="/2021/12/11/Shader-%E5%B1%8F%E5%B9%95%E7%A9%BA%E9%97%B4/" class="sidebar__item" data-category="技术" data-year="2021">
+              <time class="sidebar__date" datetime="2021-12-10T16:00:00.000Z">12-11</time>
+              <span class="sidebar__post-title">Shader-屏幕空间</span>
+            </a>
+          
+            
+            <a href="/2021/09/06/Shader-RayMarch/" class="sidebar__item" data-category="技术" data-year="2021">
+              <time class="sidebar__date" datetime="2021-09-05T16:00:00.000Z">09-06</time>
+              <span class="sidebar__post-title">Shader-RayMarch</span>
+            </a>
+          
+            
+            <a href="/2021/03/28/Base-%E5%87%A0%E4%BD%95%E7%9A%84%E6%98%BE%E5%BC%8F%E4%B8%8E%E9%9A%90%E5%BC%8F%E8%A1%A8%E7%A4%BA/" class="sidebar__item" data-category="技术" data-year="2021">
+              <time class="sidebar__date" datetime="2021-03-27T16:00:00.000Z">03-28</time>
+              <span class="sidebar__post-title">Base-几何的显式与隐式表示</span>
+            </a>
+          
+            
+            <a href="/2021/03/27/Base-%E7%BA%B9%E7%90%86%E8%BF%87%E6%BB%A4%E4%B8%8EMipmap/" class="sidebar__item" data-category="技术" data-year="2021">
+              <time class="sidebar__date" datetime="2021-03-26T16:00:00.000Z">03-27</time>
+              <span class="sidebar__post-title">Base-纹理过滤与Mipmap</span>
+            </a>
+          
+            
+            <a href="/2021/03/20/Base-%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2%E4%B8%8E%E5%9B%BE%E5%BD%A2%E5%AD%A6%E9%87%87%E6%A0%B7/" class="sidebar__item" data-category="技术" data-year="2021">
+              <time class="sidebar__date" datetime="2021-03-19T16:00:00.000Z">03-20</time>
+              <span class="sidebar__post-title">Base-傅里叶变换与图形学采样</span>
+            </a>
+          
+            
+            <a href="/2021/02/27/Base-%E9%AB%98%E5%BA%A6%E5%9B%BE%E4%B8%8E%E8%A7%86%E5%B7%AE%E6%98%A0%E5%B0%84/" class="sidebar__item" data-category="技术" data-year="2021">
+              <time class="sidebar__date" datetime="2021-02-26T16:00:00.000Z">02-27</time>
+              <span class="sidebar__post-title">Base-高度图与视差映射</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2020">2020</div>
+            
+            <a href="/2020/06/04/Dev-%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE-A%E6%98%9F%E7%AE%97%E6%B3%95%E5%8F%AF%E8%A7%86%E5%8C%96/" class="sidebar__item" data-category="Dev" data-year="2020">
+              <time class="sidebar__date" datetime="2020-06-03T16:00:00.000Z">06-04</time>
+              <span class="sidebar__post-title">Dev-开源项目-A*算法可视化</span>
+            </a>
+          
+            
+            <a href="/2020/05/29/Dev-%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE-%E9%9F%B3%E9%A2%91%E5%8F%AF%E8%A7%86%E5%8C%96/" class="sidebar__item" data-category="Dev" data-year="2020">
+              <time class="sidebar__date" datetime="2020-05-28T16:00:00.000Z">05-29</time>
+              <span class="sidebar__post-title">Dev-开源项目-音频可视化</span>
+            </a>
+          
+            
+            <a href="/2020/04/17/Base-PBR/" class="sidebar__item" data-category="技术" data-year="2020">
+              <time class="sidebar__date" datetime="2020-04-16T16:00:00.000Z">04-17</time>
+              <span class="sidebar__post-title">Base-PBR</span>
+            </a>
+          
+            
+            <a href="/2020/04/13/Base-TAA/" class="sidebar__item" data-category="技术" data-year="2020">
+              <time class="sidebar__date" datetime="2020-04-12T16:00:00.000Z">04-13</time>
+              <span class="sidebar__post-title">Base-时域抗锯齿 TAA</span>
+            </a>
+          
+            
+            <a href="/2020/04/13/Base-%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%B8%B2%E6%9F%93/" class="sidebar__item" data-category="技术" data-year="2020">
+              <time class="sidebar__date" datetime="2020-04-12T16:00:00.000Z">04-13</time>
+              <span class="sidebar__post-title">Base-色彩空间与线性渲染</span>
+            </a>
+          
+            
+            <a href="/2020/04/02/Base-%E6%B8%B2%E6%9F%93%E7%AE%A1%E7%BA%BF/" class="sidebar__item" data-category="技术" data-year="2020">
+              <time class="sidebar__date" datetime="2020-04-01T16:00:00.000Z">04-02</time>
+              <span class="sidebar__post-title">Base-渲染管线</span>
+            </a>
+          
+            
+            <a href="/2020/03/01/Base-%E5%8D%A1%E9%80%9A%E6%B8%B2%E6%9F%93/" class="sidebar__item" data-category="技术" data-year="2020">
+              <time class="sidebar__date" datetime="2020-02-29T16:00:00.000Z">03-01</time>
+              <span class="sidebar__post-title">Base-卡通渲染</span>
+            </a>
+          
+            
+            <a href="/2020/01/02/Base-%E5%BC%95%E6%93%8E%E6%A2%B3%E7%90%86/" class="sidebar__item" data-category="技术" data-year="2020">
+              <time class="sidebar__date" datetime="2020-01-01T16:00:00.000Z">01-02</time>
+              <span class="sidebar__post-title">Base-引擎梳理</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2019">2019</div>
+            
+            <a href="/2019/09/01/Base-%E5%8D%B7%E7%A7%AF%E4%B8%8E%E9%AB%98%E6%96%AF%E6%A8%A1%E7%B3%8A/" class="sidebar__item" data-category="技术" data-year="2019">
+              <time class="sidebar__date" datetime="2019-08-31T16:00:00.000Z">09-01</time>
+              <span class="sidebar__post-title">Base-卷积与高斯模糊</span>
+            </a>
+          
+            
+            <a href="/2019/07/31/Base-%E9%80%8F%E6%98%8E%E6%B8%B2%E6%9F%93/" class="sidebar__item" data-category="技术" data-year="2019">
+              <time class="sidebar__date" datetime="2019-07-30T16:00:00.000Z">07-31</time>
+              <span class="sidebar__post-title">Base-透明渲染</span>
+            </a>
+          
+            
+            <a href="/2019/07/28/Base-%E6%B3%95%E7%BA%BF%E8%B4%B4%E5%9B%BE/" class="sidebar__item" data-category="技术" data-year="2019">
+              <time class="sidebar__date" datetime="2019-07-27T16:00:00.000Z">07-28</time>
+              <span class="sidebar__post-title">Base-法线贴图</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2018">2018</div>
+            
+            <a href="/2018/03/01/Base-%E5%AF%BC%E6%95%B0%E4%B8%8E%E5%BE%AE%E5%88%86%E5%9C%A8%E5%9B%BE%E5%BD%A2%E5%AD%A6%E4%B8%AD%E7%9A%84%E5%BA%94%E7%94%A8/" class="sidebar__item" data-category="技术" data-year="2018">
+              <time class="sidebar__date" datetime="2018-02-28T16:00:00.000Z">03-01</time>
+              <span class="sidebar__post-title">Base-导数与微分在图形学中的应用</span>
+            </a>
+          
+            
+            <a href="/2018/02/01/Base-%E5%90%84%E4%B8%AA%E5%9D%90%E6%A0%87%E7%A9%BA%E9%97%B4/" class="sidebar__item" data-category="技术" data-year="2018">
+              <time class="sidebar__date" datetime="2018-01-31T16:00:00.000Z">02-01</time>
+              <span class="sidebar__post-title">Base-各个坐标空间</span>
+            </a>
+          
+            
+            <a href="/2018/01/22/Base-%E6%95%B0%E5%AD%A6/" class="sidebar__item" data-category="技术" data-year="2018">
+              <time class="sidebar__date" datetime="2018-01-21T16:00:00.000Z">01-22</time>
+              <span class="sidebar__post-title">Base-矩阵和向量</span>
+            </a>
+          
+        </nav>
+      
+    </div>
+  </div>
+  <div class="sidebar-resizer" id="globalSidebarResizer" role="separator" aria-label="调整全局目录宽度" aria-orientation="vertical" aria-valuemin="280" aria-valuemax="480" aria-valuenow="320" tabindex="0"></div>
+</aside>
+
+    <main class="main" id="mainContent" tabindex="-1">
+      
+<article class="post">
+  <div class="container post__layout">
+    <header class="post__header">
+      <div class="post__meta">
+        <time datetime="2026-10-29T16:00:00.000Z">2026 年 10 月 30 日</time>
+        
+          <span class="post__category">
+            
+              <a href="/categories/Loy/">Loy</a>
+            
+          </span>
+        
+        
+          
+          <span class="post__views" aria-label="文章阅读量">
+            阅读 <span id="vercount_value_page_pv" data-base="0" aria-live="polite">加载中…</span>
+          </span>
+        
+      </div>
+      <h1 class="post__title">Loy-经济学入门（中）——企业、货币与政策</h1>
+      
+        <div class="post__tags">
+          
+            <a href="/tags/%E7%BB%8F%E6%B5%8E/" class="tag">#经济</a>
+          
+        </div>
+      
+    </header>
+
+    <aside class="post-toc" id="postToc" aria-label="文章目录" hidden>
+      <div class="post-toc__resizer" id="postTocResizer" role="separator" aria-label="调整文章目录宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="420" aria-valuenow="280" tabindex="0"></div>
+      <button class="post-toc__toggle" id="postTocToggle" type="button" aria-expanded="true" aria-controls="postTocNav">
+        <span>文章目录</span>
+        <svg class="post-toc__chevron" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5.5 7.5 10 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <nav class="post-toc__nav" id="postTocNav"></nav>
+    </aside>
+
+    <div class="post__content">
+      <p>自来水为什么往往只有一家供应商？同一个座位为什么能卖两种票价？中篇先用成本结构、定价权和交易成本解释企业的选择，再把视角拉到整个经济，追踪统计指标、银行信贷、利率和政府支出之间的关系。</p>
+<p>想理解企业怎么定价、哪些业务适合外包，可以先读第 10—12 章。想看懂经济数据和降息消息，从第 13 章的统计口径读到第 16 章的财政政策。只想弄清银行怎样创造存款，可以直接读第 14 章。</p>
+<span id="more"></span>
+
+<h2 id="reading-guide">本篇导读</h2>
+
+<a href="/2026/10/29/Loy-%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%85%A5%E9%97%A8%EF%BC%88%E4%B8%8A%EF%BC%89/" title="Loy-经济学入门（上）——选择、价格与市场失灵">上篇·选择、价格与市场失灵</a> · **中篇·企业、货币与政策** · <a href="/2026/10/31/Loy-%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%85%A5%E9%97%A8%EF%BC%88%E4%B8%8B%EF%BC%89/" title="Loy-经济学入门（下）——金融周期、制度与经济思想">下篇·金融周期、制度与经济思想</a>
+
+<ul>
+<li><a href="#chapter-10">第 10 章　为什么自来水只能有一家——垄断与管制</a> — 让两家各埋一套管网，技术上做得到，账算下来没人干</li>
+<li><a href="#chapter-11">第 11 章　同一件东西为什么卖不同价——价格歧视</a> — 同一排座位学生 35 成人 60，差的 25 元和成本无关</li>
+<li><a href="#chapter-12">第 12 章　公司为什么不无限变大——交易成本与企业边界</a> — 水饺公司买面粉买猪肉，只把配方和那条灌装线留在自己手里</li>
+<li><a href="#chapter-13">第 13 章　三个数字的构造与谎言——GDP、通胀、失业</a> — 统计局公布数据那天，最少听到的是「这三个数怎么算出来的」</li>
+<li><a href="#chapter-14">第 14 章　钱是印出来的，还是借出来的——货币创造</a> — 银行放的那一百万，并不是别人存进来的</li>
+<li><a href="#chapter-15">第 15 章　央行调一个利率，为什么能影响房贷、汇率和股价</a> — 美联储加息十一次，同一种房贷的利率两年翻倍</li>
+<li><a href="#chapter-16">第 16 章　政府借钱花，什么时候是良药，什么时候是毒药</a> — 日本欠两年半的产出没崩，希腊欠一年三成却要靠救助</li>
+</ul>
+<h2 id="chapter-10">10. 为什么自来水只能有一家——垄断与管制</h2>
+
+<p>一个城市要供水，通常只有一套管网。让两家公司各埋一套管子、各配一套泵站、各抄一遍表，技术上做得到，账算下来没人愿意干。这不是哪条法律规定的，是成本结构自己长成这样的。</p>
+<p>“只能有一家”紧接着引出一串更难的问题。既然只有一家，它凭什么不多收钱？不许它涨价，它凭什么还有钱修管道？派人去定这个价，派去的人会不会慢慢站到被管制的那一边？</p>
+<p>本篇讲垄断，重点不在”垄断很坏”这个结论，而在更具体的一问：当成本结构天然排斥竞争时，社会该拿它怎么办。拆掉、管住、收归国有，三条路都有人走过，都留下了账单。难处从来不是”要不要管”，而是管哪一段、按什么标准、谁来管监管者。</p>
+<h3 id="1-一条街不能埋两遍管子"><a href="#1-一条街不能埋两遍管子" class="headerlink" title="1. 一条街不能埋两遍管子"></a>1. 一条街不能埋两遍管子</h3><p>北方某个地级市，城区人口八十万，管网几千公里，固定资产是几十亿量级。假设放开准入，第二家公司进场。它不必重铺全部管网，只在最赚钱的几个新建小区铺管子，把老城区和管网末梢留给原来那家。</p>
+<p>这在商业上完全理性，结果很糟：新小区用便宜水，老城区用贵水，而老城区的管道恰恰最需要钱维护。这叫<strong>撇奶油</strong>——在管网这种资产上，竞争不会发生在全部市场，它挑肥的部分发生。</p>
+<h4 id="1-1-模型的假设"><a href="#1-1-模型的假设" class="headerlink" title="1.1 模型的假设"></a>1.1 模型的假设</h4><p>设总成本 C(Q) &#x3D; F + cQ，F 是固定成本（水厂、管网），c 是每多供一吨水的边际成本。F 很大，c 很小，平均成本 AC &#x3D; F&#x2F;Q + c 随产量增加而持续下降。</p>
+<p>若市场只容得下一家企业不亏本，两家同时存在就是浪费，它们各自要摊一遍 F。这叫<strong>自然垄断</strong>，严格说法是成本具有<strong>次可加性</strong>：一家生产全部产量的总成本，低于多家分别生产同样产量的成本之和。</p>
+<table>
+<thead>
+<tr>
+<th>年售水量 Q</th>
+<th>固定成本 F（亿元）</th>
+<th>边际成本 c（元&#x2F;吨）</th>
+<th>平均成本（元&#x2F;吨）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2 亿</td>
+<td>20</td>
+<td>0.6</td>
+<td>10.6</td>
+</tr>
+<tr>
+<td>5 亿</td>
+<td>20</td>
+<td>0.6</td>
+<td>4.6</td>
+</tr>
+<tr>
+<td>10 亿</td>
+<td>20</td>
+<td>0.6</td>
+<td>2.6</td>
+</tr>
+<tr>
+<td>20 亿</td>
+<td>20</td>
+<td>0.6</td>
+<td>1.6</td>
+</tr>
+</tbody></table>
+<p>需求越大，平均成本越低，先到者的优势越明显。后来者不是不努力，是它起步时摊的固定成本就不一样。</p>
+<p>这依赖三条假设同时站住：需求规模相对固定成本有限；技术不把固定成本大幅削掉；设施不可分割，或者分割成本高到不划算。任一条松动，结论就要改写。</p>
+<h4 id="1-2-边界：自然垄断会自己消失"><a href="#1-2-边界：自然垄断会自己消失" class="headerlink" title="1.2 边界：自然垄断会自己消失"></a>1.2 边界：自然垄断会自己消失</h4><p>需求增长拆掉第一条。五万人的县城，一家水厂够用；两千万人的都市圈，供水可以分几个片区各自成网，片区间还有原水调配的竞争。规模经济的边界在哪，是实证问题，不是定义问题。</p>
+<p>技术拆掉第二条。长途电话曾被认为有自然垄断性质，光纤容量上来之后，同一根缆承载的通信量涨了几个数量级，单位成本掉下去，多家竞争就出现了；移动通信替代固话，又把本地环路那一段的自然垄断属性削掉一大块。分布式光伏和储能对配电网的冲击属于同类问题，还在争。</p>
+<p>第三条牵出一个更细的理论。鲍莫尔、潘扎、威利格在 1980 年代论证过<strong>可竞争市场</strong>：即使只有一家企业，只要进入和退出不需要成本，潜在进入者的威胁就足以把价格压到成本上。它在自来水、电网上几乎不成立，因为这些资产一旦投下去就沉没了，管道埋进地下，第二家公司不想要也搬不走。假设太强，强到只能解释飞机这种资产可以移走的行业。</p>
+<p>判断顺序因此是：先问成本是否次可加，再问沉没成本有多深，然后才轮到挑工具。顺序错了，工具一定用错。</p>
+<h3 id="2-按边际成本定价，公司就破产"><a href="#2-按边际成本定价，公司就破产" class="headerlink" title="2. 按边际成本定价，公司就破产"></a>2. 按边际成本定价，公司就破产</h3><p>水价听证会上最常听到的一句是”成本多少就定多少”。听着公道，落到自然垄断上立刻撞墙：若令 P &#x3D; c，收入是 cQ，总成本是 F + cQ，亏损恰好等于 F，管道越密亏得越多。这叫<strong>边际成本定价悖论</strong>——价格等于边际成本时配置效率最高，可企业收不回固定成本，长期无法维持。</p>
+<p>出路有四条，各有毛病。</p>
+<p><strong>平均成本定价</strong>令 P &#x3D; AC，收支平衡；代价是价格高于边际成本，一部分用户被挡在门外。这是最常见的做法，也最容易被骂”水价太贵”。</p>
+<p><strong>两部制</strong>把价格拆成固定容量费和接近边际成本的单价。居民电费的”基本电费 + 阶梯电价”、电话的”月租 + 通话费”都是这个逻辑；难点是固定那笔会伤到用量小的用户。</p>
+<p><strong>拉姆齐定价</strong>按需求弹性反向加成，跑不掉的用户多摊。思路来自拉姆齐 1927 年关于税收的论文。效率含义清楚，分配含义很难看——跑不掉的往往正是低收入用户。</p>
+<p><strong>财政补贴</strong>账面干净，但钱来自税收，成本只换了科目；成了惯例，降本动力就弱了。</p>
+<table>
+<thead>
+<tr>
+<th>定价规则</th>
+<th>价格定在哪</th>
+<th>固定成本由谁承担</th>
+<th>主要问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>边际成本定价</td>
+<td>P &#x3D; c</td>
+<td>无人承担，企业亏损</td>
+<td>长期不可维持</td>
+</tr>
+<tr>
+<td>平均成本定价</td>
+<td>P &#x3D; AC</td>
+<td>全体用户按量分摊</td>
+<td>产量偏低，有效率损失</td>
+</tr>
+<tr>
+<td>两部制</td>
+<td>固定费 + 接近 c 的单价</td>
+<td>用户按接入容量分摊</td>
+<td>小用户负担重</td>
+</tr>
+<tr>
+<td>拉姆齐定价</td>
+<td>按弹性反向加成</td>
+<td>弹性低的用户多摊</td>
+<td>分配上难以为继</td>
+</tr>
+</tbody></table>
+<h4 id="2-1-管制的三种手法"><a href="#2-1-管制的三种手法" class="headerlink" title="2.1 管制的三种手法"></a>2.1 管制的三种手法</h4><p><strong>回报率管制</strong>最老：核定成本基数，允许企业在成本之上赚一个合理回报率。企业没有降本激励，成本越高，允许的利润绝对额越大。1962 年阿弗奇和约翰逊还指出一层扭曲：资本相对劳动”便宜”，企业倾向多用资本少用劳动，形成过度投资，这就是 <strong>A-J 效应</strong>。</p>
+<p><strong>价格上限管制</strong>来自 1980 年代英国公用事业私有化的实践，李特查尔德在 1983 年的报告里提出 RPI-X：价格每年按通胀率减一个效率因子上涨，省下的归企业，激励方向就对了。问题跟着来：上限定松了企业白赚，定紧了维护和质量先被牺牲；上限几年要重设，重设时参照上期实际成本，省下的好处又被收回去，这叫<strong>棘轮效应</strong>。</p>
+<p><strong>特许经营竞标</strong>是德姆塞茨 1968 年的思路：让企业在竞标桌上竞争，赢家拿独家经营权，用事前竞争替代事后竞争。麻烦在合同写不全——二十年后管网状况、服务标准没法在签约时写清，于是不断重新谈判；资产专用性又让在位者在换约时占尽便宜。</p>
+<p>三条路的共同敌人是同一个：<strong>信息</strong>。企业知道自己的成本曲线，监管者只看得到报表。</p>
+<h4 id="2-2-管制俘虏"><a href="#2-2-管制俘虏" class="headerlink" title="2.2 管制俘虏"></a>2.2 管制俘虏</h4><p>1971 年，施蒂格勒提出管制并不总是公共利益的产物，它也可能是产业自己争取来的安排：限制进入，帮在位者挡住竞争者；成本由分散的消费者承担，收益由集中的产业获得。</p>
+<p>这个视角后来被概括为<strong>管制俘虏</strong>。它不是说监管者都被收买，而是说激励结构本身有偏向：被管制的一方有全职团队和明确诉求，消费者一方是散的，听证会来几个人，开完就散了。</p>
+<p>所以公用事业的治理很少只靠”定个好价格”，真正起作用的是成本信息透明到什么颗粒度、监管机构是否独立、司法审查能不能介入。</p>
+<h3 id="3-美国诉微软：拆一家不是自然垄断的公司"><a href="#3-美国诉微软：拆一家不是自然垄断的公司" class="headerlink" title="3. 美国诉微软：拆一家不是自然垄断的公司"></a>3. 美国诉微软：拆一家不是自然垄断的公司</h3><p>1998 年 5 月，美国司法部和二十个州起诉微软。事实基础大致是：Windows 在个人电脑操作系统上占压倒性份额；IE 与 Windows 捆绑，不单独计价；微软还与电脑厂商签订许可条款，限制它们推广其他浏览器。2000 年 6 月，地区法官杰克逊判决将微软一分为二。2001 年 6 月，哥伦比亚特区联邦上诉法院推翻拆分判决，但维持了”非法维持垄断地位”的认定；同年 11 月和解，2002 年获法院批准。</p>
+<p>微软的壁垒不是成本结构的。软件确实高固定成本、低边际成本，看着像自然垄断，但它的固定成本不构成次可加性的强制——没有物理上的理由说一套一定比两套便宜到别人进不来。挡住进入者的是需求侧的三样东西：应用生态的网络效应、用户的转换成本、电脑厂商的预装位置。</p>
+<p>美国反托拉斯法把”通过更优产品自然获得的地位”与”通过排除行为维持的地位”分开处理：前者合法，罚它等于罚成功；后者是竞争被人为终止，那才是要管的东西。</p>
+<p>由此得到一个推论：<strong>工具必须匹配成因。</strong> 自然垄断可以用价格管制、特许经营、公有化；靠网络效应和排除行为形成的地位，价格管制几乎无效，你没法给一个免费的浏览器定价。</p>
+<p>熊彼特 1942 年在《资本主义、社会主义与民主》里给过一个反向论证：垄断利润是对创新的临时奖励，静态的效率损失要用动态的技术进步来抵。这个论证有道理，证据却是混杂的：一派研究认为市场集中度和创新是倒 U 型关系，另一派在多数行业里找不到稳定关系。这一点学界没有定论。</p>
+<p>还有个常被提到的后见之明：微软没挡住 Google，也没挡住 iPhone。有人说这说明干预多余；也有人说，正因为持续的反垄断压力和平台转移，微软才没能把 Windows 的垄断延伸到下一个市场。</p>
+<h3 id="4-标准必要专利：当标准成为壁垒"><a href="#4-标准必要专利：当标准成为壁垒" class="headerlink" title="4. 标准必要专利：当标准成为壁垒"></a>4. 标准必要专利：当标准成为壁垒</h3><p>一部智能手机里，涉及通信标准的专利可能上千件。5G、Wi-Fi、视频编码的共同点是标准只能有一套——两家公司各自定义一套互不兼容的 5G，整个产业就没法运转。</p>
+<p>技术一旦写进标准，实施者就无法绕开，绕开意味着产品不能互联。这时它叫<strong>标准必要专利</strong>（SEP）。标准组织因此要求权利人在纳入标准之前承诺按 <strong>FRAND</strong> 条款许可：公平、合理、无歧视。你享受了”被写进标准”的好处，就得接受许可费受约束。</p>
+<p>问题在于”合理”两个字没有统一定义，由此长出两种病。</p>
+<p><strong>专利劫持</strong>：标准已锁定、产线已投下去，权利人此时提出远超技术贡献的许可费，实施者只能接受或停产。谈判力的来源不是技术，是时机。</p>
+<p><strong>许可费堆叠</strong>：单个权利人收 1% 听着不多，但基数是整机售价，而这样的权利人有一百个，加起来就吃掉全部毛利。</p>
+<p>2015 年 2 月，中国国家发展改革委认定高通公司滥用市场支配地位，理由包括以整机批发价格为许可费基数、把非必要专利与必要专利捆绑许可、对过期专利继续收费，罚款 60.88 亿元人民币，约为其上一年度中国境内销售额的 8%。</p>
+<p>争议点恰好落在基数上：以整机还是以芯片为基数，算出来能差一个数量级。以整机为基数，收益与技术贡献不成比例；以芯片为基数，又可能低估技术在整机体验中的价值。没有共识。</p>
+<p>还有一层：真正有威慑力的往往不是赔偿，是禁令。美国最高法院 2006 年在 eBay 诉 MercExchange 案中确立四要素检验，否定了”专利侵权即自动禁令”。禁令不容易拿到，劫持的杠杆就短一截；容易拿到，FRAND 承诺就形同虚设。</p>
+<h3 id="5-平台：赢家通吃是不是同一种垄断"><a href="#5-平台：赢家通吃是不是同一种垄断" class="headerlink" title="5. 平台：赢家通吃是不是同一种垄断"></a>5. 平台：赢家通吃是不是同一种垄断</h3><p>搜索、电商、社交、应用商店通常对一边免费、靠另一边收费，用户规模越大，对另一边的价值越高。</p>
+<p>罗歇和梯若尔在 2000 年代提出的<strong>双边市场</strong>框架里，核心一条是价格结构不等于成本结构：平台对一边免费甚至补贴，因为那一边的参与本身就是另一边付费的原因。信用卡对持卡人补贴、对商户收费，搜索引擎对用户免费、对广告主收费。这不是掠夺性定价。</p>
+<p>决定势力大小的是<strong>多归属</strong>的难易。用户能同时装三个购物 App、商家也能同时上三个平台，势力就有限，平台必须为每次交易报价；反过来，两边都只能待在一个平台上，定价权就很大。所以平台垄断的强弱主要不看份额，看”能不能走”。</p>
+<h4 id="5-1-传统工具为什么在这里失灵"><a href="#5-1-传统工具为什么在这里失灵" class="headerlink" title="5.1 传统工具为什么在这里失灵"></a>5.1 传统工具为什么在这里失灵</h4><p>反垄断有个常用测试：假设企业把价格提高一个不大的幅度（通常 5% 到 10%）且不是暂时的，需求会流失多少？流失少，说明有市场势力。这叫 SSNIP，在价格为正的市场里好用。</p>
+<p>放到免费平台上就没法用——价格是零，涨 5% 还是零。替代指标被提出来：质量下降、隐私变差、广告变多、创新变慢，方向都对，却都难以量化，也难以在法庭上作为边界清晰的证据。监管因此常退回到行为层面：不许排他协议、不许自我优待、必须允许数据导出。</p>
+<p>2017 年 6 月，欧盟委员会认定 Google 在比较购物服务中滥用支配地位，罚款 24.2 亿欧元；2018 年 7 月 Android 案罚款 43.4 亿欧元。2020 年，美国众议院司法委员会反垄断小组委员会发布了一份数字市场竞争调查。</p>
+<p>争议在两处。一是市场定义：相关市场是”搜索广告”还是”注意力”？定义不同，份额算出来完全不同。二是赢家通吃可不可持续：支持监管的一方说网络效应会自我加固，反对的一方指出历史上 MySpace、诺基亚都倒过。这两点学界都没有定论。</p>
+<h3 id="6-拆、管、还是收归国有"><a href="#6-拆、管、还是收归国有" class="headerlink" title="6. 拆、管、还是收归国有"></a>6. 拆、管、还是收归国有</h3><p>回到最开始的问题，几种工具的逻辑和失效方式可以并排看。</p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>做法</th>
+<th>适用条件</th>
+<th>主要失效方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>结构性拆分</td>
+<td>把垄断环节与竞争环节分开，或按地域拆</td>
+<td>壁垒来自规模而非生态，拆后各段仍能独立运转</td>
+<td>拆出的公司失去规模经济，环节间协调成本上升</td>
+</tr>
+<tr>
+<td>价格与准入管制</td>
+<td>定价格上限、定接入条件、强制开放网络</td>
+<td>环节不可拆，沉没成本极高</td>
+<td>管制俘虏、信息不对称、棘轮效应</td>
+</tr>
+<tr>
+<td>公有化</td>
+<td>政府持有并经营</td>
+<td>目标多元、难以用合同写清，分配目标优先</td>
+<td>软预算约束、政治定价、降本激励弱</td>
+</tr>
+<tr>
+<td>特许经营竞标</td>
+<td>定期竞标独家经营权</td>
+<td>服务可标准化，合同可写清</td>
+<td>合同不完全、重新谈判、在位者锁定</td>
+</tr>
+</tbody></table>
+<p>英国在 1980 年代末到 1990 年代初把水务（1989 年）和电力（1990 年）私有化，同时引入 RPI-X 价格上限，形成”私有 + 强管制”的模式。效率指标和投资水平有改善，但价格、分红、漏水率长期是政治议题。</p>
+<p>美国加州在 1990 年代末放开批发电力市场，却冻结了零售电价，2000 到 2001 年批发电价飙升时成本无法传导，太平洋燃气与电力公司（PG&amp;E）陷入破产。这个案例常被用来说明：<strong>只放开一半比不放开更糟。</strong></p>
+<p>玻利维亚科恰班巴 2000 年的”水战”是另一个方向。外资接手供水特许经营后涨价，引发大规模抗议，合同最终终止。它的含义不在于”私有化一定失败”，而在于这类服务的合法性本身就是治理的一部分：价格再符合成本，程序上说不通也维持不下去。</p>
+<p>中国是另一套组合：城市供水、供电以国有企业为主，价格实行政府定价或政府指导价，配套成本监审和听证程序。争论通常不在”要不要管”，而在成本监审的独立性和交叉补贴的透明度。</p>
+<h4 id="6-1-还没解决的三件事"><a href="#6-1-还没解决的三件事" class="headerlink" title="6.1 还没解决的三件事"></a>6.1 还没解决的三件事</h4><p>自然垄断的边界在移动。分布式发电、储能、需求侧响应正在改变配电网的经济学。如果大量用户自己能发电、能储电，原来”一张网必须独一无二”的前提就松动了，松到什么程度，还在摸索。</p>
+<p>所有制和效率的关系没有干净答案。跨国比较的结论不一致，因为结果高度依赖监管质量、竞争环境和问责机制，而不是所有权本身。</p>
+<p>平台垄断该用哪套法也还没有答案。用公用事业的管制框架去管平台，会碰上”没有价格可管”的难题；用传统反托拉斯框架，又会碰上”市场定义不清”的难题。各国目前的做法是拼凑：行为禁令加互操作性要求加事前规则。</p>
+<h3 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h3><p>回到那条埋了管子的街。管网只有一家，不是因为有人禁止第二家进入，而是因为固定成本太大、边际成本太小、资产沉没太深，两家同时存在在算术上就是浪费。</p>
+<p>在这个结构上，效率最高的价格是边际成本，而边际成本价格收不回固定成本。所以现实里没有”正确的水价”，只有在几种不完美之间选一种，选哪一种，是政治问题，不是技术问题。</p>
+<p>定价权一旦交到监管者手里，新问题就开始了：监管者知道得比企业少，被管制的一方比消费者一方更有组织。管制俘虏不是道德败坏，是激励结构的必然倾向，只能靠制度细节去对冲。</p>
+<blockquote>
+<p>垄断不是一个道德判断，是一个成本结构的名字。治它的工具必须匹配它的成因。</p>
+</blockquote>
+<p>把自来水的办法用到软件上，会管错；把反托拉斯的办法用到管网上，会拆坏。</p>
+<h3 id="自测"><a href="#自测" class="headerlink" title="自测"></a>自测</h3><ol>
+<li>城市的供水是自然垄断，出租车呢？分别指出它们的固定成本、边际成本和沉没成本，判断哪一个更接近自然垄断。</li>
+<li>若监管者要求自来水公司按边际成本定价、同时用财政补贴弥补亏损，短期和长期各会出现什么问题？</li>
+<li>搜索平台对用户免费、对广告主收费。为什么”免费”会让传统的涨价测试失效？失效之后还能用什么替代指标？</li>
+</ol>
+<h3 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h3><ul>
+<li>N. Gregory Mankiw，《经济学原理》中「垄断」「垄断竞争」相关章节。</li>
+<li>George Stigler, “The Theory of Economic Regulation”, <em>Bell Journal of Economics and Management Science</em>, 1971.</li>
+<li>Harvey Averch, Leland Johnson, “Behavior of the Firm Under Regulatory Constraint”, <em>American Economic Review</em>, 1962.</li>
+<li>Harold Demsetz, “Why Regulate Utilities?”, <em>Journal of Law and Economics</em>, 1968.</li>
+<li>William Baumol, John Panzar, Robert Willig, <em>Contestable Markets and the Theory of Industry Structure</em>, 1982.</li>
+<li>Stephen Littlechild, <em>Regulation of British Telecommunications’ Profitability</em>, 1983（RPI-X 的出处）。</li>
+<li>Jean-Charles Rochet, Jean Tirole, “Platform Competition in Two-Sided Markets”, <em>Journal of the European Economic Association</em>, 2003.</li>
+<li>Joseph Schumpeter, <em>Capitalism, Socialism and Democracy</em>, 1942（创造性毁灭）。</li>
+<li>美国诉微软案（United States v. Microsoft Corp.）1998–2002 年的判决与和解文件。</li>
+<li>中国国家发展改革委 2015 年对高通公司滥用市场支配地位的处罚决定。</li>
+<li>欧盟委员会 2017 年 Google 比较购物案、2018 年 Android 案的处罚公告。</li>
+</ul>
+<h2 id="chapter-11">11. 同一件东西为什么卖不同价——价格歧视</h2>
+
+<p>同一家电影院，同一个影厅，同一排座位：学生 35 元，成人 60 元，周二全场半价。影院没有因为学生坐得更靠后而少交房租，放映机的电费也不会因为观众是谁而变化。票价差出来的那 25 元，和成本没有关系。</p>
+<p>这种”同样的东西、不同的价”到处都是：景区对六十岁以上的老人免票，软件分家庭版和专业版，同一架飞机的经济舱能卖出好几种价格。把它们摆在一起看，会发现它们不是零散的商业习惯，而是同一套技术在反复使用。</p>
+<p>这套技术有个不太好听的名字，叫价格歧视。它在经济学里是中性的，指的是对同一件东西向不同的买家收不同的价，而差价不来自成本差别。名字容易让人以为是骂人，所以先把结论放前面：它既可能让一部分人付得更多，也可能让另一部分人第一次买得起。这一讲要拆的，是它什么时候是哪一种。</p>
+<p>口径先说清。下面的框架来自教科书和产业组织理论，成立需要几个前提：卖方有定价权，能把买家分开，被分开的买家之间没法转手。现实里这三条常常只成立一半，所以每节的后半段我会讲它在哪儿失灵。只记住”价格歧视是坏事”或者”价格歧视是本事”，这一篇就白读了。</p>
+<h3 id="1-一张价目表上的三种做法"><a href="#1-一张价目表上的三种做法" class="headerlink" title="1. 一张价目表上的三种做法"></a>1. 一张价目表上的三种做法</h3><p>先看三个不相干的场景。</p>
+<p>电影院的价目表上写着成人、学生、儿童三档，检票时要看证件。同一场次、同一部片子，三档价格之间没有任何服务差异。</p>
+<p>同一趟航班，提前三个月订的票和起飞前一天订的票差出几倍。差的不只是价格，还有退改签规则、能不能选座、能不能带行李。</p>
+<p>同一套软件，家庭版不能商用、导出带水印，专业版可以；企业版再加权限管理和审计日志。三个版本的代码库基本是同一个。</p>
+<p>三个场景的共同点不是”贵”，而是<strong>同一样东西在不同人手里价格不同，而这个不同解释不了成本</strong>。Pigou 在 1920 年的《福利经济学》里把这件事分成三类，这套分法今天还在用。</p>
+<p>一级价格歧视，是向每个买家收他愿意付的最高价。现实里最接近的是讨价还价：二手车、二手房、古董、装修报价，成交价取决于对方估出了你多少底线。拍卖也属于这类，它要求卖家对每个人的支付意愿判断得相当准，且这些买家之间不能通气。</p>
+<p>二级价格歧视不按人分，而是摆出一组选项让买家自己挑。买五送一、阶梯电价、家庭版和专业版、优惠券、套餐，都是这个逻辑。卖家不知道你是谁，但知道面对这组选项你会怎么选——你选择的行为本身，暴露了你的类型。</p>
+<p>三级价格歧视按可观察的标签分组：学生、老人、军人、本地居民、新客户、会员等级、国家或地区。标签必须能被验证，否则低价那一档会漏给不该拿的人。三种类型并不互斥，一张实际的定价表往往同时用了几种。</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>用什么区分买家</th>
+<th>常见形态</th>
+<th>需要的前提</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一级</td>
+<td>每个人的支付意愿</td>
+<td>一对一议价、拍卖、个性化定价</td>
+<td>能估准底线，且买家之间不串通</td>
+</tr>
+<tr>
+<td>二级</td>
+<td>买家自己的选择</td>
+<td>版本、套餐、优惠券、阶梯用量</td>
+<td>选项设计得让高意愿者不愿选低价档</td>
+</tr>
+<tr>
+<td>三级</td>
+<td>可验证的群体标签</td>
+<td>学生票、老年票、地区差价、会员价</td>
+<td>标签可验证，群体之间无法转售</td>
+</tr>
+</tbody></table>
+<p>这里有个绕不开的判断题：什么叫”同一件东西”。</p>
+<p>深夜配送比白天贵，不是歧视，是成本不同。机票的改签权、退票权、行李额本身是不同产品——灵活性有成本，航司要为它留出座位、承担空座风险。把成本差异当成歧视是最常见的误判，很多”某某行业价格歧视”的指控都死在这一步。</p>
+<p>反过来，把歧视说成”服务差异”也是常见的辩护：软件家庭版和专业版之间那几项功能，多给一份的边际成本接近于零，那个”差异”是造出来的。</p>
+<p>所以判据只有一条：<strong>这个差价能不能用可核算的成本差解释。</strong> 能，就是不同产品；不能，就落在价格歧视的范围里。这条判据不完美，”可核算”本身就有争议，但比凭感觉判断可靠。</p>
+<h3 id="2-三级：学生票、老年票，和”标签”这件事"><a href="#2-三级：学生票、老年票，和”标签”这件事" class="headerlink" title="2. 三级：学生票、老年票，和”标签”这件事"></a>2. 三级：学生票、老年票，和”标签”这件事</h3><p>学生票是最容易被看见的一种。电影院设学生场，景区对老人免票或者半价，博物馆对学生优惠，火车票给学生折扣——最后这一项还额外限了次数和乘车区间。</p>
+<p>把这些政策的对象排一排，会发现一个共同点：他们大多是收入低、时间多的人。学生的日程比上班族灵活，退休老人的时间更不紧张，可以等工作日、等淡季、可以不去、可以换一家。上班族相反：假期固定，请假有成本，可替代的选择少。</p>
+<p>这就引出了三级歧视的经济学理由，它不是”谁更需要”，而是<strong>谁更跑得掉</strong>。对价格敏感的群体，提价会让他们直接消失，定价要低；对价格不敏感的群体，提价也不走，定价可以高。经济学把这种敏感程度叫需求价格弹性——弹性高的定低价，弹性低的定高价，这就是三级歧视的全部技术内容。</p>
+<p>用一组假设的数字算一遍。一家影院一百个座位，放一场的边际成本忽略不计。成人观众四十人，每人最多愿付六十元；学生六十人，每人最多愿付三十元。数字是为了看清机制编的，不是调查数据。</p>
+<table>
+<thead>
+<tr>
+<th>定价方式</th>
+<th>成人票价</th>
+<th>学生票价</th>
+<th>卖出的票</th>
+<th>收入</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>统一定价，取高价</td>
+<td>60</td>
+<td>60</td>
+<td>40</td>
+<td>2400</td>
+</tr>
+<tr>
+<td>统一定价，取低价</td>
+<td>30</td>
+<td>30</td>
+<td>100</td>
+<td>3000</td>
+</tr>
+<tr>
+<td>分群体定价</td>
+<td>60</td>
+<td>30</td>
+<td>100</td>
+<td>4200</td>
+</tr>
+</tbody></table>
+<p>单一定价六十元时，学生一个都不来，只卖出四十张；定价三十元时坐满了，收入三千；分群体定价同时拿下两边，收入四千二。这一行和第一行的差别值得停一下：收入涨了，卖出的票也多了。这不是巧合，而是三级歧视很典型的结果——它可以把原本被价格排除在外的人拉进来。第 6 节还会回来。</p>
+<p>现在讲边界。</p>
+<p>标签和弹性并不总是一致。家里条件好的学生，支付意愿和上班族没差别；反过来，一线城市里收入不高的年轻上班族，支付意愿可能比大学生还低。用”学生”这个标签去近似”低支付意愿”是一种粗糙的代理，误差多大，决定了政策是精准还是碰运气。</p>
+<p>验证成本也会咬人。学生票要查证件，证件能借、能伪造、能在网上买到。老年票的年龄门槛越低，查验越难做。中国火车票的学生优惠同时限了次数和乘车区间，表面上是定价规则，实际是在堵一条套利路径：只按身份不看行程，长期两地通勤的人就能一直用学生价。三级歧视的难点从来不在定价表，而在<strong>验证</strong>——验证不严，低价档会漏；验证太严，柜台前排起长队，成本又回来了。</p>
+<p>公平上的争议更硬。分群体定价之后，成人票价有可能高于”不分组会定的那个价”，只要成人需求足够大，卖家就有空间往上抬。说”学生在补贴成人”还是反过来，都要算了才知道，凭直觉经常算反。而且很多人的不满并不在钱上，在于”我多付的部分被拿去补贴了别人”——这是分配问题，不是效率问题。</p>
+<h3 id="3-二级：版本、舱位、优惠券"><a href="#3-二级：版本、舱位、优惠券" class="headerlink" title="3. 二级：版本、舱位、优惠券"></a>3. 二级：版本、舱位、优惠券</h3><p>二级歧视不靠标签，靠设计。卖家不知道你是谁，但知道你面对菜单会怎么选。最直白的一种是按用量收：云存储分 100G 和 1T，打印按页数收，软件按席位收，电价按阶梯收——用量大的人自然多付，卖家不需要判断谁是”大户”。</p>
+<p>另一种是版本。三档软件、三档会员、三档酒店房型，都是这个思路。这里有个容易被忽略的细节：很多版本之间的差别不是”多做出来的功能”，而是”少给的功能”。</p>
+<p>删掉一个已经写好的功能，成本接近于零，收益看起来也为零。但它有效，因为它保护了高价版：如果低价版什么都有，愿意付高价的人也会去买低价版。所以删功能的目的不是让产品变差，而是让产品<strong>对某一类人</strong>变差——对不愿为额外功能付钱的人，这个损失无所谓；对愿意付钱的人，这个损失恰好痛。</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>主要差别</th>
+<th>面向的买家</th>
+<th>限制手段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>家庭版</td>
+<td>单人使用、不可商用、导出带水印</td>
+<td>个人、学生</td>
+<td>授权条款加功能锁</td>
+</tr>
+<tr>
+<td>专业版</td>
+<td>多人协作、无水印、批量处理</td>
+<td>小团队、自由职业者</td>
+<td>按席位计费</td>
+</tr>
+<tr>
+<td>企业版</td>
+<td>权限管理、审计日志、服务承诺</td>
+<td>大公司、机构</td>
+<td>合同、部署方式、采购流程</td>
+</tr>
+</tbody></table>
+<p>同一份代码，靠条款、功能开关和计费单位，可以拆成三件商品。</p>
+<h4 id="3-1-为什么机票越近越贵，清仓服装越晚越便宜"><a href="#3-1-为什么机票越近越贵，清仓服装越晚越便宜" class="headerlink" title="3.1 为什么机票越近越贵，清仓服装越晚越便宜"></a>3.1 为什么机票越近越贵，清仓服装越晚越便宜</h4><p>两者都拿时间当区分工具，方向却相反，所以经常被混为一谈。</p>
+<p>机票临近起飞涨价，原因是买家的构成在变。提前几个月订票的，多是自费出行、行程确定、会货比三家的人，弹性高。临近才买的，多是出差、临时改期、公司报销的人，弹性低——他今天必须飞，没有第二个选择。价格于是被两股力同时往上推：剩余座位在减少，买家的弹性也在下降。</p>
+<p>再往细看，航司卖的不完全是座位，是”确定性”和”灵活性”。同一排座位，可免费改签的那张和不可改签的那张是两个产品：前者要航司承担你改期的风险，后者把风险留给你。1980 年代美国航空业用”周六过夜”区分商务客和休闲客——商务客不愿为了一张便宜票在外多住一晚。这条规则后来被多数传统航司逐步放宽或取消。</p>
+<p>清仓服装越晚越便宜，原因是卖方的处境在变。衣服季节性极强，过了季，库存每天都在贬值，还占着仓位和现金。这时候降价不是”给某类人优惠”，是”在价值归零之前把它换成钱”。愿意等到最后的人确实弹性更高，但主导这个价格的是<strong>库存的耐性</strong>，不是买家的标签。</p>
+<p>所以两者的区别可以压成一句：机票的价格在筛人，清仓的价格在清货。前者是典型的价格歧视，后者更接近跨期定价。跨期定价也算价格歧视的一种，但它的驱动力来自商品随时间变质和卖方的库存约束，不是买家群体之间的弹性差异。看到”越晚越便宜”，先问是商品在贬值，还是卖家在筛人。</p>
+<p>二级歧视的边界不止一条。</p>
+<p>数字产品的边际成本近零，这既是版本策略的土壤，也是它的软肋。盗版和免费替代会压缩版本空间；当竞争对手提供”什么都有”的版本时，阉割策略就失效了。这也是为什么”故意做坏”只在有市场势力时好用。</p>
+<p>消费者的反感是真实的。当限制显得人为——打印机墨盒加识别芯片、软件按设备锁授权、低价版锁死导出格式——它会被当成敌意，而不只是定价。这种反感有时停留在抱怨，有时会变成监管压力和诉讼。</p>
+<h3 id="4-捆绑：把两样东西卖成一个价"><a href="#4-捆绑：把两样东西卖成一个价" class="headerlink" title="4. 捆绑：把两样东西卖成一个价"></a>4. 捆绑：把两样东西卖成一个价</h3><p>捆绑销售看起来和价格歧视离得很远，其实是同一套逻辑的另一种用法。</p>
+<p>有线电视把频道打成包，办公软件把文字、表格、演示捆成套件，酒店把房间和早餐捆在一起，旅游产品把机票和酒店捆成”机加酒”。反向的操作也在发生：航空公司把行李、餐食、选座从票价里拆出来单收费——拆分和捆绑是同一枚硬币的两面。</p>
+<p>捆绑的核心不是”多卖一样东西”，而是<strong>降低支付意愿的分散度</strong>。这句话抽象，用两人两物的例子就清楚了。设两个买家、两样商品，边际成本为零，表格里是各自的最高支付意愿。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>文字处理</th>
+<th>电子表格</th>
+<th>两样合计</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>买家 A</td>
+<td>100</td>
+<td>20</td>
+<td>120</td>
+</tr>
+<tr>
+<td>买家 B</td>
+<td>20</td>
+<td>100</td>
+<td>120</td>
+</tr>
+</tbody></table>
+<p>分开卖、每样定价一百元：A 只买文字处理，B 只买电子表格，收入两百。分开卖、每样定价二十元：两人各买两样，收入八十。捆绑定价一百二十元：两人都买，收入两百四十。</p>
+<p>捆绑在这里赚得更多，原因很简单：A 和 B 的偏好是<strong>反向</strong>的。分开卖时只要定一个价，就一定会赶走一个人——定价高，另一个不买；定价低，两个都买但每单赚得少。捆绑把两个人的合计支付意愿压到了同一个数上，于是同一个价格能同时成交两笔。</p>
+<p>如果两人的偏好是同向的（都更想要文字处理），捆绑就没有这个作用。所以捆绑的前提是偏好分散，甚至是负相关。这也是打包在信息产品上特别常见的原因：组件的边际成本近零，但偏好差异很大。</p>
+<p>边界的模糊度在这里最高。</p>
+<p>一方面，捆绑常常确实省钱。买套件比单买便宜是常态，机票加酒店比分开订便宜也是常态。很多捆绑是卖方用折扣换销量，买方用一次决策换低价。</p>
+<p>另一方面，捆绑可以用来封锁市场。把必须用的东西（操作系统）和不必须的东西（浏览器、媒体播放器）绑在一起卖，竞争者就失去了入口——不是因为它产品更差，而是因为用户不需要再单独买一次。美国 1998 年起诉微软、欧盟委员会 2004 年裁决要求提供不含媒体播放器的 Windows 版本，以及之后围绕浏览器选择屏的争议，都属于这一类。争的不是”打包划不划算”，而是”打包有没有把另一个市场一起关掉”。</p>
+<p>判断标准因此不在形式，在效果：打包之后，竞争对手还能不能作为独立产品进入？如果答案是”不能”，那它就不只是定价问题，而是进入壁垒问题。</p>
+<p>至于福利，学界对捆绑没有统一结论。它同时可能降低交易成本、提高覆盖率、封锁市场，净效果取决于具体市场结构和捆的是什么。任何人告诉你”捆绑一律有害”或者”捆绑一律是效率”，都可以先问一句：你说的是哪个市场。</p>
+<h3 id="5-套利限制：这套做法成立的隐形前提"><a href="#5-套利限制：这套做法成立的隐形前提" class="headerlink" title="5. 套利限制：这套做法成立的隐形前提"></a>5. 套利限制：这套做法成立的隐形前提</h3><p>前面几节都在讲怎么把买家分开。这一节讲一个更容易被忽略的条件：分开了之后，不能让他们互相交易。</p>
+<p>学生票要查学生证，机票要实名，DVD 有区码，游戏平台按区域定价，药品在不同国家价差巨大却难以跨境购买，演唱会门票实名限购是为了打黄牛。这些看上去毫不相干的制度，功能是同一个——<strong>阻止低价买家把东西转卖给高价买家</strong>。</p>
+<p>价格歧视要成立，需要三个条件同时满足。</p>
+<p>一，卖方有定价权。竞争性市场里，谁提价谁丢单，根本没有空间做差别定价。</p>
+<p>二，能区分买家，而且区分得足够便宜。手段可以是标签（学生证）、行为（提前购票）、版本（功能差异），也可以是数据（浏览记录、设备型号）。</p>
+<p>三，被分开的市场之间不能转售。少这一条，歧视就变成漏水的桶：低价买家买进、拿到高价市场卖出，差价被中间商吃掉，原来的高价市场被冲垮，最后价格被迫统一到低位。</p>
+<table>
+<thead>
+<tr>
+<th>市场</th>
+<th>区分手段</th>
+<th>阻断转售的手段</th>
+<th>漏了会怎样</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>电影票</td>
+<td>学生证、老年证</td>
+<td>现场查验</td>
+<td>代购学生票转卖</td>
+</tr>
+<tr>
+<td>机票</td>
+<td>提前期、退改签条件</td>
+<td>实名制、不得转让</td>
+<td>低价票倒卖、里程套现</td>
+</tr>
+<tr>
+<td>软件</td>
+<td>版本、区域</td>
+<td>账号绑定、区域锁、激活</td>
+<td>跨区密钥流入高价市场</td>
+</tr>
+<tr>
+<td>药品</td>
+<td>国家</td>
+<td>进口管制、审批与处方</td>
+<td>平行进口压低价差</td>
+</tr>
+</tbody></table>
+<p>阻断手段本身有成本：查验学生证要人，区域锁要技术，实名制要系统，这些成本最终由买卖双方分担。</p>
+<p>制度层面的界线也很重要。美国 1936 年的《罗宾逊-帕特曼法》禁止在州际贸易中对同等品质商品的不同买家实行价格歧视，但它有几项抗辩事由（比如成本差异、应对竞争），实际执行长期偏弱。中国没有一般性地禁止差别定价，《价格法》管的是价格欺诈和串通涨价；针对”大数据杀熟”，2021 年施行的《个人信息保护法》第二十四条要求利用个人信息进行自动化决策时，不得对个人在交易价格等交易条件上实行不合理的差别待遇。界线不在”价格不同”，而在”理由是否合理、消费者是否知情”。</p>
+<p>边界还有一层：阻断套利本身也可能伤害消费者。区域锁让低收入地区的用户买不到便宜的软件，也让高价地区的价格得以维持；账号绑定杀死了二手市场，对买二手的人不利。阻断越彻底，价格歧视的空间越大，消费者能做的选择也越少——这是同一个动作的两面。</p>
+<p>反过来的争论同样真实。允许套利，比如允许药品在国与国之间平行进口，会压低高价市场的价格，短期对消费者有利；但它也会压低厂家利润，进而影响研发激励。这个权衡在公共卫生领域被反复讨论，学界没有定论。</p>
+<h3 id="6-它可能扩大覆盖，但这不等于消费者占便宜"><a href="#6-它可能扩大覆盖，但这不等于消费者占便宜" class="headerlink" title="6. 它可能扩大覆盖，但这不等于消费者占便宜"></a>6. 它可能扩大覆盖，但这不等于消费者占便宜</h3><p>到这里可以正面处理那个最常见的误解：价格歧视是不是必然损害消费者。</p>
+<p>第 2 节的数字已经给了一个反例。统一定价六十元时，六十个学生一个都不进场；分群体定价之后，他们以三十元进场。学生得到了原本没有的东西，影院多赚了钱，总产量上升。这在这组假设下是帕累托改善。</p>
+<p>机制只有一句：单一定价时，市场只服务支付意愿高于价格的人，价格定得越高，被排除的人越多。分组定价让卖方可以对两类人收两个价——对高意愿者维持高价，对低意愿者降到他们愿意付的水平，于是被排除的那部分人被拉了进来。</p>
+<p>但”覆盖扩大”和”消费者获益”是两件事，中间隔着分配。</p>
+<table>
+<thead>
+<tr>
+<th>情形</th>
+<th>总产量</th>
+<th>总剩余</th>
+<th>消费者剩余</th>
+<th>谁受损</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单一定价，取高价</td>
+<td>低</td>
+<td>中</td>
+<td>低</td>
+<td>被排除的低意愿买家</td>
+</tr>
+<tr>
+<td>分组定价</td>
+<td>高</td>
+<td>可能更高，也可能更低</td>
+<td>不确定</td>
+<td>高意愿买家可能多付</td>
+</tr>
+<tr>
+<td>完全一级歧视</td>
+<td>最高，接近竞争产量</td>
+<td>最高</td>
+<td>接近零</td>
+<td>全部消费者剩余被抽走</td>
+</tr>
+</tbody></table>
+<p>最关键的是第三行。完全的一级歧视在效率上可能是”最好的”——它把每一笔能成交的交易都做成了，产量达到竞争水平，没有无谓损失；但在分配上它最糟，因为买家一分剩余也留不下。效率和分配在这里彻底分家，这不是悖论，是定义。</p>
+<p>所以判断不能停在”它是不是歧视”，要往下问三层。</p>
+<p>产量有没有变。如果歧视让总产量上升，福利通常上升；如果产量不变，只是把同一批交易的价格重新分配一遍，福利通常下降。这个判据来自产业组织的标准分析，Varian 在 1985 年的那篇论文里讲得比较清楚，但它不是定理——它依赖具体的需求结构，换个市场就可能反过来。</p>
+<p>低价那一档的质量有没有被削。如果覆盖扩大是靠阉割版本实现的，被覆盖的人买到的是残缺品，这句话就要打折。判断标准是：这个削减有没有影响核心用途。影响核心用途的削减，等于把人拉进了一个用不了的产品里。</p>
+<p>被排除的人有没有别的选择。学生不看这家影院还能看别家、还能等下线、还能看免费的，那么不给他优惠只是少了一个选项；如果整个市场都是同一个价，那他就是被排除在外。这决定了价格歧视是”多一个入口”，还是决定了”唯一的入口长什么样”。</p>
+<p>还有一块必须点明：数据把一级歧视变得可行了。有了浏览记录、设备型号、位置、下单时间，卖家可以估出个人的支付意愿，给不同的人看不同的价。理论上它能把消费者剩余抽干；实务上它的收益受限于三件事——数据估不准、消费者反感、竞争对手就在旁边。</p>
+<p>目前关于个性化定价的争论，重心不在效率，在公平。同样差五十块钱，如果理由是”深夜配送成本高”，几乎没人反对；如果理由是”你用的是高端手机””你是老客户、懒得比价”，反感就很强。这条界线比”是否歧视”好用得多：<strong>差价对应的是成本，还是身份。</strong></p>
+<p>最后留一个反例：并非所有差别定价都是卖方主动设计的。清仓、临期打折、平台补贴战，很多是被库存、时限或政策推着走的，卖方未必算清了弹性，只是在止损。</p>
+<h3 id="小结-1"><a href="#小结-1" class="headerlink" title="小结"></a>小结</h3><p>价格歧视的技术定义很短：同一件东西，向不同买家收不同的价，差额不能用成本解释。</p>
+<p>它能走多远，取决于三件事：卖方有多少定价权，买家能被区分得多细，被分开的市场之间能不能转手。任何一件不成立，歧视就会漏水——要么变成套利者的生意，要么变成监管的案件，要么被竞争压平。</p>
+<p>三种形态的分工值得记住：三级靠标签，学生、老人、地区、会员等级；二级靠选择，版本、套餐、优惠券、阶梯用量；一级靠判断，一对一议价、拍卖、个性化定价。</p>
+<p>回到开头那个担心。价格歧视是不是一定让消费者吃亏，答案是不一定，理由不是道德上的，是结构上的：它可能把原本被排除的人拉进来，也可能让原本付得少的人付得更多，还可能只是把同一批交易的钱重新分了一遍。要分清是哪一种，看产量有没有变、谁的价格变了、低价版本的质量有没有被削。</p>
+<p>学界在这里没有定论的部分，是福利的净效果。能确定的只是判断方法：先问产量，再问理由，再看退路。</p>
+<h3 id="自测-1"><a href="#自测-1" class="headerlink" title="自测"></a>自测</h3><ol>
+<li>为什么机票越临近起飞越贵，而清仓服装越晚越便宜？两者都拿时间当区分工具，为什么方向相反？</li>
+<li>一家软件公司把专业版里的某个功能删掉，做成家庭版。这个”删除”是浪费吗？它在保护什么？</li>
+<li>学生票让原本不进影院的学生进场了。能不能据此说这项定价改善了社会福利？还需要看什么？</li>
+</ol>
+<h3 id="参考资料-1"><a href="#参考资料-1" class="headerlink" title="参考资料"></a>参考资料</h3><ul>
+<li>A. C. Pigou, <em>The Economics of Welfare</em>, 1920.（三级价格歧视分类的出处）</li>
+<li>N. Gregory Mankiw，《经济学原理》”垄断”一章中讨论价格歧视的一节。</li>
+<li>Hal R. Varian, “Price Discrimination and Social Welfare”, <em>American Economic Review</em>, 1985.</li>
+<li>Carl Shapiro, Hal R. Varian, <em>Information Rules: A Strategic Guide to the Network Economy</em>, 1999.（版本定价与信息产品定价）</li>
+<li>William J. Adams, Janet L. Yellen, “Commodity Bundling and the Burden of Monopoly”, <em>Quarterly Journal of Economics</em>, 1976.</li>
+<li>美国 1936 年《罗宾逊-帕特曼法》、1998 年美国诉微软案、欧盟委员会 2004 年相关裁决，可参考各国竞争主管机构公开的案件摘要。</li>
+<li>中国《个人信息保护法》（2021 年施行）第二十四条关于自动化决策的规定。</li>
+</ul>
+<h2 id="chapter-12">12. 公司为什么不无限变大——交易成本与企业边界</h2>
+
+<p>一家做冷冻水饺的公司，面粉从市场上买，猪肉从市场上买，包装盒也从市场上买。它不会自己去种小麦，不会自己造冷柜，也不会自己去开超市。它自己做的，是配方、是调馅、是那条灌装线，是印在包装上的那个名字。</p>
+<p>这条线画在哪里，看起来取决于老板的经验和偏好，其实有规律。这篇要讲的就是这条规律，以及它在哪些地方会失效。</p>
+<p>先把口径交代清楚。下面这套解释来自企业理论里最主流的一支，核心假设是：市场交易本身不免费，企业内部组织也不免费，边界落在两者相等的那个边际上。现实里还有别的力量在推这条线——补贴、地方招商、创始人的控制欲、资本市场对”故事”的偏好。所以读完这篇，你该能判断”这笔交易该自己做还是买”，而不是背下一句”一体化更好”或者”外包更高效”。</p>
+<h3 id="1-装修这件事，为什么你不自己当包工头"><a href="#1-装修这件事，为什么你不自己当包工头" class="headerlink" title="1. 装修这件事，为什么你不自己当包工头"></a>1. 装修这件事，为什么你不自己当包工头</h3><p>一套房子要装修。理论上你完全可以不找装修公司：自己找水电工、瓦工、木工、油漆工，一家一家谈价，一样一样定材料，一道一道验收。省下的是装修公司的管理费。</p>
+<p>多数人不这么干。不是懒，是算过账：找四个工种、谈四份合同、协调四个工期、处理四次扯皮，花掉的时间和心力，往往超过那笔管理费。你花钱买的不是”装修”，是”不用自己去组织这些人”。</p>
+<p>科斯在 1937 年的《企业的性质》里问的是同一个问题的放大版：如果价格机制这么好用，为什么还需要企业？为什么不干脆让每个人都做个体户，需要协作的时候临时签合同？他的回答后来被概括成一句话——<strong>使用价格机制本身是有成本的</strong>。找买家卖家要花钱，谈价格要花钱，把可能发生的情况写进合同要花钱，出了纠纷去执行合同还要花钱。这些成本合起来，叫交易成本。</p>
+<p>企业的出现，是因为它可以用另一种方式组织同一件事：把这些人雇进来，用指令代替谈判，用工资代替逐笔结算。一笔交易被”内部化”了，市场上那部分成本就省掉了。</p>
+<p>模型说到这里，假设必须摆出来，否则它会变成万能解释。</p>
+<p><strong>假设一，交易成本大于零。</strong> 如果市场交易毫无摩擦，企业就没有存在的理由，所有协作都可以靠现货合同完成。</p>
+<p><strong>假设二，企业内部的组织也有成本。</strong> 发工资、设层级、开例会、做考核、防止有人偷懒，都要花钱。企业不是”没有交易成本的地方”，它只是换了一种成本。</p>
+<p><strong>假设三，决策者的理性是有限的。</strong> 西蒙在 1940 年代就指出，人不可能把所有可能情况都算清楚。合同写不全，指令也传不准，这两件事同时成立，边界才成为一个真问题。</p>
+<p>于是有了那个著名的边界条件：<strong>企业会扩张到这样一点——在内部再多组织一笔交易的成本，正好等于把这笔交易放到市场上做的成本。</strong> 超过这一点就该外包，没到这一点就该自己做。</p>
+<p>这个模型的好处是把问题从”好坏”换成了”比较”：不问”自己做好不好”，只问”这两条路，哪条更便宜”。</p>
+<p>它的弱点也在这里。”交易成本”是个筐，什么都能往里装。看到一家公司垂直整合，就说它交易成本高；看到一家公司外包，就说它交易成本低。这是循环论证。科斯本人很长时间里也没给出可操作的度量。这个缺口，是下一节要补的。</p>
+<h4 id="1-1-管理成本为什么会随规模上升"><a href="#1-1-管理成本为什么会随规模上升" class="headerlink" title="1.1 管理成本为什么会随规模上升"></a>1.1 管理成本为什么会随规模上升</h4><p>既然内部组织也有成本，规模越大，这笔成本会怎么变？大致有四个来源。</p>
+<p><strong>层级。</strong> 每多一层，信息就多失真一次。一线的真实情况传到决策者耳朵里，已经被压缩、筛选、修饰过几轮；决策者的意图往下传，也会被逐层重新解释。</p>
+<p><strong>计量。</strong> 人越多，个人贡献越难分清。十个人的小组里谁出力多，大家心里有数；万人的工厂里，这件事只能靠指标。而指标一旦变成考核目标，就会被博弈——该报的数报上去，不该出的问题藏起来。</p>
+<p><strong>代理。</strong> 管理者有自己的目标：更大的部门、更高的预算、更稳的位置。这些目标和企业利润并不总是一致。Jensen 和 Meckling 在 1976 年把这类成本归为”代理成本”，它包括监督的费用、约束的费用，以及无论如何都避免不了的那部分损失。</p>
+<p><strong>激励弱化。</strong> 在大组织里，一个人多付出一分努力，收益被所有人分摊；他偷懒一分，成本也被所有人分摊。这就是大公司里常见”多做多错、少做少错”的由来。</p>
+<p>四条合起来说明一件事：<strong>企业变大不是把市场换成命令就完事，而是把一种成本换成了另一种成本。</strong> 规模的收益（分摊固定成本、专业化、议价能力）和规模的成本（上面四条）在某个点上交叉，交叉点就是边界。</p>
+<h3 id="2-套牢：一条搬不走的产线"><a href="#2-套牢：一条搬不走的产线" class="headerlink" title="2. 套牢：一条搬不走的产线"></a>2. 套牢：一条搬不走的产线</h3><p>设想一家饮料厂，为了给一个大客户供货，在对方工厂隔壁建了一条专用灌装线。这条线只能灌那个规格的瓶子，搬不走，改用途要再花一大笔钱。合同签三年，价格写死。</p>
+<p>第二年，客户说：市场价跌了，你降三成，不然我换供应商。</p>
+<p>厂子没有多少选择。这条线的残值在别处几乎为零，停产等于全部沉没。它大概率会接受。这就是<strong>套牢</strong>。</p>
+<p>威廉姆森把这个机制系统化了。关键变量是<strong>资产专用性</strong>：一笔投资在多大程度上只能用于这一种用途、这一个买家、这一个地点。专用性越高，投资方在事后重新谈判时越被动，因为它的资产在别处不值钱。</p>
+<p>克莱因、克劳福德和阿尔奇安在 1978 年给这件事起了个更精确的名字：<strong>可占用准租</strong>。这条产线在合同期内创造的价值，减去它在次优用途上的价值，差额就是可以被对方”占用”的部分。对方不必抢走它，只要把价格压到”你在别处也能活”的水平，就等于拿走了大部分。</p>
+<table>
+<thead>
+<tr>
+<th>专用性类型</th>
+<th>具体形态</th>
+<th>被套牢的风险来自哪里</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>场地专用</td>
+<td>电厂建在煤矿旁，钢厂建在港口旁</td>
+<td>运输成本把双方绑在一起，谁先搬谁亏</td>
+</tr>
+<tr>
+<td>实物资产专用</td>
+<td>只为一种瓶型设计的灌装线、专用模具</td>
+<td>改用途的转换成本极高</td>
+</tr>
+<tr>
+<td>人力资本专用</td>
+<td>熟悉某家公司内部流程和专有系统的人</td>
+<td>技能在别处折价，员工也不敢走</td>
+</tr>
+<tr>
+<td>专项投资</td>
+<td>为一个大订单扩建的产能</td>
+<td>订单没了，投资没有第二用途</td>
+</tr>
+</tbody></table>
+<p>模型推到这里，结论看起来很硬：<strong>专用性越高越应该一体化</strong>，把对方买下来，就不用担心被压价。</p>
+<p>真实世界立刻给出反例。航空公司把发动机大修外包给原厂，一签十几年；车企把座椅交给专属供应商，供应商就在总装厂旁边建厂。这些交易专用性都不低，却没有一体化。</p>
+<p>原因是合同工具箱比”买下来”丰富得多。长期合同可以把价格公式、产能承诺、违约赔偿写进去；相互持股能让双方分担风险；押金、专用设备的所有权归属可以改变谈判地位；长期重复博弈里的声誉本身就是一种抵押。一体化只是其中一种解，而且是最重的一种。</p>
+<p>这一点到今天仍有争论。专用性理论的实证支持不少——专用性高的交易确实更常出现长期合约或一体化——但它的解释力也被批评为有限：专用性很难度量，而且很多一体化发生在专用性并不突出的地方。格罗斯曼和哈特在 1986 年、哈特和摩尔在 1990 年提出另一种读法：关键不是专用性本身，而是<strong>谁拥有剩余控制权</strong>——合同没写到的情形，谁说了算。因为合同永远写不全，所有权才是最后的武器。这一支后来被称为”不完全合同”或”产权”理论，它补上了一块科斯没解释的地方，但也带来了新问题：它同样难以量化。</p>
+<h3 id="3-苹果设计芯片，台积电制造"><a href="#3-苹果设计芯片，台积电制造" class="headerlink" title="3. 苹果设计芯片，台积电制造"></a>3. 苹果设计芯片，台积电制造</h3><p>2010 年，iPhone 4 用上了苹果自己设计的 A4 芯片。设计在苹果手里，制造不在。此后十几年，A 系列芯片的代工逐步集中到台积电。台积电 1987 年由张忠谋创办，从一开始就只做代工，不做自有品牌，”不与客户竞争”是它生意模式的基石。</p>
+<p>这个案例有意思的地方在于：它看起来违反了上一节的结论。</p>
+<p>晶圆厂是全世界最贵的厂房之一，一条先进制程产线的投资以百亿美元计；工艺和客户的设计深度绑定，换一家代工厂要重做大量验证。按专用性的逻辑，这是”必须一体化”的典型。苹果为什么不自建晶圆厂？</p>
+<p>三个原因。</p>
+<p><strong>专用性被池化了。</strong> 台积电的同一条产线服务很多客户。对苹果来说这条线是专用的，对台积电来说它是共享的。专用投资的风险，被多家客户分摊掉了。这是代工模式真正的发明：把”专用投资”改造成”通用产能加客户定制”。</p>
+<p><strong>学习曲线是规模与经验的函数。</strong> 制程良率靠大量试错积累，谁的客户多、产量大、迭代快，谁就更快爬坡。苹果自建一座只服务自家产品的厂，拿不到这条曲线。</p>
+<p><strong>苹果保留的是它真正在意的部分。</strong> 芯片架构、指令集、与操作系统的协同，这些是差异化来源，也是它不肯外包的部分。制造是资本密集、可以标准化的环节，外包不损失核心竞争力。</p>
+<p>这个安排能成立，依赖几个条件，而这些条件正在变化。</p>
+<p>代工厂不能进入你的产品市场。台积电不做自有品牌，是承诺，也是商业逻辑——它一旦做芯片，所有客户都会跑。但承诺的可靠性取决于利益结构，不取决于道德。</p>
+<p>技术不能外泄。设计文件交给代工厂，等于交出一部分秘密。这靠合同、靠工艺隔离、靠长期关系的信誉。</p>
+<p>地缘政治不能出事。这一点在 2020 年之后变得非常具体：台积电 2020 年宣布赴美国亚利桑那州建厂，美国 2022 年通过《芯片与科学法案》补贴本土产能，日本和欧洲也在做类似的事。这些动作不是从交易成本出发的，是从”断供”的尾部风险出发的。</p>
+<p>所以这一节给出的不是”外包更好”，而是一个条件句：<strong>当外部供应商能服务多个买家、规模效应显著、且交易的核心知识能留在自己手里时，外包更便宜。</strong> 三个条件破一个，账就要重算。</p>
+<p>顺带说一句争议。全球化分工在 1990 年代到 2010 年代被普遍认为提高了效率，这一点少有人否认；但它在多大程度上低估了韧性和尾部风险，学界和政策界到今天没有定论。反对过度外包的人指出，效率账只算了常态，没算断供；支持的一方提醒，追求完全自给会把成本推到另一个量级，而且”安全”很容易变成保护主义的说辞。两边都有道理，这就是它争不出结果的原因。</p>
+<h3 id="4-特斯拉的一体化，和波音的外包过头"><a href="#4-特斯拉的一体化，和波音的外包过头" class="headerlink" title="4. 特斯拉的一体化，和波音的外包过头"></a>4. 特斯拉的一体化，和波音的外包过头</h3><p>特斯拉是另一个方向的样本。它把电池包、电机、电控、车载软件、直销网络、充电网络大量放在自己手里，连工厂里的不少设备都自己做。这种程度的垂直整合在汽车行业里少见——多数车企把大量零部件交给一级供应商，自己负责总装和品牌。</p>
+<p>一体化的好处在爬坡期最明显。2017 到 2018 年 Model 3 产能爬坡，被马斯克自己称为”生产地狱”。那段时间特斯拉能撑过来，很大程度上是因为关键环节都在手里，改设计、改工艺、改产线不必跟供应商重谈合同，决策链短。</p>
+<p>代价在需求波动时才显形。垂直整合意味着大量固定成本压在自己身上：工厂、设备、人。产量高时这些成本被摊薄，产量下来，单车分摊的成本就往上跳。2023 年起特斯拉多次降价，2024 年交付增长明显放缓——降价能保住销量，保不住利润率，因为成本结构是刚性的。这就是”减产风险”的具体含义：<strong>一体化把灵活性换成了内部的协调能力，需求一旦掉头，灵活性就变成负担。</strong></p>
+<p>反方向的样本是波音 787。这个项目在 2000 年代中期做了一个大胆的决定：把机身段大量外包给分布在不同国家的供应商，自己主要做总装和系统集成。逻辑很漂亮——分摊研发投入，绑定各国客户，压低自己的固定资产。</p>
+<p>结果是接口对不上。不同供应商做的机身段运到一起，缝隙超标，需要大量返工；供应链一层套一层，进度信息传不回来；一个环节延迟，整条线停摆。787 的首飞和交付比原计划推迟了数年，波音后来把其中一些供应商的工厂买了回来，重新放回自己手里。</p>
+<p>两个案例放在一起，说明的不是”一体化好”或者”外包好”，而是同一个判断在不同参数下会得出不同答案。需求稳定、技术路线清楚、协调成本高的行业，一体化更划算——福特在 1920 年代的 Rouge 工厂是从铁矿石一路做到整车的极致样板，它成立的前提是产品高度标准化、需求可预期。需求波动大、技术变化快、单点故障代价高的行业，过度一体化会锁死路线；但外包链条拉得太长，也会把风险藏到看不见的地方。</p>
+<h3 id="5-众包：把管控换成激励"><a href="#5-众包：把管控换成激励" class="headerlink" title="5. 众包：把管控换成激励"></a>5. 众包：把管控换成激励</h3><p>外卖平台的配送是一个更近的例子。</p>
+<p>平台可以在两种方式里选：雇一支固定的骑手队伍，或者把配送众包出去，让任何注册的人接单。中国和美国的平台大多选了后者，或者混合。加州 2019 年通过 AB5，收紧了对”独立承包人”的认定；2020 年 Prop 22 又被公投通过，给了平台一个豁免。这个来回本身就说明，这件事没有干净的答案。</p>
+<p>外包的理由是需求在时间和空间上极不均匀。午晚高峰一小时的单量，可能是下午三点的十倍；雨天的单量会突然翻倍。固定雇佣意味着闲时也要付工资、也要交社保，这些成本最后会摊到每一单上。众包把”要多少人”这个决定交给价格：高峰加补贴，自然有人来；闲时没补贴，自然没人来。</p>
+<p>代价是管控变弱。骑手不是员工，平台不能直接命令他”必须在这个路口等”，也不能保证他一定按安全规范骑车。质量、安全、事故责任，都变得模糊。</p>
+<p>平台的对策是用算法补管控：派单、路径规划、时限、评分、奖惩。这套系统做的事，其实和车间里的工头很像——它决定谁做什么、做多快、做不好会怎样。于是出现一个悖论：<strong>名义上是独立承包人，管理上却比很多正式员工更细。</strong> 这也是各地劳动监管盯上它的原因。2021 年前后，中国多个部门联合发文，要求平台放宽算法给出的配送时限、承担更多职业伤害方面的责任；欧洲则在讨论”平台工人”的第三种身份。这些做法对不对，学界和政策界都还在争。</p>
+<p>把这一节和前面几节连起来，可以得到一张判断表。三种治理方式，比较的其实是四件事。</p>
+<table>
+<thead>
+<tr>
+<th>治理方式</th>
+<th>激励强度</th>
+<th>协调与应变</th>
+<th>专用性投资意愿</th>
+<th>主要成本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>现货市场</td>
+<td>最强，价格立刻反映</td>
+<td>最弱，各自决策容易错配</td>
+<td>最低，没人愿意押重资产</td>
+<td>搜寻、谈判、被套牢</td>
+</tr>
+<tr>
+<td>长期合同</td>
+<td>较强，有约定也有博弈</td>
+<td>中等，按条款走，改条款要重谈</td>
+<td>中等，可约定但难覆盖意外</td>
+<td>写不全的条款、事后纠纷</td>
+</tr>
+<tr>
+<td>一体化</td>
+<td>最弱，努力与回报脱钩</td>
+<td>最强，一个指令就能改</td>
+<td>最高，投资在内部不怕被压价</td>
+<td>层级、计量、代理、固定成本刚性</td>
+</tr>
+</tbody></table>
+<p>这张表没有”最优”的一列。选哪一种，取决于这笔交易的三件事：专用性有多高，未来的不确定性有多大，产出容不容易度量。</p>
+<h3 id="6-三个问题"><a href="#6-三个问题" class="headerlink" title="6. 三个问题"></a>6. 三个问题</h3><p>下一次遇到”该自己做还是买”的问题，可以先问这三个。</p>
+<p><strong>一、这笔交易的产出，事后能不能清楚地度量？</strong> 能，就倾向外包，用合同和验收来管；不能，就倾向自己做，用指令和层级来管。装修能验收，所以可以外包给装修公司；而装修公司对工人的管理，反倒内部化在自己手里。</p>
+<p><strong>二、如果对方明天涨价，我有多难受？</strong> 这是专用性的通俗版本。答案越难受，越需要在合同里加抵押、加长期承诺，或者干脆买下来。反过来，如果你的供应商随时能换，别急着一体化。</p>
+<p><strong>三、多一层管理，我要多付多少？</strong> 一体化不是免费的。每多一个层级，信息失真一次，指标博弈一次，代理成本多一笔。算这笔账时别忘了一点：你自己也是会被下属”管理”的那个人。</p>
+<h3 id="小结-2"><a href="#小结-2" class="headerlink" title="小结"></a>小结</h3><p>科斯的问题是：为什么有企业。答案是：因为用市场有成本。威廉姆森接着问：什么交易最怕用市场。答案是：专用性高的交易。这两个问题合起来，就是企业边界的骨架。</p>
+<p>但骨架不等于答案。苹果把制造外包，特斯拉把制造收回，波音外包过头又买回来，外卖平台把配送众包出去又用算法管起来——这些选择看着互相矛盾，其实是同一道算术在不同参数下的解。</p>
+<p>所以这篇要带走的一句话是：</p>
+<blockquote>
+<p>企业不是越大越好，也不是越小越好；它是在”市场的谈判成本”和”内部的管控成本”之间，找一个当时最便宜的位置。</p>
+</blockquote>
+<p>这句话有个隐含推论，值得单独说：这个位置会移动。技术变了、物流变了、关税变了、监管变了，最优边界就跟着变。1990 年代的外包浪潮和 2020 年代的回流，不是谁变聪明了或者变愚蠢了，是参数变了。</p>
+<h3 id="自测-2"><a href="#自测-2" class="headerlink" title="自测"></a>自测</h3><ol>
+<li>一家车企的座椅供应商在总装厂旁边建了专用厂房。这笔交易的资产专用性高不高？如果你是车企，会选择一体化、长期合同，还是每次重新招标？说出理由。</li>
+<li>苹果把芯片制造外包给台积电，而没有自建晶圆厂。用第 3 节的条件句解释这个选择，并指出哪个条件最脆弱。</li>
+<li>外卖平台用众包骑手，又用算法严格管理他们。这两件事矛盾吗？用交易成本的框架看，”算法管理”在替代什么？</li>
+</ol>
+<h3 id="参考资料-2"><a href="#参考资料-2" class="headerlink" title="参考资料"></a>参考资料</h3><ul>
+<li>罗纳德·科斯，《企业的性质》，1937 年。</li>
+<li>奥利弗·威廉姆森，《资本主义经济制度》，1985 年。</li>
+<li>Benjamin Klein, Robert Crawford, Armen Alchian, “Vertical Integration, Appropriable Rents, and the Competitive Contracting Process”, <em>Journal of Law and Economics</em>, 1978.</li>
+<li>Sanford Grossman, Oliver Hart, “The Costs and Benefits of Ownership: A Theory of Vertical and Lateral Integration”, 1986.</li>
+<li>Armen Alchian, Harold Demsetz, “Production, Information Costs, and Economic Organization”, 1972.</li>
+<li>Michael Jensen, William Meckling, “Theory of the Firm: Managerial Behavior, Agency Costs and Ownership Structure”, 1976.</li>
+<li>小艾尔弗雷德·钱德勒，《看得见的手：美国企业的管理革命》，1977 年。</li>
+<li>赫伯特·西蒙，《管理行为》，1947 年。</li>
+</ul>
+<h2 id="chapter-13">13. 三个数字的构造与谎言——GDP、通胀、失业</h2>
+
+<p>每个月统计局公布数据那天，评论区通常只有两种声音：一种说数字注水，一种说数字还行。第三种很少出现——这三个数字到底是怎么算出来的。</p>
+<p>这篇讲 GDP、居民消费价格指数和失业率。它不教你怎么预测经济，只做一件事：把三个最常被引用的数字拆开，看它们的口径、假设，以及哪些地方能被合法地、不动声色地改掉。核心是这一句：如果 GDP 涨了，为什么你感觉更穷了。</p>
+<p>先说清立场。三个指标都有明确定义，多数国家、多数年份没有造假；但每一个都建立在一组<strong>约定</strong>之上，而约定会随基期、统计机构和政策目标漂移。看懂约定，比怀疑动机有用。下面每节按同一顺序走：现象或案例，模型与假设，边界与争议。</p>
+<h3 id="1-GDP-的三种算法，和它们共同的盲区"><a href="#1-GDP-的三种算法，和它们共同的盲区" class="headerlink" title="1. GDP 的三种算法，和它们共同的盲区"></a>1. GDP 的三种算法，和它们共同的盲区</h3><p>一对夫妻都上班，请人带孩子做饭，每月付 8000 元。这是家政服务，计入 GDP。现在一方辞职回家做同样的活，一分钱不经手，GDP 里这 8000 元就消失了，而劳动一点没少。再进一步：如果这个人本来就和雇主结了婚，同一份劳动从”付费服务”变成”家庭内部劳动”，GDP 还要再掉一次。</p>
+<p>这不是疏忽，是定义带来的必然结果。</p>
+<h4 id="1-1-定义里的四个关键词"><a href="#1-1-定义里的四个关键词" class="headerlink" title="1.1 定义里的四个关键词"></a>1.1 定义里的四个关键词</h4><p>GDP 是”一定时期内，一国（或地区）境内生产的全部最终产品和服务的市场价值”。四个词各自排除掉一批东西。</p>
+<p><strong>境内</strong>：按国土原则算，外企在本国境内的产出计入本国 GDP；对应的国民总收入按国民原则算，本国国民在海外赚的计入，外国人在本国赚的不计入。</p>
+<p><strong>最终</strong>：只算最终产品，中间投入要扣掉。面包计入，面粉不计入，否则同一批小麦被数好几遍。实操上用增加值：每个环节产出减中间投入再相加。</p>
+<p><strong>市场价值</strong>：没有市场价格的东西，要么估算，要么不算。这个开口很宽，下面会看到。</p>
+<p><strong>一定时期</strong>：GDP 是流量不是存量。它衡量一年生产了多少，不衡量有多少房子、路和技术积累。卖掉老宅不增加 GDP，拆了重建才增加。</p>
+<h4 id="1-2-三种算法为什么应该相等"><a href="#1-2-三种算法为什么应该相等" class="headerlink" title="1.2 三种算法为什么应该相等"></a>1.2 三种算法为什么应该相等</h4><table>
+<thead>
+<tr>
+<th>算法</th>
+<th>从哪一头数</th>
+<th>主要数据来源</th>
+<th>常见的毛病</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>生产法</td>
+<td>各行业增加值加总</td>
+<td>企业报表、行业抽样、普查</td>
+<td>中间投入难剥离，易重复计算</td>
+</tr>
+<tr>
+<td>支出法</td>
+<td>消费＋资本形成＋政府购买＋净出口</td>
+<td>住户调查、投资统计、海关</td>
+<td>存货变动与资本形成易错</td>
+</tr>
+<tr>
+<td>收入法</td>
+<td>劳动者报酬＋生产税净额＋折旧＋营业盈余</td>
+<td>工资、税收、企业财务</td>
+<td>自雇者与农户收入难归集</td>
+</tr>
+</tbody></table>
+<p>三者应该相等，理由是会计恒等，不是理论：同一笔交易，买方看是支出，卖方看是收入，生产环节看是增加值。三种视角数的是同一堆东西。</p>
+<p>现实中不严格相等：三套数据来源不同，误差方向也不同，最后留一块”统计误差”。中国季度 GDP 主要按生产法核算，年度另公布支出法口径，两者长期有差额，官方单列。看到两种算法结果不一样不必惊讶，那是核算的常态。</p>
+<h4 id="1-3-共同的盲区"><a href="#1-3-共同的盲区" class="headerlink" title="1.3 共同的盲区"></a>1.3 共同的盲区</h4><p>三种算法的差别只在”从哪一头数”，漏掉的东西是同一批。</p>
+<p><strong>家务与照护。</strong> 做饭、打扫、带孩子、照顾老人，有产出、有机会成本，但没有市场交易，基本不进 GDP。估算方法两类：按机会成本（做家务的人去工作能赚多少），或按替代成本（雇人做要花多少）。两种算法结果差很远，常见估计相当于 GDP 的两三成，但这是很粗的区间，学界对怎么估没有定论。要点不在数字，在于：一旦家务被市场替代（请保姆、送托儿所、点外卖），GDP 会上升，而家庭真实生活水平可能没变甚至下降。</p>
+<p><strong>地下经济。</strong> 现金交易、逃税、黑工、灰色服务。各国差异极大，发达国家常见估计在 GDP 的一成到两成多，发展中国家可能更高。这些数本身是推算的，不宜当精确量。</p>
+<p><strong>质量改进与新产品。</strong> 十年前的中端手机和今天的中端手机不是同一种东西，价格却可能一样。统计上靠特征价格法部分修正，准不准有争议。方向明确：跨十年的名义增长会低估技术进步带来的福利改进。</p>
+<p><strong>免费的东西。</strong> 搜索、地图、翻译、开源软件。没有交易就没有价格，也就不进 GDP：广告收入进了，用户拿到的服务没进。有人主张估一个”消费者剩余”，那需要假设，结果争议很大。</p>
+<h4 id="1-4-边界与争议"><a href="#1-4-边界与争议" class="headerlink" title="1.4 边界与争议"></a>1.4 边界与争议</h4><p>GDP 是流量指标，不能当财富指标。一个国家能靠卖资源、靠借债消费把 GDP 做漂亮，同时把家底掏空。存量——房屋、道路、设备、人力资本、自然资源——不在里面，折旧也不在。GDP 减折旧才是净国内产品，新闻里几乎只报 GDP。</p>
+<p>至于”用什么替代 GDP”，学界没有定论。用 GDP 衡量福利，几乎没有经济学家会辩护；但换成什么，至今没有共识。2009 年 Stiglitz、Sen、Fitoussi 受法国政府委托提交的报告系统批评了以 GDP 为核心的核算，主张同时看收入、分配与可持续性。此后的人类发展指数、绿色 GDP 等替代指标都没能取代它，原因之一是它们各有各的可操纵性，也不如 GDP 及时、可比。</p>
+<p>所以更准确的批评不是”GDP 是假的”，而是”GDP 是生产指标，回答生产了多少，不回答谁拿到了、值不值得、能不能持续”。把它当福利指标用，是使用者的错；但这个指标太好用，好用到让人忘了边界，设计者也要为这种误用负一部分责任。</p>
+<h3 id="2-CPI：篮子里装着谁的消费"><a href="#2-CPI：篮子里装着谁的消费" class="headerlink" title="2. CPI：篮子里装着谁的消费"></a>2. CPI：篮子里装着谁的消费</h3><p>猪肉涨价那年，很多人的体感通胀远超公布的数字。未必有造假，更常见的原因是：你和”篮子里的人”吃得不一样。</p>
+<h4 id="2-1-指数量的是变化"><a href="#2-1-指数量的是变化" class="headerlink" title="2.1 指数量的是变化"></a>2.1 指数量的是变化</h4><p>CPI 是价格指数，不告诉你东西贵不贵，只告诉你同一个篮子在两个时点的价格差多少。操作分三步：定篮子（选商品、定权重）、采价（定点定时定人）、加权汇总。</p>
+<p>坑在权数。拉氏指数用基期篮子固定权重，帕氏指数用当期权重，费雪指数取两者几何平均。主流 CPI 长期用拉氏思路，好处是口径稳定可比，坏处是它假设你会一直买同样的东西。</p>
+<p>而人是会换的。猪肉贵了买鸡肉，进口货贵了买国产，这家超市贵了换一家。你靠替代保护了自己，固定篮子看不见这个替代，于是高估生活成本上升——这叫<strong>替代偏差</strong>。</p>
+<h4 id="2-2-已知的几种偏差"><a href="#2-2-已知的几种偏差" class="headerlink" title="2.2 已知的几种偏差"></a>2.2 已知的几种偏差</h4><ul>
+<li><strong>替代偏差</strong>：固定篮子高估涨价影响。</li>
+<li><strong>渠道偏差</strong>：折扣店、电商的低价没被充分采到，采价点更新慢于零售结构变化。</li>
+<li><strong>质量偏差</strong>：同价更好质，等于降价；特征价格法调不准就高估通胀。</li>
+<li><strong>新产品偏差</strong>：新产品从上市到进篮子有滞后，期间的降价没被算进去。</li>
+<li><strong>权重滞后</strong>：消费结构变化快于权重调整周期。</li>
+</ul>
+<p>方向大体一致：让 CPI 偏高。幅度多大，是争论的核心。</p>
+<p>1996 年，受美国参议院财政委员会委托，以 Michael Boskin 为首的委员会提交报告，估计美国 CPI 每年高估生活成本上升约 0.8 到 1.6 个百分点，中值 1.1。这个数字重要，因为美国社保、税收档次、部分国债按 CPI 指数化——高估 1 个百分点，财政长期要多付一大笔。</p>
+<p>但估计本身有争议：有人认为它把质量调整的功劳算多了，有人反过来。<strong>方向上有共识，幅度上没有定论。</strong> 这句话在经济学里出现的频率极高。</p>
+<p>中国做法是基期约五年一换，权重随之调整；调整是公开的，但权重明细不逐月披露，外部难以独立复算，这是真实存在的可验证性缺口。</p>
+<h4 id="2-3-房价到底进不进-CPI"><a href="#2-3-房价到底进不进-CPI" class="headerlink" title="2.3 房价到底进不进 CPI"></a>2.3 房价到底进不进 CPI</h4><p>这是本节误解最多的一处。</p>
+<p>统计上的答案：<strong>房价本身通常不进 CPI。</strong> 因为 CPI 测消费，不测资产。买房是把金融资产换成实物资产，属于资产置换，不是当期消费。进篮子的是居住服务：租金、水电燃料、物业、装修维修，以及自有住房的虚拟租金。</p>
+<p>美国的处理有代表性：自有住房按”等价租金”折算——问房主，这房子租出去市场租金多少，用这个数当住房消费价格。住房是美国 CPI 里权重最大的一块，所以美国 CPI 对租金极敏感，对房价本身不敏感。这解释了一个常被讨论的现象：房价暴涨时 CPI 可能很温和，房价下跌时 CPI 反而因租金滞后而顽固。</p>
+<p>中国 CPI 分八大类，居住类是其中之一，含租金、水电燃料和自有住房的虚拟折算，<strong>不含购房成交价</strong>。居住类权重明显低于多数人的直觉——很多人以为房子是最大支出，CPI 里就该占最大权重，但统计口径只认”居住服务”这一小块。</p>
+<p>对多数家庭，房子是最大一笔支出，房价涨跌决定你住不住得起、换不换得起。CPI 说”居住价格温和上涨”，你的月供涨了三成——两个说法都对，量的不是同一件事。</p>
+<p><strong>这一点仍有争论。</strong> 一方主张纳入自有住房成本：欧盟统计机构多年来在推进把这项纳入统一口径的 HICP，方法上有”净购置法”（只算新增自有住房的购置成本）和”使用者成本法”（算持有住房的利息、折旧、维护）两派，算法和结果差别不小，至今未完全统一。另一方主张不纳入：资产价格波动大，装进 CPI，这个指数就会变成第二个股价指数，货币政策失去稳定的锚。各国做法不一，这让跨国通胀比较本身就带误差。</p>
+<h3 id="3-失业率：分子和分母都可以被定义改掉"><a href="#3-失业率：分子和分母都可以被定义改掉" class="headerlink" title="3. 失业率：分子和分母都可以被定义改掉"></a>3. 失业率：分子和分母都可以被定义改掉</h3><p>2020 年 4 月，美国 U3 失业率 14.7%，同月 U6 是 22.8%。同一个国家、同一个月、同一个统计机构，两个数字差八个多百分点。差别只在定义。</p>
+<h4 id="3-1-一个分数，三个条件"><a href="#3-1-一个分数，三个条件" class="headerlink" title="3.1 一个分数，三个条件"></a>3.1 一个分数，三个条件</h4><p>失业率是失业人数除以劳动力人数。两个关键词决定一切。</p>
+<p><strong>失业</strong>要同时满足三条：没有工作、过去四周内积极找工作、当前可以工作。少一条不算。</p>
+<p><strong>劳动力</strong>等于就业加失业。不找工作的人——学生、退休者、全职照护者、找累了放弃的人——不算劳动力，既不进分子也不进分母。</p>
+<p>由此得到反直觉的推论：<strong>一个人放弃找工作，失业率会下降。</strong> 文献里叫”气馁的求职者”。经济变差时，一部分人找几个月没结果，退出劳动力队伍，官方失业率反而变好看。所以看失业率必须同时看劳动参与率（劳动力占成年人口比重）。失业率降、参与率也降，多半不是好消息。</p>
+<h4 id="3-2-同一套数据，六种口径"><a href="#3-2-同一套数据，六种口径" class="headerlink" title="3.2 同一套数据，六种口径"></a>3.2 同一套数据，六种口径</h4><table>
+<thead>
+<tr>
+<th>口径</th>
+<th>分子包含谁</th>
+<th>典型用途</th>
+<th>常见误读</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>U3</td>
+<td>过去四周在找工作的人</td>
+<td>新闻标题、货币政策</td>
+<td>被当成”没工作的人的比例”</td>
+</tr>
+<tr>
+<td>U6</td>
+<td>加上边缘附着者与因经济原因兼职者</td>
+<td>衡量劳动力利用不足</td>
+<td>被当成”真实失业率”</td>
+</tr>
+<tr>
+<td>城镇调查失业率</td>
+<td>城镇常住人口中在找工作的人</td>
+<td>中国宏观主要指标</td>
+<td>与登记失业率混用</td>
+</tr>
+<tr>
+<td>城镇登记失业率</td>
+<td>主动去服务机构登记的人</td>
+<td>社保与就业服务</td>
+<td>数值低，被当成”失业很少”</td>
+</tr>
+</tbody></table>
+<p>美国的 U1 到 U6 逐级放宽：U3 是媒体说的”失业率”，U6 在此之上加入”边缘附着劳动力”（想工作、过去一年找过、最近四周没找）和”因经济原因只能做兼职”的人。U6 永远高于 U3，经济下行时差距扩大。两个数字一起看，比单看任何一个都有信息量。</p>
+<p>中国也有两个口径。城镇调查失业率是抽样调查，2018 年起正式发布并成为主要宏观指标；城镇登记失业率只统计到就业服务机构登记的人。后者长期明显更低，因为它数的是”来登记的人”，不是”失业的人”。两个数并列引用时常被当成互相矛盾，其实只是分子分母不同。</p>
+<h4 id="3-3-一个近年的例子"><a href="#3-3-一个近年的例子" class="headerlink" title="3.3 一个近年的例子"></a>3.3 一个近年的例子</h4><p>2023 年 6 月，中国 16 至 24 岁城镇青年调查失业率达到 21.3%。随后统计部门暂停发布这一口径，2024 年起改为发布”不含在校生”的 16 至 24 岁失业率，数字随之下降。</p>
+<p>调整有技术理由：在校学生主要身份是学生，本不该计入劳动力，不少国家也不把在校生算进失业统计。技术理由成立。但技术理由成立，不等于公众的怀疑不成立——在一段高企的数据之后立刻改口径，无论动机如何，都会削弱数字的可信度。<strong>这两件事可以同时为真，而且必须同时承认，否则讨论没法进行。</strong> 口径调整本身是中性的，正当性取决于是否提前公布、是否说明影响、是否新旧口径并行披露一段时间。</p>
+<h4 id="3-4-边界与争议"><a href="#3-4-边界与争议" class="headerlink" title="3.4 边界与争议"></a>3.4 边界与争议</h4><p><strong>不充分就业被系统性低估。</strong> 国际劳工组织的标准里，调查周内工作一小时以上就算就业。零工、平台接单、临时帮工大量存在时，失业率会低估”劳动力没被用满”的程度。要看这一点，得看工时、看收入、看想工作更多时间的人数。</p>
+<p><strong>灰心与退出。</strong> 长期失业者退出统计、提前退休、病退、劳动力外流（分母直接变小），都会让失业率显得比实际处境好。跨国比较也经常是错的：统计口径、调查频率、非正规部门占比、农村劳动力怎么处理，各国不同，把两国失业率直接比大小是常见错误。</p>
+<h3 id="4-阿根廷：当数字本身成为政策工具"><a href="#4-阿根廷：当数字本身成为政策工具" class="headerlink" title="4. 阿根廷：当数字本身成为政策工具"></a>4. 阿根廷：当数字本身成为政策工具</h3><p>前面讲的是”定义带来的边界”。这一节讲另一种情况：定义没变，但生产数字的机构被改了。</p>
+<p>2007 年到 2015 年，阿根廷官方公布的年度通胀率长期在个位数到 10% 上下，独立机构的估计常常是官方的一倍以上。布宜诺斯艾利斯市统计局编制的物价指数、以及被媒体称为”IPC Congreso”的民间汇编，都更接近超市标价、工资谈判里的涨幅和街头的实际感受。</p>
+<p>经过大致是这样：2007 年初，阿根廷政府对国家统计机构 INDEC 进行人事调整，此后公布的通胀数据与私人估算持续背离，统计部门出现人员流失，编制方法受到质疑。争议持续近十年，影响了通胀挂钩债券的定价、工资与养老金的指数化调整。2015 年底新政府上台后宣布统计紧急状态，重组 INDEC，2016 年恢复公布的通胀率一下跳到 30% 以上。此后 INDEC 恢复按国际标准编制指数，2023 年阿根廷年通胀超过 200%——数字难看，但可信。</p>
+<p>值得追问的不是”他们作弊了吗”，而是”为什么偏偏是 CPI”。</p>
+<p>因为 CPI 不只是描述性数字，它是<strong>支付触发器</strong>。通胀挂钩债券按 CPI 付息，CPI 低一点，政府少付一点；养老金和工资按 CPI 指数化，CPI 低一点，财政支出少一点；贫困线和救助标准跟着物价走，CPI 低一点，需要救助的人就”变少”了；国际融资成本也与统计可信度挂钩。凡被用来触发支付的数字，都会承受被扭曲的压力。</p>
+<p>这不是阿根廷独有的毛病，是所有国家共有的结构性风险，只是程度不同。防范只能靠制度：统计机构独立于政策部门、编制方法公开、原始数据可复算、修订有说明。四条做到，误差仍在，但系统性扭曲的空间会小很多。</p>
+<h4 id="4-1-三条边界"><a href="#4-1-三条边界" class="headerlink" title="4.1 三条边界"></a>4.1 三条边界</h4><p><strong>不要过度推广。</strong> 阿根廷是有明确制度性干预痕迹的极端案例，多数国家的统计机构没有这么严重的问题。把”官方数字都是假的”当一般结论，是另一种偷懒，代价很高——它让你在需要相信数据的时候不相信。</p>
+<p><strong>统计误差不等于造假。</strong> 抽样误差、口径调整、数据修订都正常。正常修订和作弊的区别在程序：方法是否公开、修订是否有说明、外部能否复算。</p>
+<p><strong>独立估算不天然更可信。</strong> 私人机构有客户、有立场、样本更小、方法未必公开。判断可信度看方法，不看立场——包括不看它是否符合你的直觉。</p>
+<h3 id="5-为什么-GDP-涨了你却更穷"><a href="#5-为什么-GDP-涨了你却更穷" class="headerlink" title="5. 为什么 GDP 涨了你却更穷"></a>5. 为什么 GDP 涨了你却更穷</h3><p>先给一个账本。某城市，五年里名义 GDP 年均增长 5%，CPI 年均 2%，你的工资从 8000 涨到 9200，年均 3%，实际工资年均涨约 1%，五年累计约 5%。同时，你想买的那套房从 200 万涨到 300 万，首付从 60 万涨到 90 万。账面上你富了 5%，感受上你穷了。两个判断都对。</p>
+<h4 id="5-1-四种机制"><a href="#5-1-四种机制" class="headerlink" title="5.1 四种机制"></a>5.1 四种机制</h4><p><strong>总量不是你的份额。</strong> GDP 是生产总量，你的收入取决于你在分配里的位置：劳动收入份额、行业景气、企业议价能力、资本收益归谁。GDP 涨 5%，可能是出口和金融涨了 15%，你所在的行业涨了 0。人均 GDP 是平均数，你和少数高收入者一平均，数字很好看。劳动收入份额是否长期下降，研究很多但结论不一致，这一点仍有争论；但”总量增长不等于人人同比例受益”没有争议。</p>
+<p><strong>你的篮子不是 CPI 的篮子。</strong> CPI 是全体居民的平均消费结构。若你在租房、育儿、看病、教育上的支出占比远高于平均，个人通胀率会长期高于 CPI。鲍莫尔在 1960 年代提出的”成本病”讲得更清楚：服务业生产率增长慢，工资却要跟着制造业涨，于是服务价格持续相对上涨。教育、医疗、照护、家政、现场演出都是这个逻辑。经济体越富，这些涨得比 CPI 快的项目在支出里占比越高。粗算自己的篮子，多数人的个人通胀率会比 CPI 差出一到三个百分点。</p>
+<p><strong>资产价格不在 CPI 里，但在你的资产负债表上。</strong> 房价股价涨，CPI 可能毫无反应，可你要买房、要租房、要给孩子准备学位，成本都在里面。资产价格上涨对有资产的人是财富效应，对没资产的人是门槛上升。同一组数字，对着两个方向的人说话。</p>
+<p><strong>参照系在变。</strong> 伊斯特林 1974 年提出：收入增加长期并不提高幸福感，因为人比较的是相对位置而不是绝对水平。这个结论后来争议很大，有研究认为长期看收入与幸福感仍有正相关，学界没有定论。但它至少说明，感觉穷不穷取决于你跟谁比，而 GDP 不提供参照系。</p>
+<h4 id="5-2-名义、实际与修订"><a href="#5-2-名义、实际与修订" class="headerlink" title="5.2 名义、实际与修订"></a>5.2 名义、实际与修订</h4><p>GDP 增长要区分名义和实际：名义增长等于实际增长加价格变化，价格用 GDP 平减指数衡量。平减指数和 CPI 不是一回事——前者覆盖全部国内产出的价格，包括投资品和政府支出；后者只覆盖居民消费。两个数字背离是常态，用 CPI 去平减 GDP 会算错。</p>
+<p>所以标准答案有三层：计量上，GDP 和 CPI 都不是为你个人定制的，平均数掩盖分布，全国篮子掩盖你的篮子；结构上，你消费的东西（住房、服务）涨得比 CPI 快，你生产的东西（劳动）涨得比 GDP 慢；心理上，参照系是相对收入。三层可以同时成立，都不需要假设有人在造假。</p>
+<h4 id="5-3-反过来也要留余地"><a href="#5-3-反过来也要留余地" class="headerlink" title="5.3 反过来也要留余地"></a>5.3 反过来也要留余地</h4><p>GDP 涨了，你可能确实变富了，只是没感觉到。改善往往渐进、分散：商品变便宜、选择变多、质量变好、等待时间变短。这些在统计上部分体现，在体感上几乎不体现，方向相反的测量误差是存在的。</p>
+<p>也别滑向数字无用论。GDP 与就业、收入、寿命、贫困率在长期和跨国数据里的相关性非常稳定，这是它有资格当主指标的原因。有问题的是把它当唯一指标，或当福利指标。</p>
+<h3 id="6-拿到一个数字，先问三个问题"><a href="#6-拿到一个数字，先问三个问题" class="headerlink" title="6. 拿到一个数字，先问三个问题"></a>6. 拿到一个数字，先问三个问题</h3><p><strong>一、它算的是什么？</strong> 流量还是存量，生产还是消费，名义还是实际，水平还是变化率。GDP 是流量，房价是存量价格，CPI 是变化率，失业率是比例。四样东西不能直接比大小，也不能直接相减。很多尖锐的争论卡在这一步。</p>
+<p><strong>二、谁被算进去了，谁被漏掉了？</strong> 家务劳动、地下经济、气馁的求职者、被迫兼职者、自有住房、免费服务。每个指标的边界上都站着一群没被数到的人，而这些人往往最没有议价能力——“没有市场交易”和”没有谈判能力”经常互为因果。一个只统计市场活动的体系，天生会低估无法进入市场的人所做的贡献。</p>
+<p><strong>三、谁在算，为什么算？</strong> 统计机构是否独立，方法是否公开，这个数字会不会触发支付（养老金、债务利息、救助线、考核）。被用来付钱的数字，承受的扭曲压力最大。这一条不需要假设有人想作弊，只需要假设激励会起作用。</p>
+<p>再补一条方法论：把统计误差（正常，方向不定）、口径调整（要看理由与影响）、造假（需要证据，不能靠体感推定）分开。混为一谈的后果是双向的：该相信的时候不相信，该怀疑的时候不怀疑。</p>
+<h3 id="小结-3"><a href="#小结-3" class="headerlink" title="小结"></a>小结</h3><p>三个数字各回答一个问题。GDP 回答”生产了多少”，CPI 回答”价格变了多少”，失业率回答”有多少人想工作而没找到”。三个问题里，没有一个叫”你过得好不好”。</p>
+<p>它们的共同结构是一样的：一个定义、一组约定、一套采集流程。定义决定谁能进分子分母，约定决定权重和基期，流程决定误差有多大。所谓”构造”指的就是这三层；所谓”谎言”，多数时候不是造假，而是把有边界的指标当成无边界的结论用——包括引用者这么用，也包括设计者默许这种用法。</p>
+<p>回到开头。GDP 涨了，你可能真的变穷了，也可能只是没感觉到变富。这两种情况在总量数据上长得几乎一样，区别在于你去查哪一层：查分配，查你自己的篮子，查资产价格，查口径有没有变。查完再判断，比在评论区吵有用。</p>
+<blockquote>
+<p>数字不撒谎，但数字只回答它被设计来回答的那个问题。</p>
+</blockquote>
+<h3 id="自测-3"><a href="#自测-3" class="headerlink" title="自测"></a>自测</h3><ol>
+<li>如果你雇保姆做家务，GDP 会怎么变？同样的活由家人自己做呢？这个差别说明 GDP 的哪一条边界？</li>
+<li>房价上涨会进 CPI 吗？请分别从”统计口径”和”你的体感”两个角度回答，并说明两者为什么可以同时成立。</li>
+<li>一个人停止找工作，失业率会上升、下降还是不变？为什么这时必须同时看劳动参与率？</li>
+</ol>
+<h3 id="参考资料-3"><a href="#参考资料-3" class="headerlink" title="参考资料"></a>参考资料</h3><ul>
+<li>N. Gregory Mankiw，《经济学原理》，宏观部分关于”一国收入的衡量”与”生活费用的衡量”的两章。</li>
+<li>国家统计局，《中国国民经济核算体系（2016）》。</li>
+<li>Michael Boskin 等，提交美国参议院财政委员会的《消费者价格指数委员会最终报告》，1996 年。</li>
+<li>Joseph Stiglitz, Amartya Sen, Jean-Paul Fitoussi, <em>Report by the Commission on the Measurement of Economic Performance and Social Progress</em>, 2009.</li>
+<li>美国劳工统计局（BLS）关于 U1–U6 失业率口径的方法说明与《Monthly Labor Review》相关文章。</li>
+<li>国际劳工组织（ILO）关于就业、失业与不充分就业统计标准的决议。</li>
+<li>William Baumol, William Bowen, <em>Performing Arts: The Economic Dilemma</em>, 1966（”成本病”的出处）。</li>
+<li>Richard Easterlin, “Does Economic Growth Improve the Human Lot?”, 1974.</li>
+<li>阿根廷 2007–2016 年 INDEC 统计争议的经济史综述，可参考当时的媒体报道与国际货币基金组织对阿根廷统计数据的评估文件。</li>
+</ul>
+<h2 id="chapter-14">14. 钱是印出来的，还是借出来的——货币创造</h2>
+
+<p>去问一个没学过货币银行学的人：银行放出一百万贷款，这一百万是从哪来的？多半会得到同一个答案——是别人存进来的。银行把大家存的钱汇集起来，再借给需要的人。这个说法出现在中学课本里，也符合日常经验，而且它有一个让人安心的推论：钱的总量由存款决定，银行只是搬运工。</p>
+<p>这个答案在会计上错得很具体。你去签一份一百万的房贷，银行不需要先从任何人的账户里扣掉一百万。它做的是记两笔账：资产端多一笔「发放给某某的贷款」，负债端多一笔「某某的存款」。贷款和存款在同一刻被写下来，合同生效，两笔账同时出现在资产负债表的两侧。你名下那一百万，是银行刚刚记上去的。</p>
+<p>拆开这笔贷款，可以看清两个问题：现代经济里的货币主要由谁创造，受什么约束，以及为什么「央行印钱」这句话在大多数场合会把人带偏。</p>
+<p>口径要先说清。下面讲的是<strong>现代信用货币体系</strong>——货币不与黄金挂钩，由央行和商业银行的负债构成。历史上还有金属货币、金汇兑本位、货币局等安排，约束条件完全不同，第 2 节末尾会提一句。另外，这一篇讲机制，不讲「应该」。货币创造是好是坏，取决于创造出来的钱去了哪里，那是后面几讲的事。</p>
+<h3 id="1-一笔房贷的会计分录"><a href="#1-一笔房贷的会计分录" class="headerlink" title="1. 一笔房贷的会计分录"></a>1. 一笔房贷的会计分录</h3><p>接着上面的场景。合同签完，客户经理让你打开手机银行看一眼，一百万到了。银行的金库里没有多出一百万现金，也没有哪个储户的余额少了一百万。这两件事都不需要发生。</p>
+<p>账本上的变化是这样的：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>放贷前</th>
+<th>放贷后</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>资产：对借款人的贷款</td>
+<td>0</td>
+<td>+100 万</td>
+</tr>
+<tr>
+<td>负债：借款人的存款</td>
+<td>0</td>
+<td>+100 万</td>
+</tr>
+</tbody></table>
+<p>同一笔业务，资产和负债同时增加，而且增加的是同一个数。银行没有「先有资金、再找去处」；它是先决定放贷，随后凭空记出一笔等额的存款。</p>
+<p>英格兰银行 2014 年第一季度《季报》里有一篇《现代经济中的货币创造》，把这个机制写得很直白：银行发放贷款时，同时在自己的账上创造一笔等额存款，货币就是这样产生的。那篇文章还给了另一个数字：英国的广义货币里，只有约 3% 是央行发行的钞票和硬币，其余约 97% 是商业银行的存款。也就是说，人们日常说的「钱」，绝大部分是银行的负债，而不是印钞厂的产出。</p>
+<p>模型的假设得摆出来。这个描述成立，需要四个前提：贷款合同真实生效，借款人确实欠银行钱；银行在央行有准备金账户，能应对跨行转账；银行满足资本充足率、流动性等监管指标；银行判断这笔贷款能收回来。四条都是<strong>约束条件</strong>，它们决定银行能创造多少货币，但不改变创造的方式。把约束当成来源，是后面所有误解的起点。</p>
+<h4 id="1-1-存款是银行的债，不是银行替你保管的东西"><a href="#1-1-存款是银行的债，不是银行替你保管的东西" class="headerlink" title="1.1 存款是银行的债，不是银行替你保管的东西"></a>1.1 存款是银行的债，不是银行替你保管的东西</h4><p>「存款」这个词有歧义，它听起来像把东西寄存在别人那里。实际上你存进银行的钱，所有权已经转移给银行，你拿到的是银行欠你的一笔债权——凭它可以随时要求支付，或者转给别人。银行的现金库只留很少一部分应付日常提取，剩下的都变成了贷款、债券和其他资产。</p>
+<p>由此得到一句反直觉的话：<strong>在单笔业务上，贷款在先，存款在后。</strong> 不是先有存款才能放贷，而是放贷的同时造出存款。在总量上两者互为条件，因为每一笔新存款背后都站着一笔新债务。这就是「货币即债务」的意思：M2 里的每一块钱，在某个人的资产负债表上都对应一笔负债，或者是企业的，或者是政府的，或者是家庭的。</p>
+<p>这个视角也给出一个警告。既然货币靠债务创造，那么「货币多」和「债务多」是同一件事的两种说法。把货币当成可以单独加满的水箱，而忽略另一侧的偿付义务，是很多政策讨论出错的根源。</p>
+<h3 id="2-货币乘数：一个正确但常被读反的模型"><a href="#2-货币乘数：一个正确但常被读反的模型" class="headerlink" title="2. 货币乘数：一个正确但常被读反的模型"></a>2. 货币乘数：一个正确但常被读反的模型</h3><p>教科书里有另一个版本的故事，看起来更严谨。假设法定准备金率是 10%，某人存入 100 元，银行留下 10 元、贷出 90 元；收款人把 90 元又存进银行，银行留 9 元、贷出 81 元；如此循环，存款总量最终收敛到 100 × (1 ÷ 0.1) &#x3D; 1000 元。乘数就是准备金率的倒数。</p>
+<p>这个推导的算术没有错，会计也没有错。它错在把<strong>约束</strong>当成了<strong>机制</strong>，把<strong>事后统计</strong>当成了<strong>事前因果</strong>。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>教科书乘数模型</th>
+<th>信用货币的实际运作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>起点</td>
+<td>先有存款和准备金</td>
+<td>先有放贷决策</td>
+</tr>
+<tr>
+<td>银行的动作</td>
+<td>把存款的一部分贷出去</td>
+<td>放贷并同时创造存款</td>
+</tr>
+<tr>
+<td>准备金的角色</td>
+<td>硬性上限，决定放贷规模</td>
+<td>事后补足，由央行供给</td>
+</tr>
+<tr>
+<td>因果方向</td>
+<td>准备金 → 存款 → 贷款</td>
+<td>贷款 → 存款 → 准备金需求</td>
+</tr>
+<tr>
+<td>政策含义</td>
+<td>提高准备金率可按比例压缩货币</td>
+<td>要压缩货币，得压信贷需求和银行风险偏好</td>
+</tr>
+</tbody></table>
+<p>三组事实可以用来检验哪一套描述更接近现实。</p>
+<p>2008 年之后，美国银行体系的准备金从几百亿美元涨到数万亿美元，这是量化宽松的副产品。按 10% 的准备金率倒推，M2 应该膨胀好几倍，实际并没有。2020 年 3 月，美联储把法定准备金率降到零。如果乘数模型描述的是机制，这一步足以让货币无限膨胀，实际也没有。中国的法定准备金率经过多轮下调，加权平均已经降到个位数，M2 增速同样没有因此跳起来。</p>
+<p>原因在于准备金的供给方式。现代央行不预先固定一个准备金数量、等着银行来抢；它按需供给——银行需要多少用于清算，央行就通过公开市场操作和借贷便利提供多少，同时用利率把成本控制在目标附近。数量是被动适应的，价格才是主动调控的。真正卡住银行的是资本充足率、风险偏好、监管指标，以及有没有人愿意借钱，不是准备金的数量。</p>
+<p>乘数模型并不是废的，它有自己适用的地带。固定汇率加货币局制度（香港是常被举的例子），基础货币的扩张必须有外汇储备背书，硬约束成立；金本位时期，约束也是硬的；准备金率极高、金融市场不发达的经济体，乘数关系会更接近现实。另外，M2 与基础货币的比值作为一个统计量是有意义的，但它描述的是结果，不是杠杆。</p>
+<p>这里有一处真实的争论，不打算给结论。2008 年之后主流央行转向价格型工具，用利率走廊替代数量控制；但也有观点认为准备金要求作为宏观审慎工具依然有效——对特定类型的贷款定向加准，比统一加息更精准。中国长期同时使用两类工具。这是工具箱的选择问题，不是谁对谁错。</p>
+<h3 id="3-M0、M1、M2：统计口径本身就是一种主张"><a href="#3-M0、M1、M2：统计口径本身就是一种主张" class="headerlink" title="3. M0、M1、M2：统计口径本身就是一种主张"></a>3. M0、M1、M2：统计口径本身就是一种主张</h3><p>财经新闻里常见这样的句子：M2 同比增长 8%，M1 同比负增长，社会融资规模增量低于预期。三个数字放在一起，读者容易以为它们说的是同一件事的不同侧面，其实它们量的是不同层次的东西。</p>
+<table>
+<thead>
+<tr>
+<th>口径</th>
+<th>中国的大致构成</th>
+<th>它想衡量的东西</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M0</td>
+<td>银行体系之外的流通中现金</td>
+<td>最直接的支付手段</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>M0 + 单位活期存款（以及支付机构备付金）</td>
+<td>随时可以动用的购买力</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>M1 + 单位定期存款 + 居民储蓄存款 + 其他存款</td>
+<td>广义流动性，潜在购买力</td>
+</tr>
+</tbody></table>
+<p>美国的口径不一样：美国的 M1 包含活期存款和部分储蓄存款，M2 再加上小额定期存款和货币市场基金份额。跨国直接比较 M2 与 GDP 的比值，很容易得出荒唐的结论，因为分子分母的定义都不同。</p>
+<p>真正需要建立的是两个视角的区分。M2 是<strong>负债端</strong>视角：家庭、企业、政府手里持有多少近似货币的债权。社会融资规模是<strong>资产端</strong>视角：实体经济从金融体系拿到了多少融资。两者不必然同步。财政存款的增减、银行同业业务、表外融资（委托贷款、信托贷款、未贴现票据）、企业用发债替代贷款，都会让它们背离。所以「M2 增速低就是信贷紧」这个推论，经常是错的。</p>
+<p>中国的 M2 余额已经是 GDP 的两倍多，这个比值常被拿来说「钱太多了」。其中有相当一部分是统计口径和融资结构造成的：中国以间接融资为主，几乎每一笔信贷都会在银行体系里留下一笔对应的存款；居民储蓄率高，存款在 M2 里的占比大；理财、货币基金与存款之间的来回搬家，也会让 M2 上下波动却不代表真实的购买力变化。</p>
+<p>基础货币的投放渠道也变过，这一点比数字更重要。2014 年之前，外汇占款是主渠道——出口换回的外汇卖给商业银行，商业银行再卖给央行，央行被动投放人民币，货币创造的节奏由国际收支决定。2014 年之后外汇流入放缓，央行改用再贷款、中期借贷便利、抵押补充贷款等工具主动投放，主动权回到了央行手里。</p>
+<p>M1 的口径近几年也修订过，把个人活期存款和支付机构备付金纳入进来。所以比较跨年的 M1 增速之前，先确认口径有没有断点——这是读宏观数据最基本的纪律。</p>
+<p>口径变动埋着三个坑。统计修订会让时间序列断裂；「存款搬家」会让 M2 在没有真实变化的情况下跳动；表外和影子银行则在 2017 年之后的资管新规里被大幅压缩，原来的融资需求转回了表内，M2 和社融的关系也随之改变。把这三件事记住，比记住任何一个增速数字都有用。</p>
+<h3 id="4-央行的资产负债表：钱到底「印」在哪一行"><a href="#4-央行的资产负债表：钱到底「印」在哪一行" class="headerlink" title="4. 央行的资产负债表：钱到底「印」在哪一行"></a>4. 央行的资产负债表：钱到底「印」在哪一行</h3><p>量化宽松是过去十几年被谈论最多、也被误解最多的操作。2008 年底美联储开始大规模购买国债和抵押贷款支持证券，英国央行 2009 年开始类似操作，欧洲央行和日本央行后来都做过。流行说法是「央行印钱买债」，听起来像是央行开动印钞机，把钱撒向市场。</p>
+<p>要看懂这件事，得先看央行的资产负债表长什么样。负债端主要有三样：流通中现金，是公众手里的钞票；银行准备金，是商业银行存在央行的钱；政府和其他机构的存款。资产端是国债、抵押贷款支持证券、对银行的贷款等。</p>
+<p>量化宽松的操作方式是：央行从商业银行或非银行机构手里买入国债，付款不用现金，而是在卖方的开户银行记一笔准备金。交易完成，银行体系的准备金增加，央行资产端的证券也增加，两张表同时变大。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>资产端</th>
+<th>负债端</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>央行</td>
+<td>国债增加</td>
+<td>银行准备金增加</td>
+</tr>
+<tr>
+<td>商业银行</td>
+<td>在央行的准备金增加</td>
+<td>卖方存款增加</td>
+</tr>
+</tbody></table>
+<p>这里的关键推论是：<strong>准备金不是能花的钱。</strong> 它只能待在央行的账户里，用于银行之间的清算，或者按央行规则兑换成现金。要让这笔钱变成居民和企业口袋里的购买力，必须有第二棒——银行把它贷出去，或者财政把它花出去。</p>
+<p>这就解释了 2008 到 2014 年那段让很多人困惑的时期：美联储的资产规模从危机前的不到一万亿美元扩张到后来的数万亿，2022 年前后接近九万亿，而美国的消费者物价在很长一段时间里保持温和。多出来的是准备金，趴在央行账上，没有变成对商品和服务的需求。2020 年情况不同，那一次量化宽松和数万亿美元的财政转移支付同时发生，钱直接进了家庭账户。同一件工具，两种结果，差别在第二棒。</p>
+<p>所以「量化宽松等于印钞发钱」这个说法，错在两处。它错在把准备金等同于购买力；也错在把央行的资产购买当成净财富的转移。央行买入债券，是把私人部门手里的长久期、有风险的资产，换成短久期、零风险的准备金。资产负债表的总量变了，净财富没变。谁从中受益？主要是持有金融资产的机构和资产价格，这是一个分配问题，不是一个印钞问题。</p>
+<p>还有几层边界值得记住。量化宽松对通胀的效果，学界没有定论：日本从 2000 年代初就开始这类操作，长期通胀低迷；美国 2008 到 2014 年做了几轮，通胀温和；2020 到 2022 年却出现了几十年未见的高通胀。同一个工具三种结果，说明起作用的是工具的组合和当时的产出缺口，不是量化宽松本身。央行也不能凭空创造净资产，它改变的只是资产的期限和风险结构，除非影响到未来的税收或利率路径。</p>
+<p>还有一点常被忽略：央行的资产负债表也会亏损。加息之后，央行手里那些低息债券的市值下跌，账面上出现损失；它持有准备金的利息支出又高于资产收益，于是需要财政兜底。近几年多个经济体的央行出现过这种情况。央行不是印钞机，它是有账本的机构，账本会不平衡。</p>
+<h3 id="5-挤兑：货币是怎么被消灭的"><a href="#5-挤兑：货币是怎么被消灭的" class="headerlink" title="5. 挤兑：货币是怎么被消灭的"></a>5. 挤兑：货币是怎么被消灭的</h3><p>2007 年 9 月 13 日晚，BBC 报道北岩银行向英格兰银行求助。第二天早上，储户在网点外排起长队。这家银行的问题不在于资产质量突然崩塌，而在于负债结构：它不像传统银行那样靠存款，而是靠批发市场融资——同业拆借、资产证券化——来支撑长期房贷。2007 年 8 月，美国次级抵押贷款危机让全球批发市场冻结，它借不到新钱来还旧钱。资产是三十年的房贷，负债是几个月的借款，期限错配到了极致。当时的存款保险只覆盖部分存款，这让排队的理由变得非常充分。</p>
+<p>2023 年 3 月，硅谷银行演了同一出戏，速度快得多。3 月 8 日，它宣布卖出一批证券、确认约 18 亿美元亏损，同时计划增发股票融资。消息出来，储户开始提款。3 月 9 日，一天之内被提走约 420 亿美元；3 月 10 日，加州监管机构关闭银行，美国联邦存款保险公司接管；3 月 12 日，签名银行也被关闭。硅谷银行的存款高度集中在科技创业公司，这些账户的余额远超 25 万美元的存款保险上限，客户又都在同一个圈子里，手机银行让「排队」变成了几分钟内完成的点击。</p>
+<p>模型在这里很简洁：银行的核心业务是期限转换，借短贷长。资产是长期的、不能随时按面值变现的贷款和债券；负债是短期的、承诺随时可按面值取走的存款。只要所有人同时来取，任何银行都会倒，哪怕它的资产最终能全部收回。这是流动性问题，不是清偿力问题。但在危机里，两者会互相转化：为了应付提款而折价抛售资产，亏损吃掉资本，资本不足又让更多人想提款。</p>
+<p>货币消失的机制也在这里。贷款被偿还或者核销时，资产端和负债端同时减少，对应的存款随之消失。挤兑迫使银行贱卖资产，资本被侵蚀，银行为修复资本而收缩信贷；信贷收缩让更多企业还不上贷款，产生更多核销。信用货币体系里，货币的创造和毁灭是同一个开关的两面：扩张靠信贷，收缩也靠信贷。</p>
+<p>结局取决于两样制度。存款保险和最后贷款人。英国在 2007 年之后提高了存款保险的覆盖范围；美国联邦存款保险公司对硅谷银行和签名银行援引「系统性风险例外」，全额保障了未保险存款。结果是货币没有被大规模消灭，代价是一场关于道德风险的争论——保住了未保险的存款，下一次谁还会认真看银行的风险管理？这个争论学界没有定论，而且每次危机都会重来一遍。</p>
+<p>白芝浩在 1873 年的《伦巴第街》里给出的原则，至今仍是最后贷款人操作的基本框架：自由放贷、惩罚性利率、合格的抵押品。但它对「资不抵债」的机构不适用，这条线该划在哪里，每次危机都要重新划。中国的对照组是另一套设计：2015 年《存款保险条例》施行，最高偿付限额 50 万元人民币，用制度把「先去排队」的动机拆掉。</p>
+<h3 id="6-三个可以拿去问的问题"><a href="#6-三个可以拿去问的问题" class="headerlink" title="6. 三个可以拿去问的问题"></a>6. 三个可以拿去问的问题</h3><p>这套框架的价值不在名词，在提问。</p>
+<p><strong>第一，这笔「钱」记在谁的账上？</strong> 看到「某国印了多少万亿」，先问它是公众持有的现金，还是银行在央行的准备金。前者已经是购买力，后者要经过放贷或财政支出才能变成购买力。混淆这两者，会得出完全相反的通胀判断。</p>
+<p><strong>第二，这一轮扩张靠的是信贷还是财政？</strong> 信贷创造货币的同时创造债务，借款人未来要还；财政支出创造货币的同时创造对政府的债权，偿还是通过税收或者通胀慢慢消化。两条路径对分配、对利率、对汇率的影响都不同，不能笼统地叫「放水」。</p>
+<p><strong>第三，谁在承担最终的信用风险？</strong> 存款保险、央行兜底、隐性担保，都会把风险从个体转移到公共部门。转移本身不必然是错的——它换来了系统稳定——但要问代价由谁付、以什么形式付。</p>
+<h3 id="小结-4"><a href="#小结-4" class="headerlink" title="小结"></a>小结</h3><p>回到开头那笔一百万的房贷。银行没有动用任何人的存款，它做的是把一笔贷款和一笔存款同时写进账本。现代货币的大部分不是印出来的，是借出来的。</p>
+<p>这个机制带出三个推论。货币的数量主要由信贷需求和银行的风险偏好决定，央行影响的是资金的价格和银行的约束条件，不是直接拧一个水龙头。教科书里的乘数模型描述的是一个比值和它成立的条件，不是一条因果链；把它当成「银行把存款贷出去」，后面的政策判断会一路错下去。量化宽松创造的是准备金，不是购买力，它要变成购买力，得等银行放贷或者财政支出接手。</p>
+<p>最简洁的说法是：</p>
+<blockquote>
+<p>货币不是被印出来的，是被借出来的；它也不是被花掉的，是被还掉的。</p>
+</blockquote>
+<p>这句话同样不是道德判断。它不构成「少借钱」的结论，也不构成「多印钱没关系」的结论。它只是说明，讨论货币的时候，看资产必须同时看负债，看创造必须同时看毁灭。少了这一半，剩下的讨论都会飘在空中。</p>
+<h3 id="自测-4"><a href="#自测-4" class="headerlink" title="自测"></a>自测</h3><ol>
+<li>假设准备金率是 10%，央行向银行体系注入 100 亿元准备金。按教科书乘数模型，M2 最多能增加多少？这个答案在现实中可能不成立，理由是什么？</li>
+<li>量化宽松之后，商业银行在央行的准备金大幅增加。为什么这不算「给居民发钱」？要让这笔准备金变成居民的可支配收入，中间需要哪几步？</li>
+<li>一家银行的资产质量尚可，却因为挤兑而倒闭。用本文的框架解释：它的存款最后去哪了？为什么说「挤兑消灭货币」和「坏账消灭货币」是同一件事的两个版本？</li>
+</ol>
+<h3 id="参考资料-4"><a href="#参考资料-4" class="headerlink" title="参考资料"></a>参考资料</h3><ul>
+<li>英格兰银行《季报》2014 年第一季度，Michael McLeay, Amar Radia, Ryland Thomas, “Money creation in the modern economy”。</li>
+<li>N. Gregory Mankiw，《经济学原理》中「货币制度」与「货币增长与通货膨胀」两章。</li>
+<li>Frederic Mishkin，《货币金融学》。</li>
+<li>Walter Bagehot, <em>Lombard Street</em>, 1873。</li>
+<li>Ben Bernanke, <em>The Courage to Act</em>, 2015。</li>
+<li>Perry Mehrling, <em>The New Lombard Street</em>, 2011。</li>
+<li>中国人民银行《中国货币政策执行报告》中关于货币创造机制、M2 与社会融资规模关系的专栏。</li>
+<li>美国联邦存款保险公司 2023 年 4 月发布的关于硅谷银行与签名银行的监管评估报告。</li>
+<li>英国议会财政委员会关于 2007 年北岩银行事件的听证记录，以及英格兰银行的相关公开材料。</li>
+</ul>
+<h2 id="chapter-15">15. 央行调一个利率，为什么能影响房贷、汇率和股价</h2>
+
+<p>先说一个具体的场景。美国的 30 年期固定利率房贷，2021 年冬天还在 3% 上下；2022 年 3 月美联储开始加息，连续十一次、累计五个百分点出头，到 2023 年 7 月把联邦基金利率的目标区间抬到 5.25%–5.5%。同期，同一种房贷的利率一度超过 7%。两年翻了一倍多。这段时间里美元对多数货币走强，纳斯达克先跌掉三成再涨回来，硅谷银行在 2023 年 3 月倒闭。</p>
+<p>美联储从头到尾只动了一样东西：银行之间隔夜拆借准备金的利率区间。它没有规定过任何一笔房贷的利率，没有定过汇率，也没有给任何一只股票定过价。</p>
+<p>这一篇讲这条链。央行手里到底有几个利率，它们怎么一层层落到你能签字的合同上，以及最要紧的那部分——这条链为什么会断。</p>
+<p>口径先说明。下面的传导描述是基准情形，成立需要一组条件：银行愿意放贷、企业和家庭愿意借钱、预期大体稳定、汇率要么能浮动、要么资本流动被管住。这几条断一条，降息就会变成”推绳子”。第 5 节专门讲断裂的地方。如果只记住”降息利好股市”，这篇就白读了。</p>
+<h3 id="1-央行动的那个利率，不是你能借到的利率"><a href="#1-央行动的那个利率，不是你能借到的利率" class="headerlink" title="1. 央行动的那个利率，不是你能借到的利率"></a>1. 央行动的那个利率，不是你能借到的利率</h3><p>先把两个东西分开，这是全篇最容易糊在一起的地方。</p>
+<p><strong>政策利率</strong>是央行能直接决定或者直接干预的利率，期限极短，通常是一天到七天。<strong>市场利率</strong>是无数笔交易谈出来的利率，期限从隔夜到三十年不等。央行真正握在手里的只有前者，而且是前者里最靠前的那一小段。</p>
+<p>原因很朴素：央行可以创造准备金，所以它能决定准备金的价钱；它不能创造一家企业的信用，也不能替一个家庭签字借三十年的钱。后面这些价格，是别人在它的基准之上加的价。</p>
+<p>于是所有利率都可以写成同一句话：</p>
+<blockquote>
+<p>你付的利率 &#x3D; 无风险短端利率 + 期限补偿 + 信用与流动性补偿 + 手续费与渠道成本</p>
+</blockquote>
+<p>这四个部分里，央行直接影响第一个，间接影响第二个，只能通过预期去影响第三个，第四个基本管不着。看懂这个分解，很多”央行动作”的新闻就不用猜了。</p>
+<h4 id="1-1-为什么房贷涨得比政策利率快"><a href="#1-1-为什么房贷涨得比政策利率快" class="headerlink" title="1.1 为什么房贷涨得比政策利率快"></a>1.1 为什么房贷涨得比政策利率快</h4><p>2022 年那轮加息就是一次现成的检验。联邦基金利率涨了五个多百分点，30 年期房贷利率涨了四个百分点左右，看起来差不多。但节奏完全不同：政策利率是一档一档跳的，房贷利率在 2022 年一年内几乎是一路直线上冲，某些月份单周跳幅比一次加息还大。</p>
+<p>因为房贷定价参照的不是隔夜利率，而是 10 年期国债收益率加上一段利差。那段利差里有一项很特殊的东西：借款人手里有一个<strong>提前还款的选择权</strong>。利率往下走，房主会重新贷款，把高息贷款换掉，银行收不到后面的利息；利率往上走，房主不动，银行被锁在一笔低息资产上。这个不对称对贷款方不利，所以利差会随利率波动放大——利率越动荡，这段补偿要得越多。</p>
+<p>结果就是：加息的时候，房贷利率涨得比国债还猛；降息的时候，它跌得比国债还慢。这是结构，不是银行心黑。</p>
+<p>同一套分解能解释股价和汇率，虽然路径不同。股票价格是把未来的现金流折现，利率在分母上，分母一动，所有资产重新估值，而且越靠远期现金流的资产（成长股、长久期项目）被打得越狠。汇率则是两个货币的利率差加上对未来的预期，利差扩大，资金往高处走。三件事在机制上是同一件事：<strong>利率是钱的价格，钱的价格一变，所有用钱标价的东西都要重算。</strong></p>
+<h3 id="2-利率走廊：把隔夜利率关进笼子"><a href="#2-利率走廊：把隔夜利率关进笼子" class="headerlink" title="2. 利率走廊：把隔夜利率关进笼子"></a>2. 利率走廊：把隔夜利率关进笼子</h3><p>到这里有个问题：央行只报一个价，凭什么市场上的隔夜利率会听话？</p>
+<p>答案是它不用命令，它用两侧的墙。</p>
+<p>银行每天日终要在央行账上留足准备金。差钱的银行必须去市场上借，否则就是透支；有富余的银行可以把钱拆出去赚利息。央行在两边各开一个窗口：<strong>缺钱可以直接找央行借</strong>，这个价构成上限；<strong>多余的钱可以直接存回央行</strong>，这个价构成下限。市场成交价只能落在两者之间，因为低于下限，有闲钱的银行不如存央行；高于上限，缺钱的银行不如直接找央行。</p>
+<p>这就是<strong>利率走廊</strong>。中间那根轴，才是央行每天真正在调的政策利率。</p>
+<p>中国的走廊大致是这样搭的：上限是常备借贷便利（SLF）利率，下限是超额存款准备金利率，中间的操作目标是 DR007——银行间七天质押式回购利率；美联储的做法更接近”下限体系”，用准备金余额利率和隔夜逆回购利率托底，再用公开市场操作把实际成交的联邦基金利率压在区间里。</p>
+<p>走廊的好处是省事：央行不用天天买卖债券去微调数量，只要把墙立住，价格自己会找到位置。坏处是它只管价格，不管数量结构。</p>
+<p>2019 年 9 月中旬的美国回购市场给了一次教训。那几天企业缴税和国债结算同时抽走流动性，准备金供给突然不够，隔夜回购利率盘中报价冲到远高于政策区间的水平，接近 10%。墙还在，只是墙里的水不够了。美联储随后几天紧急注入流动性，才把价格按回去。</p>
+<p>这件事说明一个常被忽略的层次：<strong>利率走廊管的是价格，流动性管的是数量，两者不能互相替代。</strong> 央行可以宣布一个利率，但它必须先保证有人真的能以那个利率借到钱。日本和欧元区在零利率附近待了很多年，走廊的下限贴着零就失去了空间，于是出现了负利率、分层准备金、收益率曲线控制这些补丁——都是在给一堵已经贴地的墙加高度。</p>
+<h3 id="3-收益率曲线：一条由预期拼起来的链"><a href="#3-收益率曲线：一条由预期拼起来的链" class="headerlink" title="3. 收益率曲线：一条由预期拼起来的链"></a>3. 收益率曲线：一条由预期拼起来的链</h3><p>现在把期限拉长。同一个借款人，借一天和借十年，价钱不一样，把所有期限的利率连起来就是<strong>收益率曲线</strong>。这条线是整个金融体系的定价骨架。</p>
+<p>拆解它有两个层次。</p>
+<p>第一层是费雪关系：<strong>名义利率 ≈ 实际利率 + 预期通胀</strong>。借钱的人要补偿物价上涨，这一条几乎无法绕过。所以看到名义利率降了，不等于借钱变便宜了——如果通胀降得更快，实际利率可能反而更高。2022 年之后的很多”降息了为什么还是紧”的困惑，都出在这一层。</p>
+<p>第二层是期限结构。长期利率大致等于市场对未来短期利率路径的平均预期，再加上一段<strong>期限溢价</strong>。三种解释各有侧重：预期假说认为长端就是未来短端的平均；流动性溢价假说认为长期限要额外补偿；市场分割假说认为不同期限的买家根本是两拨人（养老金买长久期，货币基金买短久期），供求各自定价。教科书上三者并存，实证上都有支持，也都有解释不了的部分。</p>
+<p>把这两层和第一节的分解叠起来，一次房贷利率的来路就清楚了：</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>谁在定价</th>
+<th>主要受什么影响</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>政策利率</td>
+<td>央行</td>
+<td>通胀、就业、金融稳定，开会决定</td>
+</tr>
+<tr>
+<td>货币市场利率</td>
+<td>银行间交易</td>
+<td>准备金多少、季末年末的时点需求</td>
+</tr>
+<tr>
+<td>国债收益率曲线</td>
+<td>债券市场</td>
+<td>对未来政策路径的预期、期限溢价、发行量</td>
+</tr>
+<tr>
+<td>贷款利率</td>
+<td>商业银行</td>
+<td>资金成本、信用风险、资本占用、竞争程度</td>
+</tr>
+<tr>
+<td>资产价格与汇率</td>
+<td>所有市场</td>
+<td>上述全部的贴现结果，加上风险偏好</td>
+</tr>
+</tbody></table>
+<p>关键的一句：<strong>央行能锁定短端，锁不住长端。</strong> 长端是市场对未来几年政策路径的一次投票。所以央行降息、长端不降反升的情况完全可能发生——如果市场认为这次降息意味着央行对通胀让步，那么未来通胀预期上升，长端反而会往上走。这种”降息加长端上行”的组合，在 2024 年前后的美国出现过若干次，通常被读成政策可信度的问题，而不是政策方向的问题。</p>
+<h4 id="3-1-倒挂说明了什么，又没说明什么"><a href="#3-1-倒挂说明了什么，又没说明什么" class="headerlink" title="3.1 倒挂说明了什么，又没说明什么"></a>3.1 倒挂说明了什么，又没说明什么</h4><p>2022 年年中起，美国 2 年期国债收益率高于 10 年期，倒挂持续了两年多，是几十年来最长的一次。</p>
+<p>倒挂的含义在预期假说下很直接：市场认为未来利率会显著低于现在，也就是认为央行终将因为经济走弱而降息。历史上，美国 2 年期与 10 年期倒挂之后确实多次出现衰退，滞后期从几个月到两年不等，这让它成了一个被广泛引用的指标。</p>
+<p>但 2022 年这一次，倒挂持续很久，衰退却没有立刻到来。这给”倒挂必然预示衰退”的说法打了一个问号。学界对此没有定论，主要有两种辩护：一种认为期限溢价被大规模购债压低了，曲线的信息含量被扭曲；另一种认为倒挂指示的是”金融条件收紧到某个程度”，而这个程度本身会随监管、债务结构变化，不是常数。</p>
+<p>更实在的一层是：倒挂直接伤银行。银行的生意是借短贷长，短端利率高于长端，净息差就被压扁。2023 年 3 月硅谷银行倒闭，直接的触发是存款流失，但底下的病灶是利率上升让它手里的长久期债券出现大额浮亏，而这些亏损在账上被藏起来了。利率传导不是只作用于实体，它同时在给整个金融体系的久期错配重新定价。</p>
+<h3 id="4-泰勒规则与预期管理：央行按什么调，靠什么说服"><a href="#4-泰勒规则与预期管理：央行按什么调，靠什么说服" class="headerlink" title="4. 泰勒规则与预期管理：央行按什么调，靠什么说服"></a>4. 泰勒规则与预期管理：央行按什么调，靠什么说服</h3><h4 id="4-1-一个拟合出来的公式，被当成了基准"><a href="#4-1-一个拟合出来的公式，被当成了基准" class="headerlink" title="4.1 一个拟合出来的公式，被当成了基准"></a>4.1 一个拟合出来的公式，被当成了基准</h4><p>1993 年，约翰·泰勒提出了一个极其简单的公式，用来描述美联储 1980 年代末到 1990 年代初的实际行为：</p>
+<blockquote>
+<p>合意政策利率 &#x3D; 均衡实际利率 + 当前通胀 + 0.5 ×（通胀 − 通胀目标）+ 0.5 × 产出缺口</p>
+</blockquote>
+<p>它的意思很朴素：通胀高于目标就加息，经济低于潜在产出就降息，两边各给一半权重。</p>
+<p>这个公式的价值不在预测，而在于它把”相机抉择”变成了可比较的基准。它最有用的一次，是 2021 到 2022 年。那两年美国通胀同比一路冲到 9% 以上，而政策利率还在零附近，按泰勒规则原版算出来的合意水平远高于当时的实际水平，这成了”动作太慢”这一批评的标准论据。</p>
+<p>但把它当处方用会出问题，原因有三个。</p>
+<p>均衡实际利率无法直接观测，只能估计，估计值在学术界从接近零到两个百分点都有，而它对公式的输出影响很大。产出缺口是事后反复修订的统计量，实时数据常常错得离谱。两个 0.5 的系数来自拟合那段历史，不是从效用函数里推出来的，换样本就会变。</p>
+<p>现实中的央行还要看汇率、金融稳定、就业市场的结构变化，也不是一个方程能装下的。所以泰勒规则最好的用法是当体温计：它告诉你当前政策相对一个简单基准是松还是紧，而不是告诉你该调到几点几。</p>
+<h4 id="4-2-说，也是一种做"><a href="#4-2-说，也是一种做" class="headerlink" title="4.2 说，也是一种做"></a>4.2 说，也是一种做</h4><p>2013 年 5 月，时任美联储主席伯南克在国会作证时说，如果经济继续改善，可能放缓购债速度。他没有减少任何一笔购债，只是说了”可能”。结果 10 年期美国国债收益率在几个月里从 1.6% 附近升到 3% 附近，新兴市场货币集体下跌，巴西、印度、印尼、土耳其、南非这几个被合称”脆弱五国”。这就是”缩减恐慌”。</p>
+<p>一次表态，效果接近一次加息。原因在于价格里本来就装着对未来的预期：如果你确信明年利率会低，你今天就会按低的价钱签合同。既然预期已经进了价格，那么改变预期就等于改变价格，不必真的动手。</p>
+<p>这就是<strong>预期管理</strong>。它有三种常见形态：定性的（”将保持宽松”）、日历的（”至少到某年某月”）、状态依赖的（”直到通胀持续回到目标”）。状态依赖是目前的主流，因为它把承诺绑在一个可观测的变量上，比承诺日期更可信。</p>
+<p>预期管理便宜，也很脆。最根本的困难是<strong>时间不一致性</strong>：Kydland 和 Prescott 在 1977 年指出，一个可信的政策必须放弃一些事后看起来很诱人的选项。央行事后总有让通胀多跑一点、把债务稀释掉的诱惑，市场知道这一点，所以央行的信誉必须靠一次次”说到做到”来积累。2021 年把通胀判断为”暂时性”，就是一次信誉支出；后来不得不以更快的速度加息来补，代价比一开始就动手大得多。</p>
+<p>另一头的问题是沟通本身会被过度解读。市场会抢在央行前面定价，也会因为一句话的措辞变化而剧烈波动。央行因此陷入一个尴尬位置：说得太清楚，灵活性没了；说得太模糊，波动来了。</p>
+<h3 id="5-为什么降息有时不管用"><a href="#5-为什么降息有时不管用" class="headerlink" title="5. 为什么降息有时不管用"></a>5. 为什么降息有时不管用</h3><p>前面四节描述的是这条链正常工作的样子。现在看它断掉的样子。</p>
+<p><strong>日本是时间最长的一个样本。</strong> 1990 年泡沫破裂之后，日本央行一路下调贴现率，1999 年把政策利率降到零——在主要经济体里是第一次。2001 年转向量化宽松，大量买入国债；2016 年引入负利率，同年改用收益率曲线控制，把 10 年期国债收益率钉在零附近。二十多年里，短端几乎为零，长端被按住，可名义增长长期低迷，物价在零附近徘徊。2024 年春天，日本央行才结束负利率。</p>
+<p>凯恩斯给这种状态起的名字是”流动性陷阱”：利率低到一定程度，人们宁可持有现金，也不再投资。这个说法常被误读成”钱太多了没处去”。更贴近事实的描述是另一半：<strong>钱不缺，缺的是愿意借钱的人。</strong> 辜朝明对日本 1990 年代之后的解释是，企业部门的资产负债表在泡沫破裂后严重受损，它们的优先目标从”利润最大化”变成”负债最小化”，赚到钱先还债，利率再低也不扩张。这时货币政策就断在末端：银行有钱，利率很低，但没有人来借。</p>
+<p><strong>中国 2019 年的 LPR 改革是另一种堵点，堵在价格怎么传到存量合同上。</strong> 2019 年 8 月，中国人民银行改革了贷款市场报价利率的形成机制，把贷款利率的锚从原来的法定贷款基准利率换成”中期借贷便利利率 + 加点”，每月报价一次；其中 5 年期以上的 LPR 主要对应房贷，新发放的房贷利率按”5 年期以上 LPR + 加点”确定。改革的方向是让贷款利率更跟着政策利率走，减少行政定价的色彩。</p>
+<p>方向是对的，但 2022 到 2023 年出现了一个政策层没预料到的现象：提前还贷潮。原因是存量房贷的加点是在利率高点签下的，新发放的利率跟着 LPR 一路下行，两批人的月供差得很明显。对持有存量高息贷款的家庭来说，最划算的”投资”不是消费，而是把储蓄拿去还掉那笔 5% 以上的债。降息在新合同上生效了，在旧合同上要等重定价日，或者等银行主动让利。<strong>这是传导堵点最典型的形态：不是利率不够低，是低利率到不了该到的人手上。</strong></p>
+<p><strong>2023 年 3 月的硅谷银行是第三个方向：利率本身成了风险源。</strong> 加息把它的债券持仓打出大额浮亏，同时存款因为利率上升而流向货币基金。央行于是被迫同时面对两个目标——压通胀和保金融稳定——而这两个目标在短期内是打架的。这不是意外，是利率工具的固有副作用。</p>
+<p>把传导链摊开，堵点可以归到五个位置：</p>
+<table>
+<thead>
+<tr>
+<th>断在哪一环</th>
+<th>具体机制</th>
+<th>典型情形</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>银行负债成本</td>
+<td>存款利率下调慢于政策利率，净息差被压，放贷意愿下降</td>
+<td>存款定期化、居民储蓄高企</td>
+</tr>
+<tr>
+<td>信贷价格传导</td>
+<td>存量合同重定价慢，加点固定，LPR 下调传不到旧贷款</td>
+<td>存量房贷与新增房贷利差扩大</td>
+</tr>
+<tr>
+<td>信贷需求</td>
+<td>企业和家庭优先还债而非借钱，资产负债表修复</td>
+<td>日本 1990 年代后、去杠杆期</td>
+</tr>
+<tr>
+<td>长端与风险溢价</td>
+<td>长端由预期和期限溢价决定，降息反而推高通胀预期</td>
+<td>降息而长端上行</td>
+</tr>
+<tr>
+<td>汇率与资本流动</td>
+<td>利差过大时降息引发资本外流与贬值，被迫反向操作</td>
+<td>新兴市场的”不可能三角”</td>
+</tr>
+</tbody></table>
+<p>表格里第三行和第五行，性质不太一样。第三行是需求端的问题，货币政策没有工具直接解决；第五行是开放经济的硬约束，一个想同时保住固定汇率、资本自由流动和独立货币政策的经济体，必须放弃其中一样。</p>
+<p>这里要留一句诚实的边界。<strong>“降息不管用”不等于”货币政策无效”。</strong> 同一时期如果没有那些降息和购债，情况通常会更糟；只是政策的边际效果在递减，而且它没法解决结构性问题——人口、潜在增长率、债务存量、生产率。这时候接力棒要交给财政政策。但财政也有约束，关于财政乘数究竟多大、大规模购债会不会最终变成通胀，学界至今没有定论，同一批数据能支撑差别很大的结论。</p>
+<h3 id="6-三个可以拿去判断现实的问题"><a href="#6-三个可以拿去判断现实的问题" class="headerlink" title="6. 三个可以拿去判断现实的问题"></a>6. 三个可以拿去判断现实的问题</h3><p>这套东西的价值不在公式，在于三个能对着任何一条利率新闻问出来的问题。</p>
+<p><strong>一、这次动的是哪一端？</strong> 是政策利率、是准备金数量、还是长端收益率？动短端解决的是流动性和资金成本，动长端直接影响房贷和资产估值，动数量解决的是结构。把三者混为一谈，读新闻就只能读出情绪。</p>
+<p><strong>二、谁的价格被重新定了？</strong> 利率变化对不同人的意义完全相反：存款人受损，借款人受益，长久期资产持有者受损，短久期受益。同一个”降息”，对刚买房的人是月供少一点，对靠利息生活的人是收入少一点。政策从来不只作用于”经济”，它作用于具体的人。</p>
+<p><strong>三、中间有没有断的地方？</strong> 银行愿不愿意放、企业愿不愿意借、汇率能不能扛、存量合同能不能重定价。这四个问题里有一个答”不”，降息的效果就要打折。判断一次宽松的成败，看的是这四道闸门，不是看央行开了多大的口子。</p>
+<h3 id="小结-5"><a href="#小结-5" class="headerlink" title="小结"></a>小结</h3><p>回到开头。美联储只改了一个隔夜利率的区间，两年内美国的房贷利率翻倍、美元走强、银行倒闭。这条链确实存在，也确实很长。</p>
+<p>它的骨架是三句话：</p>
+<blockquote>
+<p>央行定价的是最短的那一端，其余的价格由市场在它之上加价。<br>短端由政策定，长端由预期定。所以”说”可以替代”做”，而”说到做不到”要付利息。<br>从短端到你手里的合同，中间有四道闸门。降息不管用，通常是闸门关了，不是水不够。</p>
+</blockquote>
+<p>有一句容易被两边都用错的话需要强调：承认传导有堵点，不等于承认”货币政策没用”；承认货币政策有效，也不等于承认”降息能解决一切”。利率是一个价格信号，它能做的是重新分配钱的时间和风险，它做不了的是改变一个经济体愿意借多少钱、能生产多少东西。把这两件事分开，关于利率的讨论才不会一直卡在原地。</p>
+<h3 id="自测-5"><a href="#自测-5" class="headerlink" title="自测"></a>自测</h3><ol>
+<li>如果央行下调了政策利率，但 10 年期国债收益率反而上升，可能发生了什么？请用”预期”和”期限溢价”两个词回答。</li>
+<li>利率走廊的上限和下限分别是什么？为什么 2019 年 9 月美国回购利率会突破上限，墙明明还在？</li>
+<li>中国 2022 到 2023 年的提前还贷潮，堵在传导链的哪一环？为什么降息本身解决不了它？</li>
+</ol>
+<h3 id="参考资料-5"><a href="#参考资料-5" class="headerlink" title="参考资料"></a>参考资料</h3><ul>
+<li>N. Gregory Mankiw，《宏观经济学》，关于货币政策和利率传导的章节。</li>
+<li>John B. Taylor, “Discretion versus Policy Rules in Practice”, 1993.</li>
+<li>Finn Kydland, Edward Prescott, “Rules Rather than Discretion: The Inconsistency of Optimal Plans”, <em>Journal of Political Economy</em>, 1977.</li>
+<li>John Maynard Keynes，《就业、利息和货币通论》，1936.</li>
+<li>辜朝明，《大衰退》，关于资产负债表衰退的论述。</li>
+<li>Ben Bernanke 关于信贷渠道与金融加速器的研究，1990 年代。</li>
+<li>中国人民银行 2019 年 8 月关于改革完善贷款市场报价利率（LPR）形成机制的公告。</li>
+<li>美联储历次 FOMC 声明与会议纪要，2021–2023.</li>
+<li>日本银行关于零利率政策、量化宽松与收益率曲线控制的公开政策文件，1999–2024.</li>
+</ul>
+<h2 id="chapter-16">16. 政府借钱花，什么时候是良药，什么时候是毒药</h2>
+
+<p>有一个国家，政府欠的钱相当于一整年经济产出的两倍半，国债利率常年趴在零附近，没有出现债务危机。也有一个国家，债务只有一年产出的一百三十上下，利率却一路飙到两位数，最后要靠外部救助才没有违约。前一个是日本，后一个是 2010 年的希腊。</p>
+<p>把这两个案例并排放，最容易得到的结论是「日本特殊」。这个结论对了一半。日本确实特殊，但特殊的地方不在债务数字，而在它欠的是本国货币的债、债主主要是本国人、央行愿意并且有能力把国债买走。希腊这三条一条都不占。</p>
+<p>这一篇处理财政政策的五个部件：一笔政府支出能变出多少产出（乘数）、政府借钱会不会把私人投资挤走（挤出效应）、哪些机制不用开会就自动起作用（自动稳定器）、债务在什么条件下会失控（利率 r 与增长率 g 的赛跑），以及现代货币理论——它把前四个问题推到一个尖锐的极端，因此值得认真对待，而不是简单站队。</p>
+<h3 id="1-债务率的数字，解释不了危机"><a href="#1-债务率的数字，解释不了危机" class="headerlink" title="1. 债务率的数字，解释不了危机"></a>1. 债务率的数字，解释不了危机</h3><p>2010 年春天，希腊十年期国债收益率一度超过 10%。此前一年，希腊政府承认 2009 年的财政赤字远高于原先报告的数字，欧盟统计局后来又上修了一次口径。市场一旦开始怀疑一个政府还不上钱，利率上升会自我加速：利率越高，利息支出越大，赤字越大，怀疑就越有道理。希腊最终在 2010 年和 2012 年接受了两轮外部救助，2012 年私人债权人被减记了一半以上。</p>
+<p>日本走的是另一条路。日本的一般政府债务对 GDP 的比率在 200% 以上，在发达经济体里长期排在第一位；十年期国债收益率长期在零附近，有些年份为负；国债没有出现过违约，也没有出现过抛售。</p>
+<p>同样是高债务，为什么一个被市场追着打，一个相安无事？</p>
+<p>先看模型。一个政府的预算约束可以写成一句话：<strong>它能借到多少钱，取决于借给它的人相信它用什么还。</strong> 这句话拆开是三个变量。</p>
+<p>第一个是货币。借的是本国货币，还是外币？日本政府借的是日元，理论上它永远可以用日元还日元债；希腊借的是欧元，而欧元不是希腊央行能印的。这一条差别极大，因为它决定了「最后贷款人」是否存在。</p>
+<p>第二个是债主。日本国债的持有者以本国银行、保险、养老金和央行自己为主，境外比例相对低。国内债主和这个国家的金融体系绑在一起，抛售等于先砸自己的资产负债表。希腊的债主大量在境外，撤出没有这层顾虑。</p>
+<p>第三个是央行。日本央行长期直接购买国债，把长端利率压在目标附近；欧洲央行在 2010 年对购买成员国国债顾虑重重，直到 2012 年德拉吉表态「不惜一切代价」之后才真正改变。</p>
+<p>模型到这里给出一个不讨喜但重要的判断：<strong>债务率是一个分子分母的比值，可持续性是一个关于「谁欠谁、用什么欠、谁来兜底」的结构问题。</strong> 两国债务率的排序，和两国融资成本的排序，几乎不相关。</p>
+<p>边界在哪里。</p>
+<p>其一，日本的经验不能推广成「债多不愁」。日本付出的代价不在债券市场，在别处：几十年的低增长与低通胀、企业部门长期去杠杆、银行体系靠央行输血维持、储蓄者被极低的利率隐性征税。这些代价不上头条，但它们是真的。有人把日本称作「缓慢的财政死亡」，这个说法过头了，可它指的那件事——债务没有引爆危机，不等于债务没有成本——是对的。</p>
+<p>其二，希腊的教训也不只是「没有自己的货币」。它的税收征管能力弱、统计数字长期不可信、加入欧元区后实际利率大幅下降导致私人部门过度借债，这些都不是货币制度能解释的。把希腊简化成「欧元区的受害者」，会漏掉国内治理那一半。</p>
+<p>其三，也是最容易被忽略的一点：<strong>债务危机往往不是被债务率触发的，而是被「发现数字不对」触发的。</strong> 希腊的问题不是 130% 这个数字本身，是这个数字被发现长期低报之后，市场对它的所有数字都不再相信。这一条对任何国家都成立。</p>
+<h3 id="2-乘数：一笔钱花出去，能变出几笔"><a href="#2-乘数：一笔钱花出去，能变出几笔" class="headerlink" title="2. 乘数：一笔钱花出去，能变出几笔"></a>2. 乘数：一笔钱花出去，能变出几笔</h3><p>2020 年 3 月，美国通过了总额约 2.2 万亿美元的救助法案，其中包括给多数成年人每人 1200 美元的现金、每周额外 600 美元的失业救济。2021 年 3 月又通过了约 1.9 万亿美元的方案。到 2022 年年中，美国 CPI 同比一度超过 9%，是四十年来的高点。</p>
+<p>对照另一段历史。2009 年 2 月，奥巴马签署了约 7870 亿美元的经济刺激法案。此后几年，美国通胀一直很低，复苏被普遍认为偏慢。</p>
+<p>两笔钱，两个结果。差异在哪里，是这一节要算的账。</p>
+<p>模型是乘数。假设一个封闭经济，家庭把新增收入的一部分用于消费，边际消费倾向记作 c，那么政府多花一块钱，总收入增加 1&#x2F;(1-c) 块。c &#x3D; 0.8 时，乘数是 5。这个数字大到不像话，所以教科书会立刻加上一串修正：要交税、要进口、要留储蓄，实际乘数小得多。</p>
+<p>这个模型有一组很硬的假设，值得单独列出来：</p>
+<ul>
+<li>经济里存在闲置资源，有失业的工人，也有没开的机器；</li>
+<li>价格在短期内不灵活，支出增加先变成产量，而不是先变成价格；</li>
+<li>央行不因为财政扩张而加息对冲；</li>
+<li>家庭不因为预期未来加税而把钱存起来；</li>
+<li>经济是封闭的，或者至少资本不自由流动。</li>
+</ul>
+<p>每一条被放松，乘数就小一点。</p>
+<h4 id="2-1-乘数到底有多大"><a href="#2-1-乘数到底有多大" class="headerlink" title="2.1 乘数到底有多大"></a>2.1 乘数到底有多大</h4><p>实证文献给出的区间大致是 0.5 到 1.5，深度衰退和零利率附近更高，有时能到 2 上下；接近充分就业时明显低于 1，甚至接近零。Ramey 和 Zubairy 用美国历史数据做过一项被反复引用的估计，结论是多数时期乘数小于 1，只有在经济明显低于潜在产出时才显著更高。</p>
+<p>回到 2009 和 2020 的对照。2009 年那次，经济里有大量闲置资源，按模型乘数应该不低；但当时金融体系正在修复，家庭在去杠杆，拿到减税和转移支付的人优先还债而不是消费，钱没有完整地流下去。2020 年那次，钱确实发出去了，家庭的资产负债表比 2009 年健康得多，于是消费起来了；可这一次撞上的是供给约束——芯片短缺、航运堵塞、劳动力参与率下降。需求恢复得比供给快，多出来的购买力就变成了价格。</p>
+<p>同一套模型，两个方向都被它解释到了。这也说明乘数不是政策制定者可以挑选的参数，它是经济状态的函数。</p>
+<p>边界至少有三条。</p>
+<p><strong>充分就业时乘数趋近于零。</strong> 没有闲置资源，政府多花的那一块只能从私人手里抢资源，实际产出不变，名义值上升。这时候「刺激」和「通胀」是同一件事的两种说法。</p>
+<p><strong>开放经济会漏出。</strong> 进口倾向越高、资本流动越自由，乘数越小。小开放经济体的财政乘数普遍低于大国，原因就在这里。</p>
+<p><strong>李嘉图等价是一种反例。</strong> 巴罗在 1974 年提出，如果家庭是前瞻的、且关心下一代，那么政府今天借的债，等于家庭预期到的未来税收；家庭会现在就把钱存下来，支出不变。这个论证在理论上成立，在经验上被普遍认为条件过强——因为很多家庭并不前瞻，也不受流动性约束以外的方式储蓄。但它提醒了一件事：财政政策的效力，取决于人们怎么预期未来。</p>
+<h3 id="3-挤出效应：政府借的钱，是从谁手里借的"><a href="#3-挤出效应：政府借的钱，是从谁手里借的" class="headerlink" title="3. 挤出效应：政府借的钱，是从谁手里借的"></a>3. 挤出效应：政府借的钱，是从谁手里借的</h3><p>2008 年 11 月，中国宣布四万亿元的投资计划，投向铁路、公路、机场、电网、保障房和灾后重建。配套的是信贷：2009 年新增人民币贷款约 9.6 万亿元，比上一年翻了一倍多。地方政府通过融资平台承接项目，抵押品主要是土地。2009 年 GDP 增速仍在 9% 以上，2010 年更高。</p>
+<p>代价在后面几年陆续显现：地方政府性债务规模迅速膨胀，2013 年审计署口径下的余额已在十七万亿元量级；钢铁、水泥、电解铝等行业出现严重产能过剩；一部分基建项目的现金流覆盖不了利息。</p>
+<p>这一段要问的是：这四万亿，挤掉了什么？</p>
+<p>模型是「可贷资金」。假设一个经济里可用于投资的储蓄是一个固定的池子，政府多借一块，私人就少借一块，利率被推高，投资被压低。这个模型在教科书里很干净，代价是它的假设很硬：充分就业、储蓄固定、资本市场封闭、投资对利率敏感。</p>
+<p>中国这一次，上面四条有几条成立？储蓄不是固定的，中国的储蓄率极高，银行体系里的钱不缺。利率也不是主要通道，当时贷款利率仍受管制，真正分配信贷的是银行的额度和地方政府的项目清单。所以挤出确实发生了，但走的不是利率，是<strong>信贷配给</strong>：国有银行把额度给了融资平台和国企，民营中小企业在那两年普遍感到贷款更难。这是数量型挤出，比价格型挤出更难被看见，也更难被统计。</p>
+<h4 id="3-1-挤出什么时候可以忽略"><a href="#3-1-挤出什么时候可以忽略" class="headerlink" title="3.1 挤出什么时候可以忽略"></a>3.1 挤出什么时候可以忽略</h4><ul>
+<li>深度衰退、闲置资源多的时候，储蓄池不是固定的，政府花掉的是本来会闲置的资源；</li>
+<li>央行配合的时候，如果央行同时购买国债或者把利率钉住，长端利率不会因为财政扩张而上升；</li>
+<li>开放经济、资本自由流动、汇率浮动的时候，挤出会从利率转到汇率——资本流入、本币升值、净出口下降，这是通过汇率的挤出；</li>
+<li>金融压抑的时候，银行被要求以低于市场的利率持有国债，挤出会以「储蓄者收益被压低」的形式出现，账面上看不出来。</li>
+</ul>
+<p>反过来，挤出最可能发生的场景是：接近充分就业、央行正在收紧、银行体系资本充足率偏紧、私人部门信贷需求旺盛。2021 到 2022 年的美国接近这个组合。</p>
+<p>还有一个容易被略过的边界。挤出效应的大小，取决于政府把钱花在哪里。修一条没人走的公路，挤出的同时还不产生回报；建一所学校或者一段管网，挤出的判断就要打折，因为它的产出在统计口径之外。教科书里的挤出讨论通常默认政府支出是纯消耗，这个默认很少被说出来。</p>
+<h3 id="4-自动稳定器：不用开会就生效的那部分财政"><a href="#4-自动稳定器：不用开会就生效的那部分财政" class="headerlink" title="4. 自动稳定器：不用开会就生效的那部分财政"></a>4. 自动稳定器：不用开会就生效的那部分财政</h3><p>2020 年，德国大规模使用了短时工作制：企业把工时降下来，政府补贴被削减的那部分工资，工人保住岗位。这套制度在 2008 到 2009 年金融危机时已经用过一次，两次都让失业率的上升远小于产出的下降。美国走的是另一条路，直接发钱、扩大失业救济，失业率在 2020 年 4 月冲到 14.7%，然后快速回落。</p>
+<p>两种做法的差别，一部分就是自动稳定器的差别。</p>
+<p>模型很简单。财政制度里有几个部件，不需要议会投票，经济下行时自动扩张，上行时自动收缩：</p>
+<table>
+<thead>
+<tr>
+<th>部件</th>
+<th>衰退时怎么动</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>累进所得税</td>
+<td>收入下降，税收下降得比收入更快</td>
+<td>可支配收入跌得少</td>
+</tr>
+<tr>
+<td>失业保险</td>
+<td>失业人数上升，支出自动增加</td>
+<td>消费跌得少</td>
+</tr>
+<tr>
+<td>转移支付与低保</td>
+<td>符合条件的人自动变多</td>
+<td>底层不至于断崖</td>
+</tr>
+<tr>
+<td>企业所得税</td>
+<td>利润下降，税收下降</td>
+<td>企业现金流压力缓一点</td>
+</tr>
+</tbody></table>
+<p>这张表背后的机制是：<strong>它们把「收入下降」翻译成「税收和转移支付的自动调整」，从而压平可支配收入的波动。</strong> 它们不需要识别衰退，不需要立法，不需要等行政流程走完，因此在所有财政工具里反应最快。相比相机抉择的刺激方案，它们省掉的是「认识到衰退」和「把钱花出去」这两段时滞。</p>
+<p>边界有四条。</p>
+<p>其一，稳定的是收入，不一定是产出。如果冲击来自供给端，比如能源价格或者供应链，转移支付能托住消费，托不住产量，还可能把价格推得更高。</p>
+<p>其二，规模不可调。稳定器的力度由制度设计决定，不能因为这次衰退特别深就临时放大。所以深度危机里，相机抉择的部分仍然必要。</p>
+<p>其三，财政规则会把它锁住。欧盟的《稳定与增长公约》要求赤字不超过 GDP 的 3%、债务不超过 60%；美国多数州有平衡预算规则；中国的地方政府在收入下滑时往往还要压支出。规则的本意是防止赤字失控，副作用是在下行期把稳定器关掉一半。2010 年代欧元区那次二次衰退，这是标准解释之一。</p>
+<p>其四，它可能延缓必要的调整。短时工作制保住了岗位，也可能保住了本该消失的岗位。德国的争论一直在这里，没有定论——答案取决于冲击是暂时的还是永久的。</p>
+<h3 id="5-r-与-g-的赛跑"><a href="#5-r-与-g-的赛跑" class="headerlink" title="5. r 与 g 的赛跑"></a>5. r 与 g 的赛跑</h3><p>2019 年，布兰查德在美国经济学会的主席演讲里提了一个让财政保守派不舒服的问题：如果政府借钱的利率长期低于经济增长率，那么债务还需要还吗。那篇演讲后来以《公共债务与低利率》为题发表。</p>
+<p>他当时的估算大致是，美国的安全实际利率在 1% 上下甚至更低，实际增长率在 1.5% 到 2% 之间，也就是 r &lt; g。他由此推出：在这种情况下，政府可以长期维持一个不变的债务率，不必追求初级财政盈余；债务的福利成本可能接近于零，甚至为负。这是他当时的估算，此后的数据有变化，但问题本身没有变。</p>
+<p>模型是一行算术。设 d 为债务对 GDP 的比率，pb 为初级财政余额（不含利息支出），债务率的变化大致是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">Δd = (r - g) × d - pb<br></code></pre></td></tr></table></figure>
+
+<p>读法很直接。如果 r &gt; g，就算政府不再新增赤字、利息照付，债务率也会自己往上爬，除非有足够的初级盈余去抵消。如果 r &lt; g，方向反过来：政府可以长期维持初级赤字，债务率仍然不上升。利息支出占 GDP 的比重是 r 乘以 d，增长把分母做大，只要 g 跑得比 r 快，分母的膨胀就能盖过利息的累积。</p>
+<p>这一行算术把「紧缩」的道德色彩剥掉了一层。它还顺带解释了日本的谜题：日本的 r 和 g 都极低，两者贴得很近，r 略低于 g 的那些年份，一个很大的债务存量也能稳住。反过来说，日本的债务率之所以高，一部分原因是分母（名义 GDP）几十年不怎么涨。</p>
+<h4 id="5-1-r-g-会不会翻过来"><a href="#5-1-r-g-会不会翻过来" class="headerlink" title="5.1 r &lt; g 会不会翻过来"></a>5.1 r &lt; g 会不会翻过来</h4><p>这是全部争论的核心，也是必须写清「没有定论」的地方。</p>
+<ul>
+<li>r &lt; g 不是一个定律，是一段历史时期的经验。美国在 1950 到 1970 年代大致是 r &lt; g，1980 到 2000 年代翻成 r &gt; g，2010 年代又翻回来。没人能保证下一个十年是哪种。</li>
+<li>r 和 g 都不是外生给定的。债务率越高，风险溢价越高，r 会被自己的债务推上去；人口老龄化会压低 g。两者可能同向恶化。</li>
+<li>对一个具体国家而言，相关的 r 不是无风险利率，而是它实际付出的边际融资成本，还要算上期限结构和货币错配。</li>
+<li>就算 r &lt; g 在算术上成立，债务也不是没有成本。它仍然是把未来纳税人的资源转移给当前的债券持有人。布兰查德自己也强调，结论依赖 r &lt; g 持续，而且债务水平不能高到改变 r。</li>
+<li>萨默斯、弗曼等人对这套福利计算提出过批评，认为它低估了风险与利率反转的可能。这场争论至今没有收敛。</li>
+</ul>
+<p>一个更稳的说法是：<strong>r 与 g 的关系决定财政空间的大小，但它描述的是约束的形状，不是发债的许可证。</strong></p>
+<h3 id="6-现代货币理论：把话说到底"><a href="#6-现代货币理论：把话说到底" class="headerlink" title="6. 现代货币理论：把话说到底"></a>6. 现代货币理论：把话说到底</h3><p>现代货币理论的代表人物是莫斯勒、雷伊和凯尔顿，凯尔顿 2020 年的《赤字神话》是面向大众的那一本。它的核心主张可以压成三句话：</p>
+<ul>
+<li>一个发行自己货币的政府，在财务上不受约束，它不会「没钱」，也不会「破产」；</li>
+<li>税收的功能不是给政府筹钱，而是创造对货币的需求、收回购买力、调节总需求；</li>
+<li>真正的约束是通胀，不是预算。</li>
+</ul>
+<p>这套说法有一套会计基础。把财政部和央行合并起来看，政府支出在账面上就是记一笔负债，不需要先有一笔收入打进来。这个会计事实是对的，主流经济学也承认。争论不在会计，在它推出的政策结论。</p>
+<p>模型可以追到勒纳 1943 年的「功能财政」：判断财政政策的标准是它的效果——就业、通胀、产出，不是预算是否平衡。现代货币理论在这个基础上加了两样东西：部门平衡恒等式（政府赤字、私人部门盈余、经常账户赤字三者互相抵消），以及「最后雇主」的就业保障方案。</p>
+<p>边界和争议有四条。</p>
+<p>其一，通胀约束不是软的。它通过供给瓶颈、进口价格、汇率和预期起作用，而且往往在政治压力最大的时候才显现。「约束是通胀」这句话，等于说约束依然存在，只是换了个名字，并没有说约束会变松。</p>
+<p>其二，货币主权是有条件的。固定汇率、外币债务、小开放经济体，这三条里任何一条成立，财务约束就重新变硬。阿根廷、土耳其、希腊都演示过这件事。</p>
+<p>其三，制度上的反对意见值得认真对待。财政部和央行分开，不只是会计习惯，是为了防止印钞直接为赤字服务。现代货币理论说这种分离是自我施加的限制，批评者说它是一种可信度装置。两种说法都有道理，取决于你更怕哪一种失败：怕财政被绑住手脚，还是怕财政被政治周期绑架。</p>
+<p>其四，经验证据是分裂的。2021 到 2022 年的通胀，支持者说这证明了约束是通胀、而且约束到了；批评者说这证明了大规模财政扩张在供给受限时会直接变成价格。同一组数据，两种读法。这一点学界没有定论。</p>
+<p>我自己的判断偏保守：这套理论在会计上是对的，在「通胀才是约束」这一点上也是对的，但它对通胀如何被约束、约束来得有多快，给不出可操作的标准。一个理论如果只能说「该花就花，通胀了再收」，它在操作上就等于没有约束——因为收的时候，政治代价最大。</p>
+<h3 id="小结-6"><a href="#小结-6" class="headerlink" title="小结"></a>小结</h3><p>回到开头那两个国家。日本没有崩，不是因为它欠得少，是因为它欠的是日元、债主在国内、央行兜底；希腊崩了，不只是因为欠得多，是因为它欠的是自己印不出来的钱，而且账目被发现有假。</p>
+<p>把这一篇的五个部件连起来，可以压成四句话：</p>
+<blockquote>
+<p>乘数不是常数，是经济状态的函数。闲置资源越多、央行越配合，它越大；越接近充分就业、供给越紧，它越接近零。</p>
+<p>挤出不是必然的，它取决于通道。利率通道在深度衰退里很弱，信贷配给通道和汇率通道常常更强，也更隐蔽。</p>
+<p>自动稳定器是最便宜的财政工具，代价是它不可调，而且经常被财政规则锁住。</p>
+<p>债务可持续性是一道关于 r 与 g 的算术题，而 r 与 g 都不是外生给定的。</p>
+</blockquote>
+<p>所以「政府借钱花是良药还是毒药」这个问法本身有问题。它没有统一答案，答案取决于四个具体条件：经济里有没有闲置资源、央行配合不配合、借的是不是本国货币、债主是不是本国人。这四个条件里，前两个决定乘数的大小，后两个决定债务的可持续性。</p>
+<p>一个可以带走的判断是：<strong>财政政策的效果，七成取决于时机和结构，三成取决于规模。</strong> 在衰退最深处把钱花在能形成产能的地方，和在充分就业时把钱花在转移支付上，是两种完全不同的政策，尽管它们在预算表上看起来一样。</p>
+<h3 id="自测-6"><a href="#自测-6" class="headerlink" title="自测"></a>自测</h3><ol>
+<li>日本债务率是发达经济体里最高的，却没有出现国债危机。请给出至少两个机制，并说明每个机制把成本转移到了哪里。</li>
+<li>在什么条件下，政府增加支出的乘数会接近零？请列出三个条件，并各举一个历史情形。</li>
+<li>如果 r &lt; g 长期成立，是否意味着政府可以无限借债？请用债务动态方程说明你的答案，并指出这个方程漏掉了什么。</li>
+</ol>
+<h3 id="参考资料-6"><a href="#参考资料-6" class="headerlink" title="参考资料"></a>参考资料</h3><ul>
+<li>N. Gregory Mankiw，《经济学原理》中财政政策与政府债务相关章节。</li>
+<li>Olivier Blanchard, “Public Debt and Low Interest Rates”, <em>American Economic Review</em>, 2019（美国经济学会主席演讲）。</li>
+<li>Abba Lerner, “Functional Finance and the Federal Debt”, 1943.</li>
+<li>Robert Barro, “Are Government Bonds Net Wealth?”, <em>Journal of Political Economy</em>, 1974.</li>
+<li>Valerie Ramey, Sarah Zubairy, “Government Spending Multipliers in Good Times and in Bad: Evidence from US Historical Data”, <em>Journal of Political Economy</em>, 2018.</li>
+<li>Stephanie Kelton, <em>The Deficit Myth</em>, 2020.</li>
+<li>Randall Wray, <em>Modern Money Theory</em>, 2012.</li>
+<li>Carmen Reinhart, Kenneth Rogoff, <em>This Time Is Different</em>, 2009.</li>
+</ul>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>判断企业行为，先看成本结构、市场权力和买家的替代选择。判断宏观政策，先看指标口径，再追踪资金和利率经过哪些机构、抵达哪些资产负债表。同一种政策能产生多大影响，取决于传导链上的人有没有能力和意愿改变支出与借贷。</p>
+<h3 id="原文待核资料"><a href="#原文待核资料" class="headerlink" title="原文待核资料"></a>原文待核资料</h3><ul>
+<li>第 10 章所引高通案的罚款金额与比例，以及拉姆齐（1927）和李特查尔德（1983）的论文卷期。</li>
+<li>第 14 章所引硅谷银行单日存款流出的规模。</li>
+<li>第 15 章所引 2019 年 9 月美国回购市场盘中利率的口径。</li>
+</ul>
+<a href="/2026/10/29/Loy-%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%85%A5%E9%97%A8%EF%BC%88%E4%B8%8A%EF%BC%89/" title="Loy-经济学入门（上）——选择、价格与市场失灵">上篇·选择、价格与市场失灵</a> · **中篇·企业、货币与政策** · <a href="/2026/10/31/Loy-%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%85%A5%E9%97%A8%EF%BC%88%E4%B8%8B%EF%BC%89/" title="Loy-经济学入门（下）——金融周期、制度与经济思想">下篇·金融周期、制度与经济思想</a>
+
+    </div>
+
+    <footer class="post__footer">
+      
+        
+<section class="comments" aria-labelledby="commentsTitle">
+  <div class="comments__header">
+    <p class="comments__eyebrow">DISCUSSION</p>
+    <h2 class="comments__title" id="commentsTitle">评论与交流</h2>
+    <p class="comments__description">使用 GitHub 账号参与讨论；首次评论时会自动创建对应话题。</p>
+  </div>
+  <div class="giscus"></div>
+  <script src="https://giscus.app/client.js"
+          data-repo="AHappyFun/AHappyFun.github.io"
+          data-repo-id="R_kgDOJAassQ"
+          data-category="Announcements"
+          data-category-id="DIC_kwDOJAassc4DCUGK"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="preferred_color_scheme"
+          data-lang="zh-CN"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+  </script>
+</section>
+
+      
+
+      <div class="post__nav">
+        
+          <a href="/2026/10/30/Art-%E7%BA%BF%E6%80%A7%E9%80%8F%E8%A7%86/" class="post__nav-link post__nav-prev">
+            <span class="post__nav-label">← 上一篇</span>
+            <span class="post__nav-title">Art-线性透视——从消失点到画面结构</span>
+          </a>
+        
+        
+          <a href="/2026/10/30/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%80%8E%E4%B9%88%E5%86%B3%E5%AE%9A%E6%AF%94%E5%86%B3%E5%AE%9A%E4%BB%80%E4%B9%88%E6%9B%B4%E9%87%8D%E8%A6%81%E2%80%94%E2%80%94%E7%A8%8B%E5%BA%8F%E6%AD%A3%E4%B9%89/" class="post__nav-link post__nav-next">
+            <span class="post__nav-label">下一篇 →</span>
+            <span class="post__nav-title">Mind-为什么怎么决定比决定什么更重要——程序正义</span>
+          </a>
+        
+      </div>
+    </footer>
+  </div>
+</article>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__social">
+      
+        <a href="https://github.com/ahappyfun" target="_blank" rel="noopener" class="footer__social-link">GitHub</a>
+      
+    </div>
+    <div class="footer__copy">
+      &copy; 2020 - 2026 <a href="/">锅巴</a>.
+      Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a>.
+      Theme <a href="#">Magazine</a>.
+      
+    </div>
+  </div>
+</footer>
+
+  <script src="/js/main.js?v=20260909-category-state"></script>
+<script src="/js/search.js"></script>
+
+  <script src="https://cn.vercount.one/js" defer></script>
+
+
+
+</body>
+</html>

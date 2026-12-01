@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-site-style="bento">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+<title>Unity-Surface Cache GI 实时全局光照原理与工程取舍 | 锅巴的Blogs</title>
+<link rel="canonical" href="https://loy.net.cn/2026/11/19/Unity-SurfaceCacheGI/">
+<meta name="description" content="个人技术博客">
+<meta name="keywords" content="原理, Unity">
+
+<link rel="alternate" href="/atom.xml" title="锅巴的Blogs" type="application/atom+xml">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script>
+  (function () {
+    var available = ['bento', 'knowledge'];
+    var saved = localStorage.getItem('site-style');
+    if (available.indexOf(saved) !== -1) {
+      document.documentElement.setAttribute('data-site-style', saved);
+    } else if (saved) {
+      localStorage.setItem('site-style', 'bento');
+    }
+  })();
+</script>
+
+<!-- Style -->
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="description" content="个人技术博客">
+<meta property="og:type" content="article">
+<meta property="og:title" content="锅巴的Blogs">
+<meta property="og:url" content="https://loy.net.cn/">
+<meta property="og:site_name" content="锅巴的Blogs">
+<meta property="og:description" content="个人技术博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://loy.net.cn/2026/11/19/Unity-SurfaceCacheGI/diagram.svg">
+<meta property="article:published_time" content="2026-11-18T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-20T09:20:49.041Z">
+<meta property="article:author" content="锅巴">
+<meta property="article:tag" content="原理">
+<meta property="article:tag" content="Unity">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://loy.net.cn/2026/11/19/Unity-SurfaceCacheGI/diagram.svg">
+
+  
+    <style id="cat-game-disabled">.cat-container,.cat-win-label{display:none!important}</style>
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body data-cat-game-enabled="false">
+  <a class="skip-link" href="#mainContent">跳到正文</a>
+  <header class="header">
+  <div class="container header__inner">
+    <a href="/" class="header__brand" aria-label="锅巴的Blogs首页">
+      <span class="header__logo">锅巴的Blogs</span>
+      <span class="header__edition">MAKE · WRITE · SHARE</span>
+      <span class="knowledge-status" aria-hidden="true"><i></i><i></i><i></i></span>
+    </a>
+
+    <div class="header__social">
+      
+        <a href="https://github.com/ahappyfun" target="_blank" rel="noopener" class="header__social-link" title="GitHub" aria-label="GitHub">
+          
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          
+        </a>
+      
+        <a href="https://www.zhihu.com/people/zai-tian-bian-wang-hai" target="_blank" rel="noopener" class="header__social-link" title="知乎" aria-label="知乎">
+          
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm-1.09 16.5H8.96l-.73.96-.72.96H6.54l.69-.96L8 16.5H6.36v-1.14h3.96v.6l.59.54zm1.83-.84h1.3l.34 2.28h-1.3l-.34-2.28zm3.33 0h1.3l.34 2.28h-1.3l-.34-2.28z"/></svg>
+          
+        </a>
+      
+        <a href="https://space.bilibili.com/267724734" target="_blank" rel="noopener" class="header__social-link" title="B站" aria-label="B站">
+          
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.562 3.76v7.36c-.038 1.51-.558 2.765-1.562 3.76-1.004.996-2.263 1.52-3.773 1.574H5.333c-1.51-.054-2.769-.578-3.773-1.574C.556 20.112.036 18.857 0 17.346v-7.36c.036-1.51.556-2.765 1.56-3.76 1.004-.996 2.263-1.52 3.773-1.574h.774l-1.174-1.12a1.154 1.154 0 01-.36-.853c0-.334.12-.628.36-.88.24-.252.535-.38.881-.38.347 0 .641.128.881.38L9.053 4.5h5.894l2.118-2.12c.24-.252.534-.38.881-.38.347 0 .641.128.881.38.24.252.36.546.36.88 0 .335-.12.629-.36.854l-1.174 1.12-.84.32zm-8.56 5.187c-.347 0-.641.128-.881.38-.24.252-.36.546-.36.88v5.333c0 .334.12.628.36.88.24.252.534.38.881.38.346 0 .64-.128.88-.38.24-.252.36-.546.36-.88v-5.333c0-.334-.12-.628-.36-.88-.24-.252-.534-.38-.88-.38zm5.894 0c-.347 0-.641.128-.881.38-.24.252-.36.546-.36.88v5.333c0 .334.12.628.36.88.24.252.534.38.881.38.346 0 .64-.128.88-.38.24-.252.36-.546.36-.88v-5.333c0-.334-.12-.628-.36-.88-.24-.252-.534-.38-.88-.38z"/></svg>
+          
+        </a>
+      
+    </div>
+
+    <nav class="header__nav" id="headerNav" aria-label="主导航">
+      
+        
+        <a href="/" class="header__link">首页</a>
+      
+        
+        <a href="/tags/" class="header__link">标签</a>
+      
+        
+        <a href="/search/" class="header__link">搜索</a>
+      
+        
+        <a href="/about/" class="header__link">关于</a>
+      
+    </nav>
+
+    <div class="header__actions">
+      
+        <label class="style-picker" for="stylePicker">
+          <span class="sr-only">选择网站设计风格</span>
+          <select id="stylePicker" aria-label="网站设计风格">
+            <option value="bento">Bento</option>
+            <option value="knowledge">Knowledge OS</option>
+          </select>
+        </label>
+      
+      <button class="theme-toggle" id="themeToggle" aria-label="切换明暗模式">
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="headerNav">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+  <div class="layout-wrapper">
+    <aside class="sidebar" id="sidebar">
+  <div class="sidebar__inner">
+    <div class="sidebar__section">
+      <h3 class="sidebar__title">分类</h3>
+      <div class="category-filter category-filter--sidebar" role="tablist" aria-label="按分类筛选">
+        <button type="button" class="category-filter__tab is-active" role="tab" aria-selected="true" data-category="all">
+          全部 <span class="category-filter__count">200</span>
+        </button>
+        
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="技术">
+            技术 <span class="category-filter__count">76</span>
+          </button>
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="认知">
+            认知 <span class="category-filter__count">76</span>
+          </button>
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="Art">
+            Art <span class="category-filter__count">25</span>
+          </button>
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="Loy">
+            Loy <span class="category-filter__count">9</span>
+          </button>
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="AI">
+            AI <span class="category-filter__count">6</span>
+          </button>
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="Dev">
+            Dev <span class="category-filter__count">5</span>
+          </button>
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="Game">
+            Game <span class="category-filter__count">2</span>
+          </button>
+        
+          <button type="button" class="category-filter__tab" role="tab" aria-selected="false" data-category="Design">
+            Design <span class="category-filter__count">1</span>
+          </button>
+        
+      </div>
+    </div>
+
+    <div class="sidebar__section">
+      <h3 class="sidebar__title">文章列表</h3>
+      
+        <div class="sidebar__count">共 200 篇文章</div>
+        <nav class="sidebar__list">
+          
+          
+            
+              
+              <div class="sidebar__year" data-year="2026">2026</div>
+            
+            <a href="/2026/11/30/Loy-%E7%9B%B8%E5%86%8C%E6%B8%85%E7%90%86/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-30T10:10:00.000Z">11-30</time>
+              <span class="sidebar__post-title">Loy-相册清理：先决定留什么，剩下的自然就少了</span>
+            </a>
+          
+            
+            <a href="/2026/11/26/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%89%8B%E6%9C%BA%E9%87%8C%E4%B8%8A%E5%8D%83%E4%B8%AA%E8%81%94%E7%B3%BB%E4%BA%BA%E8%BF%98%E6%98%AF%E6%B2%A1%E4%BA%BA%E8%AF%B4%E8%AF%9D%E2%80%94%E2%80%94%E5%AD%A4%E7%8B%AC%E7%9A%84%E7%8E%B0%E4%BB%A3%E6%80%A7/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-25T16:00:00.000Z">11-26</time>
+              <span class="sidebar__post-title">Mind-为什么手机里上千个联系人还是没人说话——孤独的现代性</span>
+            </a>
+          
+            
+            <a href="/2026/11/25/Art-%E8%89%B2%E5%BD%A9%E9%9D%A2%E7%A7%AF/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-24T16:00:00.000Z">11-25</time>
+              <span class="sidebar__post-title">Art-色彩面积——主色与强调色的分配</span>
+            </a>
+          
+            
+            <a href="/2026/11/24/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%84%A4%E6%80%92%E8%A6%81%E5%88%86%E5%9C%BA%E5%90%88%E5%8F%91%E2%80%94%E2%80%94%E6%83%85%E7%BB%AA%E7%9A%84%E7%A4%BE%E4%BC%9A%E5%BB%BA%E6%9E%84/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-23T16:00:00.000Z">11-24</time>
+              <span class="sidebar__post-title">Mind-为什么愤怒要分场合发——情绪的社会建构</span>
+            </a>
+          
+            
+            <a href="/2026/11/23/Art-%E5%8F%8D%E5%85%89%E4%B8%8E%E7%8E%AF%E5%A2%83%E5%85%89/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-22T16:00:00.000Z">11-23</time>
+              <span class="sidebar__post-title">Art-反光与环境光——给阴影找到光的来源</span>
+            </a>
+          
+            
+            <a href="/2026/11/20/Art-%E8%99%9A%E4%B8%8E%E5%AE%9E%E8%BE%B9%E7%BC%98/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-19T16:00:00.000Z">11-20</time>
+              <span class="sidebar__post-title">Art-虚与实——绘画中的边缘控制</span>
+            </a>
+          
+            
+            <a href="/2026/11/19/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%8B%E5%8F%8B%E5%9C%88%E9%87%8C%E7%9A%84%E4%B8%8D%E6%98%AF%E4%BD%A0%E2%80%94%E2%80%94%E5%8D%B0%E8%B1%A1%E7%AE%A1%E7%90%86/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-18T16:00:00.000Z">11-19</time>
+              <span class="sidebar__post-title">Mind-为什么朋友圈里的不是你——印象管理</span>
+            </a>
+          
+            
+            <a href="/2026/11/19/Unity-SurfaceCacheGI/" class="sidebar__item is-active" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-18T16:00:00.000Z">11-19</time>
+              <span class="sidebar__post-title">Unity-Surface Cache GI 实时全局光照原理与工程取舍</span>
+            </a>
+          
+            
+            <a href="/2026/11/18/Art-%E6%8A%BD%E8%B1%A1%E4%B8%8E%E7%AE%80%E5%8C%96/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-17T16:00:00.000Z">11-18</time>
+              <span class="sidebar__post-title">Art-抽象与简化——决定形体要保留什么</span>
+            </a>
+          
+            
+            <a href="/2026/11/17/Art-%E5%86%99%E7%94%9F%E4%B8%8E%E8%A7%82%E5%AF%9F/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-16T16:00:00.000Z">11-17</time>
+              <span class="sidebar__post-title">Art-写生与观察——从对象中选出值得记录的信息</span>
+            </a>
+          
+            
+            <a href="/2026/11/17/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9D%90%E4%B8%8A%E9%82%A3%E4%B8%AA%E4%BD%8D%E5%AD%90%E5%B0%B1%E6%8D%A2%E4%BA%86%E4%B8%AA%E4%BA%BA%E2%80%94%E2%80%94%E8%A7%92%E8%89%B2%E7%90%86%E8%AE%BA/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-16T16:00:00.000Z">11-17</time>
+              <span class="sidebar__post-title">Mind-为什么坐上那个位子就换了个人——角色理论</span>
+            </a>
+          
+            
+            <a href="/2026/11/13/Art-%E8%89%B2%E5%BD%A9%E6%83%85%E7%BB%AA/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-12T16:00:00.000Z">11-13</time>
+              <span class="sidebar__post-title">Art-色彩温度与情绪——让冷暖有参照</span>
+            </a>
+          
+            
+            <a href="/2026/11/12/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%89%80%E6%9C%89%E4%BA%BA%E9%83%BD%E5%9C%A8%E6%8B%BC%E5%91%BD%E5%8D%B4%E6%B2%A1%E6%9C%89%E6%9B%B4%E5%A5%BD%E2%80%94%E2%80%94%E5%86%85%E5%8D%B7%E4%B8%8E%E9%9B%B6%E5%92%8C%E5%8D%9A%E5%BC%88/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-11T16:00:00.000Z">11-12</time>
+              <span class="sidebar__post-title">Mind-为什么所有人都在拼命却没有更好——内卷与零和博弈</span>
+            </a>
+          
+            
+            <a href="/2026/11/11/Art-%E7%AC%94%E8%A7%A6%E4%B8%8E%E7%BB%98%E7%94%BB%E6%80%A7/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-10T16:00:00.000Z">11-11</time>
+              <span class="sidebar__post-title">Art-笔触与绘画性——方向、尺度与密度</span>
+            </a>
+          
+            
+            <a href="/2026/11/10/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BF%A1%E4%BB%BB%E8%83%BD%E5%BD%93%E9%92%B1%E8%8A%B1%E2%80%94%E2%80%94%E7%A4%BE%E4%BC%9A%E8%B5%84%E6%9C%AC/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-09T16:00:00.000Z">11-10</time>
+              <span class="sidebar__post-title">Mind-为什么信任能当钱花——社会资本</span>
+            </a>
+          
+            
+            <a href="/2026/11/09/Art-%E8%B4%9F%E7%A9%BA%E9%97%B4/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-08T16:00:00.000Z">11-09</time>
+              <span class="sidebar__post-title">Art-负空间——让留白参与构图</span>
+            </a>
+          
+            
+            <a href="/2026/11/06/Art-%E9%BB%84%E9%87%91%E6%AF%94%E4%BE%8B%E4%B8%8E%E6%9E%84%E5%9B%BE%E8%8A%82%E5%A5%8F/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-05T16:00:00.000Z">11-06</time>
+              <span class="sidebar__post-title">Art-黄金比例与构图节奏</span>
+            </a>
+          
+            
+            <a href="/2026/11/05/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%B8%AE%E4%BD%A0%E7%9A%84%E4%BA%BA%E5%BE%80%E5%BE%80%E6%98%AF%E6%B3%9B%E6%B3%9B%E4%B9%8B%E4%BA%A4%E2%80%94%E2%80%94%E5%BC%B1%E5%85%B3%E7%B3%BB%E7%9A%84%E5%8A%9B%E9%87%8F/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-04T16:00:00.000Z">11-05</time>
+              <span class="sidebar__post-title">Mind-为什么帮你的人往往是泛泛之交——弱关系的力量</span>
+            </a>
+          
+            
+            <a href="/2026/11/04/AI-%E9%80%86%E5%90%91%E5%B7%A5%E7%A8%8B%E7%9A%84%E5%8E%9F%E7%90%86%E4%B8%8E%E5%AE%9E%E9%AA%8C/" class="sidebar__item" data-category="AI" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-03T16:00:00.000Z">11-04</time>
+              <span class="sidebar__post-title">AI-逆向工程的原理与实验</span>
+            </a>
+          
+            
+            <a href="/2026/11/04/Art-%E6%9D%90%E8%B4%A8%E4%B8%8E%E9%AB%98%E5%85%89/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-03T16:00:00.000Z">11-04</time>
+              <span class="sidebar__post-title">Art-材质与高光——静物和肖像里的光泽</span>
+            </a>
+          
+            
+            <a href="/2026/11/04/Art-%E7%BE%8E%E6%9C%AF%E8%B0%83%E8%89%B2%E4%B8%8E%E7%9B%B4%E6%96%B9%E5%9B%BE/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-03T16:00:00.000Z">11-04</time>
+              <span class="sidebar__post-title">Art-美术调色与直方图——从明暗组织到颜色判断</span>
+            </a>
+          
+            
+            <a href="/2026/11/03/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%AF%B9%E8%87%AA%E5%B7%B1%E4%BA%BA%E5%92%8C%E5%A4%96%E4%BA%BA%E7%94%A8%E4%B8%A4%E5%A5%97%E8%A7%84%E5%88%99%E2%80%94%E2%80%94%E5%B7%AE%E5%BA%8F%E6%A0%BC%E5%B1%80/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-02T16:00:00.000Z">11-03</time>
+              <span class="sidebar__post-title">Mind-为什么对自己人和外人用两套规则——差序格局</span>
+            </a>
+          
+            
+            <a href="/2026/11/02/Loy-%E6%89%8B%E6%9C%BA%E6%91%84%E5%BD%B1%E6%8C%87%E5%8D%97/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-02T07:10:00.000Z">11-02</time>
+              <span class="sidebar__post-title">Loy-手机摄影指南</span>
+            </a>
+          
+            
+            <a href="/2026/11/02/Art-%E8%A7%A3%E5%89%96%E4%B8%8E%E6%AF%94%E4%BE%8B/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-11-01T16:00:00.000Z">11-02</time>
+              <span class="sidebar__post-title">Art-解剖与比例——从头身比到动作结构</span>
+            </a>
+          
+            
+            <a href="/2026/10/31/Loy-%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%85%A5%E9%97%A8%EF%BC%88%E4%B8%8B%EF%BC%89/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-30T16:00:00.000Z">10-31</time>
+              <span class="sidebar__post-title">Loy-经济学入门（下）——金融周期、制度与经济思想</span>
+            </a>
+          
+            
+            <a href="/2026/10/30/Art-%E7%BA%BF%E6%80%A7%E9%80%8F%E8%A7%86/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-29T16:00:00.000Z">10-30</time>
+              <span class="sidebar__post-title">Art-线性透视——从消失点到画面结构</span>
+            </a>
+          
+            
+            <a href="/2026/10/30/Loy-%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%85%A5%E9%97%A8%EF%BC%88%E4%B8%AD%EF%BC%89/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-29T16:00:00.000Z">10-30</time>
+              <span class="sidebar__post-title">Loy-经济学入门（中）——企业、货币与政策</span>
+            </a>
+          
+            
+            <a href="/2026/10/30/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%80%8E%E4%B9%88%E5%86%B3%E5%AE%9A%E6%AF%94%E5%86%B3%E5%AE%9A%E4%BB%80%E4%B9%88%E6%9B%B4%E9%87%8D%E8%A6%81%E2%80%94%E2%80%94%E7%A8%8B%E5%BA%8F%E6%AD%A3%E4%B9%89/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-29T16:00:00.000Z">10-30</time>
+              <span class="sidebar__post-title">Mind-为什么怎么决定比决定什么更重要——程序正义</span>
+            </a>
+          
+            
+            <a href="/2026/10/30/Base-RTX%E5%85%A8%E5%85%89%E8%BF%BD%E4%B8%8E%E6%B7%B7%E5%90%88%E5%85%89%E8%BF%BD%E5%85%A8%E6%99%AF/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-29T16:00:00.000Z">10-30</time>
+              <span class="sidebar__post-title">Base-RTX全光追与混合光追全景</span>
+            </a>
+          
+            
+            <a href="/2026/10/29/AI-%E5%9F%BA%E6%A8%A1%E5%85%A8%E6%99%AF%E4%B8%8E%E9%80%89%E5%9E%8B/" class="sidebar__item" data-category="AI" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-28T16:00:00.000Z">10-29</time>
+              <span class="sidebar__post-title">AI-基模有哪些：九类基础模型与它们的能力边界</span>
+            </a>
+          
+            
+            <a href="/2026/10/29/Loy-2000%E8%87%B32026%E6%AC%A7%E7%BE%8E%E5%89%A7%E6%A6%9C%E5%8D%95/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-28T16:00:00.000Z">10-29</time>
+              <span class="sidebar__post-title">Loy-2000—2026 欧美剧榜单</span>
+            </a>
+          
+            
+            <a href="/2026/10/29/Loy-%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%85%A5%E9%97%A8%EF%BC%88%E4%B8%8A%EF%BC%89/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-28T16:00:00.000Z">10-29</time>
+              <span class="sidebar__post-title">Loy-经济学入门（上）——选择、价格与市场失灵</span>
+            </a>
+          
+            
+            <a href="/2026/10/29/Mind-%E6%8A%8A%E5%85%AD%E5%8D%81%E4%B8%89%E7%A7%8D%E6%80%9D%E7%BB%B4%E9%99%B7%E9%98%B1%E7%94%BB%E6%88%90%E4%B8%80%E5%BC%A0%E5%9C%B0%E5%9B%BE%E2%80%94%E2%80%94%E5%BF%83%E6%99%BA%E6%B8%85%E9%86%92%E6%80%BB%E9%9B%86%E7%AF%87/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-28T16:00:00.000Z">10-29</time>
+              <span class="sidebar__post-title">Mind-把六十三种思维陷阱画成一张地图——心智清醒总集篇</span>
+            </a>
+          
+            
+            <a href="/2026/10/28/AI-%E5%BB%BA%E6%A8%A1%E8%B7%AF%E7%BA%BF%E4%B8%8E%E9%80%89%E5%9E%8B/" class="sidebar__item" data-category="AI" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-27T16:00:00.000Z">10-28</time>
+              <span class="sidebar__post-title">AI-四条建模路线：能力边界、显存代价与选型</span>
+            </a>
+          
+            
+            <a href="/2026/10/28/Art-%E5%89%AA%E5%BD%B1%E4%B8%8E%E8%BD%AE%E5%BB%93%E5%8F%AF%E8%AF%BB%E6%80%A7/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-27T16:00:00.000Z">10-28</time>
+              <span class="sidebar__post-title">Art-剪影与轮廓可读性</span>
+            </a>
+          
+            
+            <a href="/2026/10/28/Loy-%E4%B8%AD%E5%9B%BD%E5%8E%86%E6%9C%9D%E5%8F%A4%E9%83%BD%E6%97%B6%E9%97%B4%E8%BD%B4/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-27T16:00:00.000Z">10-28</time>
+              <span class="sidebar__post-title">Loy-中国历朝古都的时间轴与都城志</span>
+            </a>
+          
+            
+            <a href="/2026/10/28/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%88%9A%E5%90%AC%E8%BF%87%E7%9A%84%E6%83%A8%E6%A1%88%E8%A2%AB%E9%AB%98%E4%BC%B0%E2%80%94%E2%80%94%E5%8F%AF%E5%BE%97%E6%80%A7%E5%90%AF%E5%8F%91/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-27T16:00:00.000Z">10-28</time>
+              <span class="sidebar__post-title">Mind-为什么刚听过的惨案被高估——可得性启发</span>
+            </a>
+          
+            
+            <a href="/2026/10/27/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E7%A0%94%E7%A9%B6%E8%80%85%E5%8F%AA%E7%9C%8B%E8%A7%81%E4%BB%96%E6%83%B3%E7%9C%8B%E8%A7%81%E7%9A%84%E2%80%94%E2%80%94%E8%A7%82%E5%AF%9F%E8%80%85%E6%9C%9F%E6%9C%9B%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-26T16:00:00.000Z">10-27</time>
+              <span class="sidebar__post-title">Mind-为什么研究者只看见他想看见的——观察者期望效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/26/Art-%E4%B8%89%E5%88%86%E6%B3%95%E4%B8%8E%E6%9E%84%E5%9B%BE%E5%8A%A8%E7%BA%BF/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-25T16:00:00.000Z">10-26</time>
+              <span class="sidebar__post-title">Art-三分法与构图动线：从 1797 年的比例建议到九宫格口诀</span>
+            </a>
+          
+            
+            <a href="/2026/10/26/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E7%9F%A5%E9%81%93%E8%87%AA%E5%B7%B1%E4%B8%8D%E7%9F%A5%E9%81%93%E6%89%8D%E6%98%AF%E8%81%AA%E6%98%8E%E7%9A%84%E5%BC%80%E5%A7%8B%E2%80%94%E2%80%94%E5%85%83%E8%AE%A4%E7%9F%A5%E4%B8%8E%E6%88%90%E9%95%BF%E5%9E%8B%E6%80%9D%E7%BB%B4/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-25T16:00:00.000Z">10-26</time>
+              <span class="sidebar__post-title">Mind-为什么知道自己不知道才是聪明的开始——元认知与成长型思维</span>
+            </a>
+          
+            
+            <a href="/2026/10/25/Art-%E8%A1%A5%E8%89%B2%E4%B8%8E%E8%A7%86%E8%A7%89%E6%AE%8B%E5%83%8F/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-24T16:00:00.000Z">10-25</time>
+              <span class="sidebar__post-title">Art-补色与视觉残像：眼睛补出来的对立色</span>
+            </a>
+          
+            
+            <a href="/2026/10/25/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%90%8C%E6%A0%B7%E7%9A%84%E6%89%93%E5%87%BB%E6%9C%89%E4%BA%BA%E5%80%92%E4%B8%8B%E6%9C%89%E4%BA%BA%E6%9B%B4%E5%BC%BA%E2%80%94%E2%80%94%E5%BF%83%E7%90%86%E9%9F%A7%E6%80%A7/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-24T16:00:00.000Z">10-25</time>
+              <span class="sidebar__post-title">Mind-为什么同样的打击有人倒下有人更强——心理韧性</span>
+            </a>
+          
+            
+            <a href="/2026/10/24/Art-%E8%89%B2%E5%BD%A9%E9%80%8F%E8%A7%86%E4%B8%8E%E7%A9%BA%E6%B0%94%E9%80%8F%E8%A7%86/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-23T16:00:00.000Z">10-24</time>
+              <span class="sidebar__post-title">Art-色彩透视与空气透视：远不是画小一点，是被空气吃掉</span>
+            </a>
+          
+            
+            <a href="/2026/10/24/Mind-%E6%83%B3%E8%B5%A2%E5%BE%88%E9%9A%BE%EF%BC%8C%E6%83%B3%E4%B8%8D%E8%BE%93%E5%BE%88%E7%AE%80%E5%8D%95%E2%80%94%E2%80%94%E9%80%86%E5%90%91%E6%80%9D%E8%80%83/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-23T16:00:00.000Z">10-24</time>
+              <span class="sidebar__post-title">Mind-想赢很难，想不输很简单——逆向思考</span>
+            </a>
+          
+            
+            <a href="/2026/10/23/Art-%E5%90%8C%E6%97%B6%E5%AF%B9%E6%AF%94/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-22T16:00:00.000Z">10-23</time>
+              <span class="sidebar__post-title">Art-同时对比：颜色是被邻居逼出来的</span>
+            </a>
+          
+            
+            <a href="/2026/10/23/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%81%9A%E4%BA%86%E5%A5%BD%E4%BA%8B%E4%B9%8B%E5%90%8E%E6%9B%B4%E5%AE%B9%E6%98%93%E6%94%BE%E7%BA%B5%E2%80%94%E2%80%94%E9%81%93%E5%BE%B7%E8%AE%B8%E5%8F%AF%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-22T16:00:00.000Z">10-23</time>
+              <span class="sidebar__post-title">Mind-为什么做了好事之后更容易放纵——道德许可效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/22/AI-ComfyUI%E7%94%9F%E6%88%90%E6%B8%B8%E6%88%8F%E8%B5%84%E4%BA%A7%E7%9A%84%E5%AE%9E%E8%B7%B5/" class="sidebar__item" data-category="AI" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-21T16:00:00.000Z">10-22</time>
+              <span class="sidebar__post-title">AI-ComfyUI生成游戏资产的实践</span>
+            </a>
+          
+            
+            <a href="/2026/10/22/Art-%E6%98%8E%E6%9A%97%E5%AF%B9%E7%85%A7%E6%B3%95/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-21T16:00:00.000Z">10-22</time>
+              <span class="sidebar__post-title">Art-明暗对照法：用光与影组织画面</span>
+            </a>
+          
+            
+            <a href="/2026/10/22/Mind-%E5%A6%82%E4%BD%95%E5%B8%AE%E5%8A%A9%E6%AD%A3%E5%9C%A8%E8%A2%AB%E4%B8%BA%E9%9A%BE%E7%9A%84%E4%BA%BA%E2%80%94%E2%80%94%E6%97%81%E8%A7%82%E8%80%85%E5%B9%B2%E9%A2%84/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-21T16:00:00.000Z">10-22</time>
+              <span class="sidebar__post-title">Mind-如何帮助正在被为难的人——旁观者干预</span>
+            </a>
+          
+            
+            <a href="/2026/10/21/Art-%E7%BE%8E%E6%BC%AB%E7%94%BB%E9%A3%8E%E6%8A%80%E6%B3%95/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-20T16:00:00.000Z">10-21</time>
+              <span class="sidebar__post-title">Art-美漫画风技法入门：从墨线到小圆点</span>
+            </a>
+          
+            
+            <a href="/2026/10/21/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%89%E4%BA%BA%E5%AE%81%E8%A6%81%E9%94%99%E8%AF%AF%E7%AD%94%E6%A1%88%E4%B9%9F%E4%B8%8D%E8%A6%81%E6%82%AC%E8%80%8C%E6%9C%AA%E5%86%B3%E2%80%94%E2%80%94%E8%AE%A4%E7%9F%A5%E9%97%AD%E5%90%88%E9%9C%80%E6%B1%82/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-20T16:00:00.000Z">10-21</time>
+              <span class="sidebar__post-title">Mind-为什么有人宁要错误答案也不要悬而未决——认知闭合需求</span>
+            </a>
+          
+            
+            <a href="/2026/10/20/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%99%BA%E5%95%86%E9%AB%98%E7%9A%84%E4%BA%BA%E4%B8%8D%E4%B8%80%E5%AE%9A%E8%BF%87%E5%BE%97%E5%A5%BD%E2%80%94%E2%80%94%E6%83%85%E7%BB%AA%E6%99%BA%E5%8A%9B/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-19T16:00:00.000Z">10-20</time>
+              <span class="sidebar__post-title">Mind-为什么智商高的人不一定过得好——情绪智力</span>
+            </a>
+          
+            
+            <a href="/2026/10/18/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E7%9C%8B%E5%BE%97%E8%A7%81%E8%BF%9B%E5%BA%A6%E6%9D%A1%E5%B0%B1%E8%83%BD%E5%9D%9A%E6%8C%81%E6%9B%B4%E4%B9%85%E2%80%94%E2%80%94%E5%8F%8D%E9%A6%88%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-17T16:00:00.000Z">10-18</time>
+              <span class="sidebar__post-title">Mind-为什么看得见进度条就能坚持更久——反馈效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/17/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B0%88%E5%88%A4%E9%87%8C%E5%85%88%E5%BC%80%E5%8F%A3%E7%9A%84%E4%BA%BA%E5%85%88%E8%BE%93%E2%80%94%E2%80%94%E8%B0%88%E5%88%A4%E5%BF%83%E7%90%86%E5%AD%A6/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-16T16:00:00.000Z">10-17</time>
+              <span class="sidebar__post-title">Mind-为什么谈判里先开口的人先输——谈判心理学</span>
+            </a>
+          
+            
+            <a href="/2026/10/15/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%80%E7%BE%A4%E8%81%AA%E6%98%8E%E4%BA%BA%E4%BC%9A%E4%B8%80%E8%B5%B7%E5%81%9A%E8%A0%A2%E5%86%B3%E5%AE%9A%E2%80%94%E2%80%94%E7%BE%A4%E4%BD%93%E6%80%9D%E7%BB%B4/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-14T16:00:00.000Z">10-15</time>
+              <span class="sidebar__post-title">Mind-为什么一群聪明人会一起做蠢决定——群体思维</span>
+            </a>
+          
+            
+            <a href="/2026/10/14/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9D%8F%E6%83%85%E7%BB%AA%E6%80%BB%E7%A0%B8%E5%9C%A8%E6%9C%80%E5%BC%B1%E7%9A%84%E4%BA%BA%E8%BA%AB%E4%B8%8A%E2%80%94%E2%80%94%E8%B8%A2%E7%8C%AB%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-13T16:00:00.000Z">10-14</time>
+              <span class="sidebar__post-title">Mind-为什么坏情绪总砸在最弱的人身上——踢猫效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/13/Dev-%E5%BC%80%E6%BA%90%E5%B0%8F%E8%BD%AF%E4%BB%B6%E6%B8%85%E5%8D%95/" class="sidebar__item" data-category="Dev" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-12T16:00:00.000Z">10-13</time>
+              <span class="sidebar__post-title">Dev-我收集的开源小软件清单</span>
+            </a>
+          
+            
+            <a href="/2026/10/13/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%A4%B9%E7%9D%80%E5%A4%B8%E7%9A%84%E6%89%B9%E8%AF%84%E6%89%8D%E5%90%AC%E5%BE%97%E8%BF%9B%E5%8E%BB%E2%80%94%E2%80%94%E4%B8%89%E6%98%8E%E6%B2%BB%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-12T16:00:00.000Z">10-13</time>
+              <span class="sidebar__post-title">Mind-为什么夹着夸的批评才听得进去——三明治效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/12/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E5%8F%AB%E8%87%AA%E5%B7%B1%E5%88%AB%E6%83%B3%E8%B6%8A%E5%BF%98%E4%B8%8D%E6%8E%89%E2%80%94%E2%80%94%E7%99%BD%E7%86%8A%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-11T16:00:00.000Z">10-12</time>
+              <span class="sidebar__post-title">Mind-为什么越叫自己别想越忘不掉——白熊效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/11/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E6%80%95%E5%87%BA%E9%94%99%E8%B6%8A%E5%87%BA%E9%94%99%E2%80%94%E2%80%94%E7%93%A6%E4%BC%A6%E8%BE%BE%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-10T16:00:00.000Z">10-11</time>
+              <span class="sidebar__post-title">Mind-为什么越怕出错越出错——瓦伦达效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/10/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B0%A3%E8%A8%80%E8%BF%87%E4%B8%80%E9%98%B5%E5%8F%8D%E8%80%8C%E6%9B%B4%E5%8F%AF%E4%BF%A1%E2%80%94%E2%80%94%E7%9D%A1%E7%9C%A0%E8%80%85%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-09T16:00:00.000Z">10-10</time>
+              <span class="sidebar__post-title">Mind-为什么谣言过一阵反而更可信——睡眠者效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/09/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A2%AB%E7%9C%8B%E8%A7%81%E5%B0%B1%E4%B8%8D%E4%B8%80%E6%A0%B7%E2%80%94%E2%80%94%E9%9C%8D%E6%A1%91%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-08T16:00:00.000Z">10-09</time>
+              <span class="sidebar__post-title">Mind-为什么被看见就不一样——霍桑效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/08/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A2%AB%E5%8F%AB%E6%88%90%E4%BB%80%E4%B9%88%E6%A0%B7%E5%B0%B1%E4%BC%9A%E5%8F%98%E6%88%90%E4%BB%80%E4%B9%88%E6%A0%B7%E2%80%94%E2%80%94%E6%A0%87%E7%AD%BE%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-07T16:00:00.000Z">10-08</time>
+              <span class="sidebar__post-title">Mind-为什么被叫成什么样就会变成什么样——标签效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/07/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%8D%E8%B4%B9%E4%B8%A4%E4%B8%AA%E5%AD%97%E8%83%BD%E6%94%B9%E5%86%99%E5%88%A4%E6%96%AD%E2%80%94%E2%80%94%E5%85%8D%E8%B4%B9%E7%9A%84%E5%8A%9B%E9%87%8F/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-06T16:00:00.000Z">10-07</time>
+              <span class="sidebar__post-title">Mind-为什么免费两个字能改写判断——免费的力量</span>
+            </a>
+          
+            
+            <a href="/2026/10/06/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%80%89%E9%A1%B9%E8%B6%8A%E5%A4%9A%E8%B6%8A%E9%80%89%E4%B8%8D%E5%87%BA%E6%9D%A5%E2%80%94%E2%80%94%E5%86%B3%E7%AD%96%E7%98%AB%E7%97%AA/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-05T16:00:00.000Z">10-06</time>
+              <span class="sidebar__post-title">Mind-为什么选项越多越选不出来——决策瘫痪</span>
+            </a>
+          
+            
+            <a href="/2026/10/05/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%88%B7%E4%B8%8D%E5%AE%8C%E7%9A%84%E7%9F%AD%E8%A7%86%E9%A2%91%E5%81%9C%E4%B8%8D%E4%B8%8B%E6%9D%A5%E2%80%94%E2%80%94%E5%A4%9A%E5%B7%B4%E8%83%BA%E4%B8%8E%E6%88%90%E7%98%BE%E6%9C%BA%E5%88%B6/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-04T16:00:00.000Z">10-05</time>
+              <span class="sidebar__post-title">Mind-为什么刷不完的短视频停不下来——多巴胺与成瘾机制</span>
+            </a>
+          
+            
+            <a href="/2026/10/04/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%88%E8%A2%AB%E7%8B%AE%E5%AD%90%E5%A4%A7%E5%BC%80%E5%8F%A3%E5%8F%8D%E8%80%8C%E6%9B%B4%E5%AE%B9%E6%98%93%E7%AD%94%E5%BA%94%E2%80%94%E2%80%94%E7%95%99%E9%9D%A2%E5%AD%90%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-03T16:00:00.000Z">10-04</time>
+              <span class="sidebar__post-title">Mind-为什么先被狮子大开口反而更容易答应——留面子效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/03/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E7%AD%94%E5%BA%94%E4%BA%86%E5%B0%8F%E4%BA%8B%E5%B0%B1%E9%9A%BE%E6%8B%92%E7%BB%9D%E5%A4%A7%E4%BA%8B%E2%80%94%E2%80%94%E7%99%BB%E9%97%A8%E6%A7%9B%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-02T16:00:00.000Z">10-03</time>
+              <span class="sidebar__post-title">Mind-为什么答应了小事就难拒绝大事——登门槛效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/02/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%80%E5%90%8E%E4%B8%89%E4%BB%B6%E8%AE%A9%E4%BA%BA%E7%AB%8B%E5%88%BB%E4%B8%8B%E5%8D%95%E2%80%94%E2%80%94%E7%A8%80%E7%BC%BA%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-10-01T16:00:00.000Z">10-02</time>
+              <span class="sidebar__post-title">Mind-为什么最后三件让人立刻下单——稀缺效应</span>
+            </a>
+          
+            
+            <a href="/2026/10/01/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E7%A6%81%E6%AD%A2%E8%B6%8A%E6%83%B3%E8%A6%81%E2%80%94%E2%80%94%E7%A6%81%E6%9E%9C%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-30T16:00:00.000Z">10-01</time>
+              <span class="sidebar__post-title">Mind-为什么越禁止越想要——禁果效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/30/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BA%BA%E4%B8%80%E5%A4%9A%E5%B0%B1%E6%9C%89%E4%BA%BA%E5%81%B7%E6%87%92%E2%80%94%E2%80%94%E7%A4%BE%E4%BC%9A%E6%83%B0%E5%8C%96/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-29T16:00:00.000Z">09-30</time>
+              <span class="sidebar__post-title">Mind-为什么人一多就有人偷懒——社会惰化</span>
+            </a>
+          
+            
+            <a href="/2026/09/29/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E8%B6%8A%E6%8B%85%E5%BF%83%E7%9A%84%E4%BA%8B%E8%B6%8A%E4%BC%9A%E5%8F%91%E7%94%9F%E2%80%94%E2%80%94%E8%87%AA%E6%88%91%E5%AE%9E%E7%8E%B0%E9%A2%84%E8%A8%80/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-28T16:00:00.000Z">09-29</time>
+              <span class="sidebar__post-title">Mind-为什么你越担心的事越会发生——自我实现预言</span>
+            </a>
+          
+            
+            <a href="/2026/09/28/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%83%B3%E5%88%B0%E6%AD%BB%E4%BA%A1%E4%BC%9A%E8%AE%A9%E4%BA%BA%E6%9B%B4%E6%8E%92%E5%A4%96%E2%80%94%E2%80%94%E6%81%90%E6%80%96%E7%AE%A1%E7%90%86%E7%90%86%E8%AE%BA/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-27T16:00:00.000Z">09-28</time>
+              <span class="sidebar__post-title">Mind-为什么想到死亡会让人更排外——恐怖管理理论</span>
+            </a>
+          
+            
+            <a href="/2026/09/27/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8D%A2%E4%B8%AA%E8%AF%B4%E6%B3%95%E5%B0%B1%E6%8D%A2%E4%BA%86%E7%AD%94%E6%A1%88%E2%80%94%E2%80%94%E6%A1%86%E6%9E%B6%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-26T16:00:00.000Z">09-27</time>
+              <span class="sidebar__post-title">Mind-为什么换个说法就换了答案——框架效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/26/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A7%81%E5%A4%9A%E4%BA%86%E5%B0%B1%E9%A1%BA%E7%9C%BC%E4%BA%86%E2%80%94%E2%80%94%E6%9B%9D%E5%85%89%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-25T16:00:00.000Z">09-26</time>
+              <span class="sidebar__post-title">Mind-为什么见多了就顺眼了——曝光效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/25/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%A5%BD%E4%BA%BA%E6%8D%A2%E4%B8%AA%E6%83%85%E5%A2%83%E5%B0%B1%E5%8F%98%E5%9D%8F%E2%80%94%E2%80%94%E6%83%85%E5%A2%83%E7%9A%84%E5%8A%9B%E9%87%8F/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-24T16:00:00.000Z">09-25</time>
+              <span class="sidebar__post-title">Mind-为什么好人换个情境就变坏——情境的力量</span>
+            </a>
+          
+            
+            <a href="/2026/09/24/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%99%AE%E9%80%9A%E4%BA%BA%E4%B9%9F%E4%BC%9A%E6%8C%89%E4%B8%8B%E7%94%B5%E5%87%BB%E9%94%AE%E2%80%94%E2%80%94%E6%9D%83%E5%A8%81%E6%9C%8D%E4%BB%8E/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-23T16:00:00.000Z">09-24</time>
+              <span class="sidebar__post-title">Mind-为什么普通人也会按下电击键——权威服从</span>
+            </a>
+          
+            
+            <a href="/2026/09/23/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%9F%E5%BA%A7%E8%AF%B4%E4%BD%A0%E5%87%86%E5%BE%97%E5%90%93%E4%BA%BA%E2%80%94%E2%80%94%E5%B7%B4%E7%BA%B3%E5%A7%86%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-22T16:00:00.000Z">09-23</time>
+              <span class="sidebar__post-title">Mind-为什么星座说你准得吓人——巴纳姆效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/22/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%B2%A1%E5%81%9A%E5%AE%8C%E7%9A%84%E4%BA%8B%E6%80%BB%E5%9C%A8%E8%84%91%E5%AD%90%E9%87%8C%E6%89%93%E8%BD%AC%E2%80%94%E2%80%94%E8%94%A1%E6%A0%BC%E5%B0%BC%E5%85%8B%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-21T16:00:00.000Z">09-22</time>
+              <span class="sidebar__post-title">Mind-为什么没做完的事总在脑子里打转——蔡格尼克效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/21/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%94%B6%E4%BA%86%E5%B0%8F%E6%81%A9%E6%83%A0%E5%B0%B1%E6%AC%A0%E4%BA%86%E4%B8%80%E7%AC%94%E4%BA%BA%E6%83%85%E2%80%94%E2%80%94%E4%BA%92%E6%83%A0%E5%8E%9F%E7%90%86/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-20T16:00:00.000Z">09-21</time>
+              <span class="sidebar__post-title">Mind-为什么收了小恩惠就欠了一笔人情——互惠原理</span>
+            </a>
+          
+            
+            <a href="/2026/09/21/Base-WebGL%E6%8A%80%E6%9C%AF%E6%A6%82%E8%BF%B0/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-20T16:00:00.000Z">09-21</time>
+              <span class="sidebar__post-title">Base-WebGL技术概述</span>
+            </a>
+          
+            
+            <a href="/2026/09/20/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E7%99%BD%E7%BB%99%E7%9A%84%E9%92%B1%E4%B9%9F%E4%BC%9A%E8%A2%AB%E6%8B%92%E7%BB%9D%E2%80%94%E2%80%94%E6%9C%80%E5%90%8E%E9%80%9A%E7%89%92%E5%8D%9A%E5%BC%88/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-19T16:00:00.000Z">09-20</time>
+              <span class="sidebar__post-title">Mind-为什么白给的钱也会被拒绝——最后通牒博弈</span>
+            </a>
+          
+            
+            <a href="/2026/09/19/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%87%92%E5%BE%97%E6%94%B9%E7%9A%84%E9%82%A3%E4%B8%AA%E9%80%89%E9%A1%B9%E5%9C%A8%E6%9B%BF%E4%BD%A0%E5%81%9A%E5%86%B3%E5%AE%9A%E2%80%94%E2%80%94%E9%BB%98%E8%AE%A4%E6%95%88%E5%BA%94%E4%B8%8E%E5%8A%A9%E6%8E%A8/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-18T16:00:00.000Z">09-19</time>
+              <span class="sidebar__post-title">Mind-为什么懒得改的那个选项在替你做决定——默认效应与助推</span>
+            </a>
+          
+            
+            <a href="/2026/09/18/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E5%8F%AA%E7%9C%8B%E8%A7%81%E6%B4%BB%E4%B8%8B%E6%9D%A5%E7%9A%84%E4%BA%BA%E2%80%94%E2%80%94%E5%B9%B8%E5%AD%98%E8%80%85%E5%81%8F%E5%B7%AE/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-17T16:00:00.000Z">09-18</time>
+              <span class="sidebar__post-title">Mind-为什么你只看见活下来的人——幸存者偏差</span>
+            </a>
+          
+            
+            <a href="/2026/09/17/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E7%BC%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E8%A2%AB%E4%BB%80%E4%B9%88%E5%9B%B0%E4%BD%8F%E2%80%94%E2%80%94%E7%A8%80%E7%BC%BA%E5%BF%83%E6%80%81/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-16T16:00:00.000Z">09-17</time>
+              <span class="sidebar__post-title">Mind-为什么越缺什么越被什么困住——稀缺心态</span>
+            </a>
+          
+            
+            <a href="/2026/09/16/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E8%AE%B0%E5%BE%97%E7%9A%84%E4%BA%8B%E5%8F%AF%E8%83%BD%E6%98%AF%E5%81%87%E7%9A%84%E2%80%94%E2%80%94%E8%AE%B0%E5%BF%86%E9%87%8D%E6%9E%84/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-15T16:00:00.000Z">09-16</time>
+              <span class="sidebar__post-title">Mind-为什么你记得的事可能是假的——记忆重构</span>
+            </a>
+          
+            
+            <a href="/2026/09/15/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%8E%E7%9F%A5%E8%A6%81%E6%88%AA%E6%AD%A2%E8%BF%98%E6%98%AF%E5%88%B7%E6%89%8B%E6%9C%BA%E2%80%94%E2%80%94%E6%8B%96%E5%BB%B6%E4%B8%8E%E6%97%B6%E9%97%B4%E6%8A%98%E6%89%A3/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-14T16:00:00.000Z">09-15</time>
+              <span class="sidebar__post-title">Mind-为什么明知要截止还是刷手机——拖延与时间折扣</span>
+            </a>
+          
+            
+            <a href="/2026/09/14/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%A8%E7%A5%9E%E8%B4%AF%E6%B3%A8%E5%8F%8D%E8%80%8C%E4%B8%8D%E7%B4%AF%E2%80%94%E2%80%94%E5%BF%83%E6%B5%81/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-13T16:00:00.000Z">09-14</time>
+              <span class="sidebar__post-title">Mind-为什么全神贯注反而不累——心流</span>
+            </a>
+          
+            
+            <a href="/2026/09/13/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%81%87%E7%AC%91%E6%AF%94%E7%9C%9F%E7%B4%AF%E8%BF%98%E7%B4%AF%E2%80%94%E2%80%94%E6%83%85%E7%BB%AA%E5%8A%B3%E5%8A%A8/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-12T16:00:00.000Z">09-13</time>
+              <span class="sidebar__post-title">Mind-为什么假笑比真累还累——情绪劳动</span>
+            </a>
+          
+            
+            <a href="/2026/09/12/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E6%80%BB%E5%9C%A8%E5%92%8C%E5%88%AB%E4%BA%BA%E6%AF%94%E8%BE%83%E2%80%94%E2%80%94%E7%A4%BE%E4%BC%9A%E6%AF%94%E8%BE%83%E7%90%86%E8%AE%BA/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-11T16:00:00.000Z">09-12</time>
+              <span class="sidebar__post-title">Mind-为什么你总在和别人比较——社会比较理论</span>
+            </a>
+          
+            
+            <a href="/2026/09/11/Game-%E6%B1%BD%E8%BD%A6%E5%8F%98%E9%80%9F%E7%AE%B1%E9%BD%BF%E6%AF%94%E4%B8%8E%E6%9C%80%E7%BB%88%E4%BC%A0%E5%8A%A8%E6%AF%94/" class="sidebar__item" data-category="Game" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-10T16:00:00.000Z">09-11</time>
+              <span class="sidebar__post-title">Game-从 GT7 理解汽车变速箱齿比与最终传动比</span>
+            </a>
+          
+            
+            <a href="/2026/09/11/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%AF%B4%E5%87%BA%E5%8F%A3%E7%9A%84%E8%AF%9D%E4%BC%9A%E7%BB%91%E6%9E%B6%E4%BD%A0%E2%80%94%E2%80%94%E6%89%BF%E8%AF%BA%E4%B8%80%E8%87%B4%E6%80%A7/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-10T16:00:00.000Z">09-11</time>
+              <span class="sidebar__post-title">Mind-为什么说出口的话会绑架你——承诺一致性</span>
+            </a>
+          
+            
+            <a href="/2026/09/10/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%9C%E8%A5%BF%E4%B8%80%E5%88%B0%E6%89%8B%E5%B0%B1%E5%8F%98%E5%80%BC%E9%92%B1%E2%80%94%E2%80%94%E7%A6%80%E8%B5%8B%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-09T16:00:00.000Z">09-10</time>
+              <span class="sidebar__post-title">Mind-为什么东西一到手就变值钱——禀赋效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/09/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8D%A1%E6%9D%A5%E7%9A%84%E9%92%B1%E8%8A%B1%E5%BE%97%E6%9C%80%E5%BF%AB%E2%80%94%E2%80%94%E5%BF%83%E7%90%86%E8%B4%A6%E6%88%B7/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-08T16:00:00.000Z">09-09</time>
+              <span class="sidebar__post-title">Mind-为什么捡来的钱花得最快——心理账户</span>
+            </a>
+          
+            
+            <a href="/2026/09/08/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%80%E7%BE%A4%E4%BA%BA%E8%81%8A%E7%9D%80%E8%81%8A%E7%9D%80%E5%B0%B1%E5%8F%98%E6%9E%81%E7%AB%AF%E2%80%94%E2%80%94%E7%BE%A4%E4%BD%93%E6%9E%81%E5%8C%96/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-07T16:00:00.000Z">09-08</time>
+              <span class="sidebar__post-title">Mind-为什么一群人聊着聊着就变极端——群体极化</span>
+            </a>
+          
+            
+            <a href="/2026/09/07/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%80%E6%89%87%E7%A0%B4%E7%AA%97%E4%BC%9A%E6%AF%81%E6%8E%89%E6%95%B4%E6%9D%A1%E8%A1%97%E2%80%94%E2%80%94%E7%A0%B4%E7%AA%97%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-06T16:00:00.000Z">09-07</time>
+              <span class="sidebar__post-title">Mind-为什么一扇破窗会毁掉整条街——破窗效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/06/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%88%91%E4%BB%AC%E6%80%BB%E6%8A%A4%E7%9D%80%E8%87%AA%E5%B7%B1%E4%BA%BA%E2%80%94%E2%80%94%E7%A4%BE%E4%BC%9A%E8%AE%A4%E5%90%8C%E7%90%86%E8%AE%BA/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-05T16:00:00.000Z">09-06</time>
+              <span class="sidebar__post-title">Mind-为什么我们总护着自己人——社会认同理论</span>
+            </a>
+          
+            
+            <a href="/2026/09/05/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E7%AC%AC%E4%B8%80%E5%8D%B0%E8%B1%A1%E5%A6%82%E6%AD%A4%E9%A1%BD%E5%9B%BA%E2%80%94%E2%80%94%E5%85%89%E7%8E%AF%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-04T16:00:00.000Z">09-05</time>
+              <span class="sidebar__post-title">Mind-为什么第一印象如此顽固——光环效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/04/Mind-%E7%BB%9D%E6%9C%9B%E6%98%AF%E8%A2%AB%E8%AE%AD%E7%BB%83%E5%87%BA%E6%9D%A5%E7%9A%84%E2%80%94%E2%80%94%E4%B9%A0%E5%BE%97%E6%80%A7%E6%97%A0%E5%8A%A9/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-03T16:00:00.000Z">09-04</time>
+              <span class="sidebar__post-title">Mind-绝望是被训练出来的——习得性无助</span>
+            </a>
+          
+            
+            <a href="/2026/09/03/Game-GT7%E8%BD%A6%E8%BE%86%E8%B0%83%E6%95%99%E6%8C%87%E5%8D%97/" class="sidebar__item" data-category="Game" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-02T16:00:00.000Z">09-03</time>
+              <span class="sidebar__post-title">Game-GT7 车辆调教指南</span>
+            </a>
+          
+            
+            <a href="/2026/09/03/Mind-%E8%AE%B0%E5%BF%86%E5%8F%AA%E8%AE%B0%E5%BE%97%E9%AB%98%E6%BD%AE%E5%92%8C%E7%BB%93%E5%B0%BE%E2%80%94%E2%80%94%E5%B3%B0%E7%BB%88%E5%AE%9A%E5%BE%8B/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-02T16:00:00.000Z">09-03</time>
+              <span class="sidebar__post-title">Mind-记忆只记得高潮和结尾——峰终定律</span>
+            </a>
+          
+            
+            <a href="/2026/09/02/Mind-%E6%BB%A1%E8%B4%9F%E8%8D%B7%EF%BC%8C%E6%98%AF%E7%B3%BB%E7%BB%9F%E6%9C%80%E5%8D%B1%E9%99%A9%E7%9A%84%E6%97%B6%E5%88%BB%E2%80%94%E2%80%94%E6%8E%92%E9%98%9F%E8%AE%BA/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-01T16:00:00.000Z">09-02</time>
+              <span class="sidebar__post-title">Mind-满负荷，是系统最危险的时刻——排队论</span>
+            </a>
+          
+            
+            <a href="/2026/09/02/Mind-%E7%AC%AC%E4%B8%80%E4%B8%AA%E6%95%B0%E5%AD%97%E5%A6%82%E4%BD%95%E6%93%8D%E7%BA%B5%E4%BD%A0%E2%80%94%E2%80%94%E9%94%9A%E5%AE%9A%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-09-01T16:00:00.000Z">09-02</time>
+              <span class="sidebar__post-title">Mind-第一个数字如何操纵你——锚定效应</span>
+            </a>
+          
+            
+            <a href="/2026/09/01/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BA%8F100%E6%AF%94%E8%B5%9A200%E6%9B%B4%E7%96%BC%E2%80%94%E2%80%94%E6%8D%9F%E5%A4%B1%E5%8E%8C%E6%81%B6/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-31T16:00:00.000Z">09-01</time>
+              <span class="sidebar__post-title">Mind-为什么亏100比赚200更疼——损失厌恶</span>
+            </a>
+          
+            
+            <a href="/2026/09/01/Mind-%E9%97%B2%E7%9D%80%E4%B8%BA%E4%BB%80%E4%B9%88%E6%AF%94%E5%BF%99%E4%B8%80%E5%A4%A9%E8%BF%98%E7%B4%AF%E2%80%94%E2%80%94%E6%97%A0%E8%81%8A/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-31T16:00:00.000Z">09-01</time>
+              <span class="sidebar__post-title">Mind-闲着为什么比忙一天还累——无聊</span>
+            </a>
+          
+            
+            <a href="/2026/09/01/UE4-RTGI/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-31T16:00:00.000Z">09-01</time>
+              <span class="sidebar__post-title">UE4-RTGI</span>
+            </a>
+          
+            
+            <a href="/2026/09/01/Unity-APV%E4%BD%93%E7%A7%AF%E6%8E%A2%E9%92%88/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-31T16:00:00.000Z">09-01</time>
+              <span class="sidebar__post-title">Unity-APV体积探针</span>
+            </a>
+          
+            
+            <a href="/2026/08/31/Loy-1990%E8%87%B32026%E6%82%AC%E7%96%91%E7%94%B5%E5%BD%B1%E6%A6%9C%E5%8D%95/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-30T16:00:00.000Z">08-31</time>
+              <span class="sidebar__post-title">Loy-1990—2026 悬疑电影榜单</span>
+            </a>
+          
+            
+            <a href="/2026/08/31/Loy-2015%E8%87%B32026%E8%B1%86%E7%93%A3%E7%94%B5%E5%BD%B1Top250/" class="sidebar__item" data-category="Loy" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-30T16:00:00.000Z">08-31</time>
+              <span class="sidebar__post-title">Loy-2015—2026 豆瓣电影 Top 250</span>
+            </a>
+          
+            
+            <a href="/2026/08/31/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%8E%E7%9F%A5%E9%81%93%E9%94%99%E4%B9%9F%E8%A6%81%E8%B7%9F%E7%9D%80%E8%AF%B4%E2%80%94%E2%80%94%E4%BB%8E%E4%BC%97/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-30T16:00:00.000Z">08-31</time>
+              <span class="sidebar__post-title">Mind-为什么明知道错也要跟着说——从众</span>
+            </a>
+          
+            
+            <a href="/2026/08/30/Art-%E5%83%8F%E7%90%86%E8%A7%A3%E9%9F%B3%E4%B9%90%E6%B5%81%E6%B4%BE%E4%B8%80%E6%A0%B7%E7%90%86%E8%A7%A3%E7%BE%8E%E6%9C%AF%E4%BD%93%E7%B3%BB/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-29T16:00:00.000Z">08-30</time>
+              <span class="sidebar__post-title">Art-像理解音乐流派一样理解美术体系</span>
+            </a>
+          
+            
+            <a href="/2026/08/30/Art-%E7%94%B5%E5%AD%90%E6%B8%B8%E6%88%8F%E7%BE%8E%E6%9C%AF%E9%A3%8E%E6%A0%BC%E4%BD%93%E7%B3%BB/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-29T16:00:00.000Z">08-30</time>
+              <span class="sidebar__post-title">Art-电子游戏美术风格体系——从视觉分类到概念原画研究</span>
+            </a>
+          
+            
+            <a href="/2026/08/30/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E4%B8%8D%E6%87%82%E8%B6%8A%E8%87%AA%E4%BF%A1%E2%80%94%E2%80%94%E8%BE%BE%E5%85%8B%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-29T16:00:00.000Z">08-30</time>
+              <span class="sidebar__post-title">Mind-为什么越不懂越自信——达克效应</span>
+            </a>
+          
+            
+            <a href="/2026/08/29/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BA%BA%E8%B6%8A%E5%A4%9A%E8%B6%8A%E6%B2%A1%E4%BA%BA%E5%B8%AE%E5%BF%99%E2%80%94%E2%80%94%E6%97%81%E8%A7%82%E8%80%85%E6%95%88%E5%BA%94/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-28T16:00:00.000Z">08-29</time>
+              <span class="sidebar__post-title">Mind-为什么人越多越没人帮忙——旁观者效应</span>
+            </a>
+          
+            
+            <a href="/2026/08/28/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BA%BA%E4%BC%9A%E7%9B%B8%E4%BF%A1%E8%87%AA%E7%9B%B8%E7%9F%9B%E7%9B%BE%E7%9A%84%E4%BA%8B%E2%80%94%E2%80%94%E8%AE%A4%E7%9F%A5%E5%A4%B1%E8%B0%83/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-27T16:00:00.000Z">08-28</time>
+              <span class="sidebar__post-title">Mind-为什么人会相信自相矛盾的事——认知失调</span>
+            </a>
+          
+            
+            <a href="/2026/08/28/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%B6%8A%E6%8A%95%E5%85%A5%E8%B6%8A%E9%9A%BE%E6%94%BE%E5%BC%83%E2%80%94%E2%80%94%E6%B2%89%E6%B2%A1%E6%88%90%E6%9C%AC%E8%B0%AC%E8%AF%AF/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-27T16:00:00.000Z">08-28</time>
+              <span class="sidebar__post-title">Mind-为什么越投入越难放弃——沉没成本谬误</span>
+            </a>
+          
+            
+            <a href="/2026/08/28/Base-UE%E4%B8%8EUnity6%E5%85%A8%E5%B1%80%E5%85%89%E7%85%A7%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-27T16:00:00.000Z">08-28</time>
+              <span class="sidebar__post-title">Base-UE与Unity6全局光照方案对比</span>
+            </a>
+          
+            
+            <a href="/2026/08/26/Mind-%E4%BA%BA%E7%B1%BB%E7%A4%BE%E4%BC%9A%E7%9A%84%E5%B7%A5%E4%BD%9C%E7%B1%BB%E5%9E%8B/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-25T16:00:00.000Z">08-26</time>
+              <span class="sidebar__post-title">Mind-人类社会的工作类型</span>
+            </a>
+          
+            
+            <a href="/2026/08/21/Design-%E5%A6%82%E4%BD%95%E5%BC%80%E5%8F%91%E4%B8%80%E4%B8%AARoguelike%E6%B8%B8%E6%88%8F/" class="sidebar__item" data-category="Design" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-20T16:00:00.000Z">08-21</time>
+              <span class="sidebar__post-title">Design-如何开发一个Roguelike游戏</span>
+            </a>
+          
+            
+            <a href="/2026/08/20/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%A0%E8%B6%8A%E6%83%B3%E6%94%B9%E5%8F%98%E4%B8%80%E4%B8%AA%E4%BA%BA%E4%BB%96%E8%B6%8A%E4%B8%8D%E5%8F%98%E2%80%94%E2%80%94%E8%87%AA%E6%88%91%E5%86%B3%E5%AE%9A%E7%90%86%E8%AE%BA/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-19T16:00:00.000Z">08-20</time>
+              <span class="sidebar__post-title">Mind-为什么你越想改变一个人他越不变——自我决定理论</span>
+            </a>
+          
+            
+            <a href="/2026/08/10/AI-%E6%8A%8A%E9%AB%98%E8%B4%A8%E9%87%8F%E7%94%BB%E9%9D%A2%E8%AE%AD%E7%BB%83%E6%88%90%E4%BD%8E%E9%85%8DShader%E7%9A%84%E6%8E%A2%E7%B4%A2/" class="sidebar__item" data-category="AI" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-09T16:00:00.000Z">08-10</time>
+              <span class="sidebar__post-title">AI-把高质量画面训练成低配Shader的探索</span>
+            </a>
+          
+            
+            <a href="/2026/08/09/Unity-URP14%E5%8D%87%E7%BA%A7URP17-RenderFeature%E9%80%82%E9%85%8DRenderGraph/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-08T16:00:00.000Z">08-09</time>
+              <span class="sidebar__post-title">Unity-URP14升级URP17-RenderFeature适配RenderGraph</span>
+            </a>
+          
+            
+            <a href="/2026/08/03/Art-%E4%BA%91%E7%9A%84%E5%88%86%E7%B1%BB/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-08-02T16:00:00.000Z">08-03</time>
+              <span class="sidebar__post-title">Art-云的分类——从国际云图集到观云识天</span>
+            </a>
+          
+            
+            <a href="/2026/07/29/Art-%E6%8E%92%E7%BA%BF%E6%8A%80%E6%B3%95%E5%8F%91%E5%B1%95%E5%8F%B2/" class="sidebar__item" data-category="Art" data-year="2026">
+              <time class="sidebar__date" datetime="2026-07-28T16:00:00.000Z">07-29</time>
+              <span class="sidebar__post-title">Art-排线技法发展史</span>
+            </a>
+          
+            
+            <a href="/2026/07/21/Base-%E6%8A%80%E6%9C%AF%E7%BE%8E%E6%9C%AF%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%BA%90/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-07-20T16:00:00.000Z">07-21</time>
+              <span class="sidebar__post-title">Base-技术美术学习资源与提升路线</span>
+            </a>
+          
+            
+            <a href="/2026/07/20/Base-%E6%8A%80%E6%9C%AF%E7%BE%8E%E6%9C%AF%E7%B4%A0%E6%9D%90%E4%B8%8E%E5%B7%A5%E5%85%B7%E5%BA%93/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-07-19T16:00:00.000Z">07-20</time>
+              <span class="sidebar__post-title">Base-技术美术素材与工具库</span>
+            </a>
+          
+            
+            <a href="/2026/07/02/Dev-%E8%B7%A8%E5%B9%B3%E5%8F%B0%E6%A1%8C%E9%9D%A2%E5%BA%94%E7%94%A8/" class="sidebar__item" data-category="Dev" data-year="2026">
+              <time class="sidebar__date" datetime="2026-07-01T16:00:00.000Z">07-02</time>
+              <span class="sidebar__post-title">Dev-主流跨平台桌面应用技术栈</span>
+            </a>
+          
+            
+            <a href="/2026/06/30/Mind-%E6%8A%8A%E7%9B%B4%E8%A7%89%E8%AE%AD%E7%BB%83%E6%88%90%E6%B8%85%E6%A5%9A%E8%A1%A8%E8%BE%BE/" class="sidebar__item" data-category="认知" data-year="2026">
+              <time class="sidebar__date" datetime="2026-06-29T16:00:00.000Z">06-30</time>
+              <span class="sidebar__post-title">Mind-把直觉训练成清楚表达</span>
+            </a>
+          
+            
+            <a href="/2026/06/23/Unity-XCode_Instruments%E7%9C%9F%E6%9C%BA%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%E6%8C%87%E5%8D%97/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-06-22T16:00:00.000Z">06-23</time>
+              <span class="sidebar__post-title">Unity-XCode_Instruments真机性能分析指南</span>
+            </a>
+          
+            
+            <a href="/2026/06/22/AI-%E4%BB%8E%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%AF%B9%E8%AF%9D%E5%88%B0Agent/" class="sidebar__item" data-category="AI" data-year="2026">
+              <time class="sidebar__date" datetime="2026-06-21T16:00:00.000Z">06-22</time>
+              <span class="sidebar__post-title">AI-从大模型对话、生图到Agent</span>
+            </a>
+          
+            
+            <a href="/2026/06/18/Unity-Jobs%E4%B8%8EBurst%E5%8E%9F%E7%90%86%E5%92%8C%E4%BC%98%E5%8C%96/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-06-17T16:00:00.000Z">06-18</time>
+              <span class="sidebar__post-title">Unity-Jobs与Burst原理和优化</span>
+            </a>
+          
+            
+            <a href="/2026/05/30/Unity-TA%E9%9D%A2%E8%AF%95%E5%A4%8D%E4%B9%A0%E5%A4%A7%E7%BA%B2/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-05-29T16:00:00.000Z">05-30</time>
+              <span class="sidebar__post-title">Unity-TA面试复习大纲</span>
+            </a>
+          
+            
+            <a href="/2026/03/31/Base-RHI%E7%BA%BF%E7%A8%8B%E4%B8%8E%E5%A4%9A%E7%BA%BF%E7%A8%8B%E5%91%BD%E4%BB%A4%E5%BD%95%E5%88%B6/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-30T16:00:00.000Z">03-31</time>
+              <span class="sidebar__post-title">Base-RHI线程与多线程命令录制</span>
+            </a>
+          
+            
+            <a href="/2026/03/31/Base-%E6%8F%8F%E8%BF%B0%E7%AC%A6%E4%B8%8EBindless%E8%B5%84%E6%BA%90%E7%BB%91%E5%AE%9A/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-30T16:00:00.000Z">03-31</time>
+              <span class="sidebar__post-title">Base-描述符与Bindless资源绑定</span>
+            </a>
+          
+            
+            <a href="/2026/03/22/Base-GPU%E7%A1%AC%E4%BB%B6%E6%9E%B6%E6%9E%84%E5%9F%BA%E7%A1%80/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-21T16:00:00.000Z">03-22</time>
+              <span class="sidebar__post-title">Base-GPU硬件架构基础</span>
+            </a>
+          
+            
+            <a href="/2026/03/21/Base-Shader%E5%88%86%E6%94%AF%E4%B8%8E%E7%BA%BF%E7%A8%8B%E5%8F%91%E6%95%A3/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-20T16:00:00.000Z">03-21</time>
+              <span class="sidebar__post-title">Base-Shader分支与GPU线程发散</span>
+            </a>
+          
+            
+            <a href="/2026/03/19/Unity-GPUDriven%E8%8D%89%E5%9C%B0%E6%B8%B2%E6%9F%93/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-18T16:00:00.000Z">03-19</time>
+              <span class="sidebar__post-title">Unity-GPUDriven草地渲染</span>
+            </a>
+          
+            
+            <a href="/2026/03/13/Base-Meshlet%E4%B8%8EMeshShader/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-12T16:00:00.000Z">03-13</time>
+              <span class="sidebar__post-title">Base-Meshlet与MeshShader</span>
+            </a>
+          
+            
+            <a href="/2026/03/12/Base-BVH%E6%9E%84%E5%BB%BA%E4%B8%8E%E9%81%8D%E5%8E%86/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-11T16:00:00.000Z">03-12</time>
+              <span class="sidebar__post-title">Base-BVH构建与遍历</span>
+            </a>
+          
+            
+            <a href="/2026/03/10/Base-GPU%E8%B5%84%E6%BA%90%E5%B1%8F%E9%9A%9C%E4%B8%8E%E5%90%8C%E6%AD%A5/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-09T16:00:00.000Z">03-10</time>
+              <span class="sidebar__post-title">Base-GPU资源屏障与同步</span>
+            </a>
+          
+            
+            <a href="/2026/03/10/Unity-RenderGraph%E6%9C%BA%E5%88%B6%E5%88%86%E6%9E%90/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-09T16:00:00.000Z">03-10</time>
+              <span class="sidebar__post-title">Unity-RenderGraph机制分析</span>
+            </a>
+          
+            
+            <a href="/2026/03/05/Base-%E8%B5%84%E6%BA%90%E6%B5%81%E5%BC%8F%E5%8A%A0%E8%BD%BD%E4%B8%8E%E9%A2%84%E7%AE%97%E7%AE%A1%E7%90%86/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-04T16:00:00.000Z">03-05</time>
+              <span class="sidebar__post-title">Base-资源流式加载与预算管理</span>
+            </a>
+          
+            
+            <a href="/2026/03/04/Base-%E8%99%9A%E6%8B%9F%E7%BA%B9%E7%90%86%E4%B8%8E%E6%8C%89%E9%9C%80%E5%88%86%E9%A1%B5/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-03-03T16:00:00.000Z">03-04</time>
+              <span class="sidebar__post-title">Base-虚拟纹理与按需分页</span>
+            </a>
+          
+            
+            <a href="/2026/02/10/Unity-SRP%E5%89%8D%E5%90%91%E6%B8%B2%E6%9F%93%E7%AE%A1%E7%BA%BF/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-02-09T16:00:00.000Z">02-10</time>
+              <span class="sidebar__post-title">Unity-SRP前向渲染管线</span>
+            </a>
+          
+            
+            <a href="/2026/01/30/Unity_BongoCat%E8%87%AA%E5%8A%A8%E5%BC%80%E7%AE%B1/" class="sidebar__item" data-category="技术" data-year="2026">
+              <time class="sidebar__date" datetime="2026-01-29T16:00:00.000Z">01-30</time>
+              <span class="sidebar__post-title">Unity-BongoCat自动开箱</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2025">2025</div>
+            
+            <a href="/2025/11/11/Unity-URP%E5%BB%B6%E8%BF%9F%E6%B8%B2%E6%9F%93HBAO/" class="sidebar__item" data-category="技术" data-year="2025">
+              <time class="sidebar__date" datetime="2025-11-10T16:00:00.000Z">11-11</time>
+              <span class="sidebar__post-title">Unity-URP延迟渲染HBAO</span>
+            </a>
+          
+            
+            <a href="/2025/11/10/Unity-URP%E5%BB%B6%E8%BF%9F%E6%B8%B2%E6%9F%93Feature/" class="sidebar__item" data-category="技术" data-year="2025">
+              <time class="sidebar__date" datetime="2025-11-09T16:00:00.000Z">11-10</time>
+              <span class="sidebar__post-title">Unity-URP延迟渲染Feature</span>
+            </a>
+          
+            
+            <a href="/2025/10/20/Art-LookDev%E4%B8%8E%E8%B5%84%E4%BA%A7%E7%94%9F%E4%BA%A7%E6%A0%87%E5%87%86/" class="sidebar__item" data-category="Art" data-year="2025">
+              <time class="sidebar__date" datetime="2025-10-19T16:00:00.000Z">10-20</time>
+              <span class="sidebar__post-title">Art-LookDev与资产生产标准</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2024">2024</div>
+            
+            <a href="/2024/09/15/Base-%E5%89%8D%E5%90%91%E6%B8%B2%E6%9F%93%E4%B8%8E%E5%BB%B6%E8%BF%9F%E6%B8%B2%E6%9F%93/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-09-14T16:00:00.000Z">09-15</time>
+              <span class="sidebar__post-title">Base-前向渲染与延迟渲染</span>
+            </a>
+          
+            
+            <a href="/2024/06/15/UE5-MultiPass%E6%B7%BB%E5%8A%A0/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-06-14T16:00:00.000Z">06-15</time>
+              <span class="sidebar__post-title">UE5-MultiPass添加</span>
+            </a>
+          
+            
+            <a href="/2024/05/30/UE4-DeferredDecal/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-05-29T16:00:00.000Z">05-30</time>
+              <span class="sidebar__post-title">UE4-DeferredDecal</span>
+            </a>
+          
+            
+            <a href="/2024/05/28/Base-%E9%98%B4%E5%BD%B1ShadowMap/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-05-27T16:00:00.000Z">05-28</time>
+              <span class="sidebar__post-title">Base-阴影ShadowMap相关</span>
+            </a>
+          
+            
+            <a href="/2024/05/23/UE4-%E6%B7%BB%E5%8A%A0GlobalShader/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-05-22T16:00:00.000Z">05-23</time>
+              <span class="sidebar__post-title">UE4-添加GlobalShader</span>
+            </a>
+          
+            
+            <a href="/2024/05/20/UE4-DitherLODTransition/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-05-19T16:00:00.000Z">05-20</time>
+              <span class="sidebar__post-title">UE4-关于植被HISM屏占比LOD的选择和切换</span>
+            </a>
+          
+            
+            <a href="/2024/05/20/UE4-GPU%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96%E6%96%B9%E6%B3%95%E4%B8%8E%E5%AE%9E%E8%B7%B5/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-05-19T16:00:00.000Z">05-20</time>
+              <span class="sidebar__post-title">UE4-GPU性能优化方法与实践</span>
+            </a>
+          
+            
+            <a href="/2024/05/20/UE4-GPU%E4%BC%98%E5%8C%96ForPS5/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-05-19T16:00:00.000Z">05-20</time>
+              <span class="sidebar__post-title">UE4-GPU优化RazorForPS5</span>
+            </a>
+          
+            
+            <a href="/2024/05/20/UE4-HISM%E5%89%94%E9%99%A4%E6%9B%B4%E6%96%B0DFShadow/" class="sidebar__item" data-category="技术" data-year="2024">
+              <time class="sidebar__date" datetime="2024-05-19T16:00:00.000Z">05-20</time>
+              <span class="sidebar__post-title">UE4-HISM剔除更新DFShadow</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2023">2023</div>
+            
+            <a href="/2023/09/11/UE5-%E5%88%9B%E5%BB%BA%E7%AE%80%E5%8D%95%E7%9A%84%E6%8F%92%E4%BB%B6Plugin/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-09-10T16:00:00.000Z">09-11</time>
+              <span class="sidebar__post-title">UE5-创建简单的插件Plugin</span>
+            </a>
+          
+            
+            <a href="/2023/09/11/UE5-%E8%87%AA%E5%AE%9A%E4%B9%89MeshPass/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-09-10T16:00:00.000Z">09-11</time>
+              <span class="sidebar__post-title">UE5-自定义MeshPass</span>
+            </a>
+          
+            
+            <a href="/2023/09/10/UE5-%E8%87%AA%E5%AE%9A%E4%B9%89ShadingModel/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-09-09T16:00:00.000Z">09-10</time>
+              <span class="sidebar__post-title">UE5-自定义ShadingModel</span>
+            </a>
+          
+            
+            <a href="/2023/09/08/UE5-%E8%87%AA%E5%AE%9A%E4%B9%89MeshComponent/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-09-07T16:00:00.000Z">09-08</time>
+              <span class="sidebar__post-title">UE5-自定义MeshComponent</span>
+            </a>
+          
+            
+            <a href="/2023/08/27/UE4-DistanceFieldShadow/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-08-26T16:00:00.000Z">08-27</time>
+              <span class="sidebar__post-title">UE4-距离场阴影DistanceFieldShadow</span>
+            </a>
+          
+            
+            <a href="/2023/08/27/UE4-GPUScene/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-08-26T16:00:00.000Z">08-27</time>
+              <span class="sidebar__post-title">UE4-GPUScene</span>
+            </a>
+          
+            
+            <a href="/2023/08/27/UE4-PSOCache/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-08-26T16:00:00.000Z">08-27</time>
+              <span class="sidebar__post-title">UE4-PSOCache</span>
+            </a>
+          
+            
+            <a href="/2023/03/26/Unity-URP%E5%BB%B6%E8%BF%9F%E6%B8%B2%E6%9F%93SSR/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-03-25T16:00:00.000Z">03-26</time>
+              <span class="sidebar__post-title">Unity-URP延迟渲染SSR</span>
+            </a>
+          
+            
+            <a href="/2023/03/21/Base-%E9%9D%A2%E8%AF%95%E9%97%AE%E9%A2%98%E6%B1%87%E6%80%BB/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-03-20T16:00:00.000Z">03-21</time>
+              <span class="sidebar__post-title">Base-面试问题汇总</span>
+            </a>
+          
+            
+            <a href="/2023/03/02/Shader-%E5%B9%B3%E9%9D%A2%E6%8A%95%E5%BD%B1%E9%98%B4%E5%BD%B1/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-03-01T16:00:00.000Z">03-02</time>
+              <span class="sidebar__post-title">Shader-平面投影阴影</span>
+            </a>
+          
+            
+            <a href="/2023/02/28/Base-%E7%90%83%E8%B0%90%E5%85%89%E7%85%A7%E4%B8%8E%E6%8E%A2%E9%92%88%E6%8F%92%E5%80%BC/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-27T16:00:00.000Z">02-28</time>
+              <span class="sidebar__post-title">Base-球谐光照与探针插值</span>
+            </a>
+          
+            
+            <a href="/2023/02/28/Unity-Lightmap%E7%83%98%E7%84%99%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%B5%81/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-27T16:00:00.000Z">02-28</time>
+              <span class="sidebar__post-title">Unity-Lightmap烘焙与数据流</span>
+            </a>
+          
+            
+            <a href="/2023/02/27/Unity-%E6%B8%B2%E6%9F%93%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-26T16:00:00.000Z">02-27</time>
+              <span class="sidebar__post-title">Unity-游戏渲染性能优化</span>
+            </a>
+          
+            
+            <a href="/2023/02/23/Unity-URP%E6%9E%B6%E6%9E%84/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-22T16:00:00.000Z">02-23</time>
+              <span class="sidebar__post-title">Unity-URP代码架构</span>
+            </a>
+          
+            
+            <a href="/2023/02/22/Unity-Shader%E5%8F%98%E4%BD%93%E4%B8%8E%E5%89%94%E9%99%A4/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-21T16:00:00.000Z">02-22</time>
+              <span class="sidebar__post-title">Unity-Shader变体与剔除</span>
+            </a>
+          
+            
+            <a href="/2023/02/21/Base-%E5%B9%B3%E9%9D%A2%E5%8F%8D%E5%B0%84%E4%B8%8E%E6%96%9C%E6%88%AA%E8%A7%86%E9%94%A5%E4%BD%93/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-20T16:00:00.000Z">02-21</time>
+              <span class="sidebar__post-title">Base-平面反射与斜截视锥体</span>
+            </a>
+          
+            
+            <a href="/2023/02/21/Base-%E6%B8%B2%E6%9F%93%E6%96%B9%E6%A1%88%E6%BC%94%E8%BF%9B%E6%80%BB%E8%A7%88/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-20T16:00:00.000Z">02-21</time>
+              <span class="sidebar__post-title">Base-渲染方案演进总览</span>
+            </a>
+          
+            
+            <a href="/2023/02/19/Base-TBDR%E6%9E%B6%E6%9E%84/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-02-18T16:00:00.000Z">02-19</time>
+              <span class="sidebar__post-title">Base-TBDR架构</span>
+            </a>
+          
+            
+            <a href="/2023/01/17/Unity-ComputeShader%E7%BA%BF%E7%A8%8B%E4%B8%8E%E8%B0%83%E5%BA%A6/" class="sidebar__item" data-category="技术" data-year="2023">
+              <time class="sidebar__date" datetime="2023-01-16T16:00:00.000Z">01-17</time>
+              <span class="sidebar__post-title">Unity-ComputeShader线程与调度</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2022">2022</div>
+            
+            <a href="/2022/10/04/Dev-%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE-%E5%A4%AA%E9%98%B3%E7%B3%BB%E6%A8%A1%E6%8B%9F/" class="sidebar__item" data-category="Dev" data-year="2022">
+              <time class="sidebar__date" datetime="2022-10-03T16:00:00.000Z">10-04</time>
+              <span class="sidebar__post-title">Dev-开源项目-太阳系模拟</span>
+            </a>
+          
+            
+            <a href="/2022/05/02/Shader-%E7%A8%8B%E5%BA%8F%E5%8C%96%E5%99%AA%E5%A3%B0/" class="sidebar__item" data-category="技术" data-year="2022">
+              <time class="sidebar__date" datetime="2022-05-01T16:00:00.000Z">05-02</time>
+              <span class="sidebar__post-title">Shader-程序化噪声</span>
+            </a>
+          
+            
+            <a href="/2022/04/10/Base-%E7%BA%B9%E7%90%86%E6%A0%BC%E5%BC%8F%E4%B8%8EGPU%E5%8E%8B%E7%BC%A9/" class="sidebar__item" data-category="技术" data-year="2022">
+              <time class="sidebar__date" datetime="2022-04-09T16:00:00.000Z">04-10</time>
+              <span class="sidebar__post-title">Base-纹理格式与GPU压缩</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2021">2021</div>
+            
+            <a href="/2021/12/18/Unity-SRPBatcher/" class="sidebar__item" data-category="技术" data-year="2021">
+              <time class="sidebar__date" datetime="2021-12-17T16:00:00.000Z">12-18</time>
+              <span class="sidebar__post-title">Unity-SRP Batcher 原理与使用</span>
+            </a>
+          
+            
+            <a href="/2021/12/11/Shader-%E5%B1%8F%E5%B9%95%E7%A9%BA%E9%97%B4/" class="sidebar__item" data-category="技术" data-year="2021">
+              <time class="sidebar__date" datetime="2021-12-10T16:00:00.000Z">12-11</time>
+              <span class="sidebar__post-title">Shader-屏幕空间</span>
+            </a>
+          
+            
+            <a href="/2021/09/06/Shader-RayMarch/" class="sidebar__item" data-category="技术" data-year="2021">
+              <time class="sidebar__date" datetime="2021-09-05T16:00:00.000Z">09-06</time>
+              <span class="sidebar__post-title">Shader-RayMarch</span>
+            </a>
+          
+            
+            <a href="/2021/03/28/Base-%E5%87%A0%E4%BD%95%E7%9A%84%E6%98%BE%E5%BC%8F%E4%B8%8E%E9%9A%90%E5%BC%8F%E8%A1%A8%E7%A4%BA/" class="sidebar__item" data-category="技术" data-year="2021">
+              <time class="sidebar__date" datetime="2021-03-27T16:00:00.000Z">03-28</time>
+              <span class="sidebar__post-title">Base-几何的显式与隐式表示</span>
+            </a>
+          
+            
+            <a href="/2021/03/27/Base-%E7%BA%B9%E7%90%86%E8%BF%87%E6%BB%A4%E4%B8%8EMipmap/" class="sidebar__item" data-category="技术" data-year="2021">
+              <time class="sidebar__date" datetime="2021-03-26T16:00:00.000Z">03-27</time>
+              <span class="sidebar__post-title">Base-纹理过滤与Mipmap</span>
+            </a>
+          
+            
+            <a href="/2021/03/20/Base-%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2%E4%B8%8E%E5%9B%BE%E5%BD%A2%E5%AD%A6%E9%87%87%E6%A0%B7/" class="sidebar__item" data-category="技术" data-year="2021">
+              <time class="sidebar__date" datetime="2021-03-19T16:00:00.000Z">03-20</time>
+              <span class="sidebar__post-title">Base-傅里叶变换与图形学采样</span>
+            </a>
+          
+            
+            <a href="/2021/02/27/Base-%E9%AB%98%E5%BA%A6%E5%9B%BE%E4%B8%8E%E8%A7%86%E5%B7%AE%E6%98%A0%E5%B0%84/" class="sidebar__item" data-category="技术" data-year="2021">
+              <time class="sidebar__date" datetime="2021-02-26T16:00:00.000Z">02-27</time>
+              <span class="sidebar__post-title">Base-高度图与视差映射</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2020">2020</div>
+            
+            <a href="/2020/06/04/Dev-%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE-A%E6%98%9F%E7%AE%97%E6%B3%95%E5%8F%AF%E8%A7%86%E5%8C%96/" class="sidebar__item" data-category="Dev" data-year="2020">
+              <time class="sidebar__date" datetime="2020-06-03T16:00:00.000Z">06-04</time>
+              <span class="sidebar__post-title">Dev-开源项目-A*算法可视化</span>
+            </a>
+          
+            
+            <a href="/2020/05/29/Dev-%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE-%E9%9F%B3%E9%A2%91%E5%8F%AF%E8%A7%86%E5%8C%96/" class="sidebar__item" data-category="Dev" data-year="2020">
+              <time class="sidebar__date" datetime="2020-05-28T16:00:00.000Z">05-29</time>
+              <span class="sidebar__post-title">Dev-开源项目-音频可视化</span>
+            </a>
+          
+            
+            <a href="/2020/04/17/Base-PBR/" class="sidebar__item" data-category="技术" data-year="2020">
+              <time class="sidebar__date" datetime="2020-04-16T16:00:00.000Z">04-17</time>
+              <span class="sidebar__post-title">Base-PBR</span>
+            </a>
+          
+            
+            <a href="/2020/04/13/Base-TAA/" class="sidebar__item" data-category="技术" data-year="2020">
+              <time class="sidebar__date" datetime="2020-04-12T16:00:00.000Z">04-13</time>
+              <span class="sidebar__post-title">Base-时域抗锯齿 TAA</span>
+            </a>
+          
+            
+            <a href="/2020/04/13/Base-%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%B8%B2%E6%9F%93/" class="sidebar__item" data-category="技术" data-year="2020">
+              <time class="sidebar__date" datetime="2020-04-12T16:00:00.000Z">04-13</time>
+              <span class="sidebar__post-title">Base-色彩空间与线性渲染</span>
+            </a>
+          
+            
+            <a href="/2020/04/02/Base-%E6%B8%B2%E6%9F%93%E7%AE%A1%E7%BA%BF/" class="sidebar__item" data-category="技术" data-year="2020">
+              <time class="sidebar__date" datetime="2020-04-01T16:00:00.000Z">04-02</time>
+              <span class="sidebar__post-title">Base-渲染管线</span>
+            </a>
+          
+            
+            <a href="/2020/03/01/Base-%E5%8D%A1%E9%80%9A%E6%B8%B2%E6%9F%93/" class="sidebar__item" data-category="技术" data-year="2020">
+              <time class="sidebar__date" datetime="2020-02-29T16:00:00.000Z">03-01</time>
+              <span class="sidebar__post-title">Base-卡通渲染</span>
+            </a>
+          
+            
+            <a href="/2020/01/02/Base-%E5%BC%95%E6%93%8E%E6%A2%B3%E7%90%86/" class="sidebar__item" data-category="技术" data-year="2020">
+              <time class="sidebar__date" datetime="2020-01-01T16:00:00.000Z">01-02</time>
+              <span class="sidebar__post-title">Base-引擎梳理</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2019">2019</div>
+            
+            <a href="/2019/09/01/Base-%E5%8D%B7%E7%A7%AF%E4%B8%8E%E9%AB%98%E6%96%AF%E6%A8%A1%E7%B3%8A/" class="sidebar__item" data-category="技术" data-year="2019">
+              <time class="sidebar__date" datetime="2019-08-31T16:00:00.000Z">09-01</time>
+              <span class="sidebar__post-title">Base-卷积与高斯模糊</span>
+            </a>
+          
+            
+            <a href="/2019/07/31/Base-%E9%80%8F%E6%98%8E%E6%B8%B2%E6%9F%93/" class="sidebar__item" data-category="技术" data-year="2019">
+              <time class="sidebar__date" datetime="2019-07-30T16:00:00.000Z">07-31</time>
+              <span class="sidebar__post-title">Base-透明渲染</span>
+            </a>
+          
+            
+            <a href="/2019/07/28/Base-%E6%B3%95%E7%BA%BF%E8%B4%B4%E5%9B%BE/" class="sidebar__item" data-category="技术" data-year="2019">
+              <time class="sidebar__date" datetime="2019-07-27T16:00:00.000Z">07-28</time>
+              <span class="sidebar__post-title">Base-法线贴图</span>
+            </a>
+          
+            
+              
+              <div class="sidebar__year" data-year="2018">2018</div>
+            
+            <a href="/2018/03/01/Base-%E5%AF%BC%E6%95%B0%E4%B8%8E%E5%BE%AE%E5%88%86%E5%9C%A8%E5%9B%BE%E5%BD%A2%E5%AD%A6%E4%B8%AD%E7%9A%84%E5%BA%94%E7%94%A8/" class="sidebar__item" data-category="技术" data-year="2018">
+              <time class="sidebar__date" datetime="2018-02-28T16:00:00.000Z">03-01</time>
+              <span class="sidebar__post-title">Base-导数与微分在图形学中的应用</span>
+            </a>
+          
+            
+            <a href="/2018/02/01/Base-%E5%90%84%E4%B8%AA%E5%9D%90%E6%A0%87%E7%A9%BA%E9%97%B4/" class="sidebar__item" data-category="技术" data-year="2018">
+              <time class="sidebar__date" datetime="2018-01-31T16:00:00.000Z">02-01</time>
+              <span class="sidebar__post-title">Base-各个坐标空间</span>
+            </a>
+          
+            
+            <a href="/2018/01/22/Base-%E6%95%B0%E5%AD%A6/" class="sidebar__item" data-category="技术" data-year="2018">
+              <time class="sidebar__date" datetime="2018-01-21T16:00:00.000Z">01-22</time>
+              <span class="sidebar__post-title">Base-矩阵和向量</span>
+            </a>
+          
+        </nav>
+      
+    </div>
+  </div>
+  <div class="sidebar-resizer" id="globalSidebarResizer" role="separator" aria-label="调整全局目录宽度" aria-orientation="vertical" aria-valuemin="280" aria-valuemax="480" aria-valuenow="320" tabindex="0"></div>
+</aside>
+
+    <main class="main" id="mainContent" tabindex="-1">
+      
+<article class="post">
+  <div class="container post__layout">
+    <header class="post__header">
+      <div class="post__meta">
+        <time datetime="2026-11-18T16:00:00.000Z">2026 年 11 月 19 日</time>
+        
+          <span class="post__category">
+            
+              <a href="/categories/%E5%8E%9F%E7%90%86/">原理</a>
+            
+          </span>
+        
+        
+          
+          <span class="post__views" aria-label="文章阅读量">
+            阅读 <span id="vercount_value_page_pv" data-base="0" aria-live="polite">加载中…</span>
+          </span>
+        
+      </div>
+      <h1 class="post__title">Unity-Surface Cache GI 实时全局光照原理与工程取舍</h1>
+      
+        <div class="post__tags">
+          
+            <a href="/tags/%E5%8E%9F%E7%90%86/" class="tag">#原理</a>
+          
+            <a href="/tags/Unity/" class="tag">#Unity</a>
+          
+        </div>
+      
+    </header>
+
+    <aside class="post-toc" id="postToc" aria-label="文章目录" hidden>
+      <div class="post-toc__resizer" id="postTocResizer" role="separator" aria-label="调整文章目录宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="420" aria-valuenow="280" tabindex="0"></div>
+      <button class="post-toc__toggle" id="postTocToggle" type="button" aria-expanded="true" aria-controls="postTocNav">
+        <span>文章目录</span>
+        <svg class="post-toc__chevron" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5.5 7.5 10 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <nav class="post-toc__nav" id="postTocNav"></nav>
+    </aside>
+
+    <div class="post__content">
+      <p>烘焙光照能以较低的运行时成本表现丰富的间接光，却需要提前确定场景。门被打开、墙被拆除、建筑由玩家搭建之后，预先算好的光照就很难继续准确描述新的空间。Unity 6.7 的 Surface Cache GI（Surface Cache Global Illumination，表面缓存全局光照，简称 SCGI）面向的正是这类动态世界。</p>
+<p>它的核心思路是把间接光计算结果保存在物体表面的小块缓存里，再让射线采样、空间复用与跨帧累积共同承担计算。理解这种缓存方式，就能理解它为什么无需烘焙，也能理解噪声、漏光、延迟和显存成本从何而来。</p>
+<p>本文以 <strong>Unity 6000.7.0b9、URP 17.7.0 与 Core RP 17.7.0</strong> 的本地包源码为实现依据，结合截至 <strong>2026 年 11 月 19 日</strong>的官方手册解释使用边界。源码快照分别是 Universal 包 <code>8fe6d4978527</code>、Core 包 <code>201d15e007d0</code>。后文的常量、执行顺序和内存推导只对应这份快照；简化模型会单独标明，不提供未经真机验证的性能数字。</p>
+<span id="more"></span>
+
+<h2 id="1-从直接光到间接光：到底多算了什么"><a href="#1-从直接光到间接光：到底多算了什么" class="headerlink" title="1. 从直接光到间接光：到底多算了什么"></a>1. 从直接光到间接光：到底多算了什么</h2><p>灯直接照到地板，属于直接光。灯先照到红墙，红墙再把带红色的光反弹到地板，属于间接光。现实环境中的暗部通常仍然有层次，正是因为表面之间不断交换光能。</p>
+<p>只考虑漫反射时，可以用一个简化关系理解表面出射光：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">表面出射光 ≈ 自发光 + 漫反射率 / π ×（直接光辐照度 + 间接光辐照度）<br></code></pre></td></tr></table></figure>
+
+<p>辐照度描述表面接收到多少光；漫反射率决定其中多少被反射，以及保留哪些颜色。白墙反弹较多光，红墙更偏向反弹红色分量。这解释了为什么 GI 既能提亮暗部，也能产生颜色渗透，而统一增加环境亮度通常只能做到前者。</p>
+<p>困难在于间接光依赖其他表面的出射光，而其他表面又依赖更多表面。沿着这条链条继续计算，就是多次反弹。每个像素每帧都追踪大量长路径，会产生很高的追踪和降噪成本。</p>
+<p>缓存的价值就在这里：如果一片地板上的间接光变化比较平缓，那么相邻像素可以共享已经算好的结果，后续反弹也可以读取它，无需每次都从头展开整条光路。</p>
+<h2 id="2-为什么把缓存放在表面"><a href="#2-为什么把缓存放在表面" class="headerlink" title="2. 为什么把缓存放在表面"></a>2. 为什么把缓存放在表面</h2><p>用一个房间来比较不同的存储位置，会更容易理解这个选择。</p>
+<ul>
+<li><strong>存到 Lightmap</strong>：通过模型的光照贴图 UV 查找预计算结果，适合已经确定的表面和照明。</li>
+<li><strong>存到空间探针</strong>：在空间中布置采样位置，物体通过插值获得周围光照。</li>
+<li><strong>存到屏幕像素</strong>：便于直接参与当前画面的计算，但数据跟着视角和遮挡变化。</li>
+<li><strong>存到表面缓存</strong>：把光照与一片实际表面关联，在多个像素和多帧之间复用。</li>
+</ul>
+<p>这是一种概念比较，不意味着这些技术各自只有一种实现。</p>
+<p>表面缓存与漫反射尤其契合。理想漫反射的出射辐亮度不依赖观察方向，所以同一处表面通常不需要为每个观察角度分别计算一个结果。镜面反射则对方向敏感得多：人移动时，光滑地板上的反射图案会改变。</p>
+<p>因此，缓存漫反射光照可以用相对紧凑的表示获得较高复用率。这也是理解 SCGI 功能范围的关键：它负责实时漫反射间接光，镜面反射仍需其他方案。Unity 团队说明它受到 GIBS、Kajiya irradiance cache 和 SHARC 启发，但属于面向 Unity 用户需求重新组合的设计，不能直接套用其中某一套算法的数据结构。<a target="_blank" rel="noopener" href="https://discussions.unity.com/t/surface-cache-gi-preview/1720494">开发团队说明</a></p>
+<h2 id="3-从场景到屏幕的完整流程"><a href="#3-从场景到屏幕的完整流程" class="headerlink" title="3. 从场景到屏幕的完整流程"></a>3. 从场景到屏幕的完整流程</h2><p><img src="/2026/11/19/Unity-SurfaceCacheGI/diagram.svg" alt="URP 17.7 Surface Cache GI 从表面索引与主缓冲反弹复用，经缓存过滤和低分辨率球谐查询还原到屏幕"></p>
+<h3 id="3-1-把表面划分为-Patch"><a href="#3-1-把表面划分为-Patch" class="headerlink" title="3.1 把表面划分为 Patch"></a>3.1 把表面划分为 Patch</h3><p>Patch 可以理解为承载一片表面光照的小块。它是光照缓存的组织单位，不代表模型真的被重新切割成更多三角形。</p>
+<p>官方描述的基本流程是在覆盖范围内，为摄像机可见表面建立 Patch。近处需要表达更细的变化，远处则可以更粗；级联结构负责分配这种精度。缓存默认围绕摄像机，也可以设置 Focus Target，让精细区域围绕指定物体。</p>
+<p>把 Patch 想成贴在墙面上的小纸片就能理解其意义：纸片越小，越能区分墙角和开口附近的变化，但纸片数量、存储和更新成本也越高。</p>
+<h3 id="3-2-从-Patch-发出射线"><a href="#3-2-从-Patch-发出射线" class="headerlink" title="3.2 从 Patch 发出射线"></a>3.2 从 Patch 发出射线</h3><p>每帧从 Patch 发射一定数量的射线，估计周围表面对它的光照贡献。射线与场景相交后，需要根据命中表面的照明、材质等信息估计沿该方向到达的光。</p>
+<p>射线不是只查询当前画面上的颜色。SCGI 通过 Unified Ray Tracing 库执行场景追踪；设备具备受支持的硬件路径时使用硬件加速，否则使用 Compute Shader 回退。因此不能仅凭最终存在屏幕缓冲，就把它归类成仅依赖屏幕可见信息的 SSGI。<a target="_blank" rel="noopener" href="https://discussions.unity.com/t/surface-cache-gi-preview/1720494">追踪后端说明</a></p>
+<h3 id="3-3-命中其他-Patch-时复用已有光照"><a href="#3-3-命中其他-Patch-时复用已有光照" class="headerlink" title="3.3 命中其他 Patch 时复用已有光照"></a>3.3 命中其他 Patch 时复用已有光照</h3><p>开启 Multi Bounce 后，Patch 的射线命中几何体时可以查询其他 Patch，从而近似多次反弹。</p>
+<p>还可以开启 Bounce Patch Allocation，让可见 Patch 在射线命中处创建额外 Patch，补充摄像机尚未直接看到的表面。它默认关闭；启用会增加缓存需求。这说明“可以追踪屏幕之外的几何体”和“所有屏幕外表面始终拥有充分收敛的缓存”是两件不同的事。<a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/lighting/surface-cache-gi/volume-override-reference">光照传播设置</a></p>
+<h3 id="3-4-过滤后还原到屏幕"><a href="#3-4-过滤后还原到屏幕" class="headerlink" title="3.4 过滤后还原到屏幕"></a>3.4 过滤后还原到屏幕</h3><p>系统对 Patch 的光照做时间与空间过滤，再将结果还原成全屏间接光缓冲。材质着色时从该缓冲获取漫反射间接光。</p>
+<p>这里实际上有两个尺度：世界中的 Patch 分辨率，以及最终画面的像素分辨率。前者决定缓存能表达多少空间细节，后者影响还原和屏幕滤波成本。提高屏幕分辨率，并不会自动使墙上的 Patch 变得更精细。<a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/direct-and-indirect-lighting/lightmapping/surface-cache-gi-introduction">流程概述</a></p>
+<h2 id="4-源码中的缓存：空间索引、方向分桶与球谐"><a href="#4-源码中的缓存：空间索引、方向分桶与球谐" class="headerlink" title="4. 源码中的缓存：空间索引、方向分桶与球谐"></a>4. 源码中的缓存：空间索引、方向分桶与球谐</h2><h3 id="4-1-算法分布在两个包里"><a href="#4-1-算法分布在两个包里" class="headerlink" title="4.1 算法分布在两个包里"></a>4.1 算法分布在两个包里</h3><p>URP 负责接入渲染管线、从摄像机画面发现表面，以及将结果还原给材质；Core RP 负责缓存结构、追踪估计、滚动、回收与过滤。只看 URP 的 Renderer Feature，看到的是调度入口，核心光照算法还需要继续进入 Core 包。</p>
+<p>本文用 <code>URP/</code>、<code>Core/</code> 分别表示两个包的根目录，便于在自己的 PackageCache 或嵌入式包中定位：</p>
+<table>
+<thead>
+<tr>
+<th>源码入口</th>
+<th>主要职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>URP/Runtime/RendererFeatures/SurfaceCacheGIRendererFeature/SurfaceCacheGIRendererFeature.cs</code></td>
+<td>世界更新、每摄像机状态、RenderGraph 调度</td>
+</tr>
+<tr>
+<td>同目录 <code>PatchAllocation.compute</code></td>
+<td>从深度和几何法线发现表面、分配 Patch</td>
+</tr>
+<tr>
+<td>同目录 <code>ScreenResolveLookup.compute</code>、<code>ScreenResolveUpsampling.compute</code></td>
+<td>低分辨率查询与全分辨率还原</td>
+</tr>
+<tr>
+<td><code>Core/Runtime/Lighting/SurfaceCache/SurfaceCache.cs</code></td>
+<td>缓冲分配、级联与计算 Pass 组织</td>
+</tr>
+<tr>
+<td>同目录 <code>PatchUtil.hlsl</code>、<code>Common.hlsl</code></td>
+<td>空间与方向索引、Patch 数据、球谐表示</td>
+</tr>
+<tr>
+<td>同目录 <code>Estimation.compute</code>、<code>PathTracing.hlsl</code></td>
+<td>入射光估计、命中材质、多次反弹</td>
+</tr>
+<tr>
+<td>同目录 <code>SpatialFiltering.compute</code>、<code>TemporalFiltering.compute</code></td>
+<td>缓存域的空间与时间过滤</td>
+</tr>
+</tbody></table>
+<h3 id="4-2-Patch-通过“位置＋法线方向”查找"><a href="#4-2-Patch-通过“位置＋法线方向”查找" class="headerlink" title="4.2 Patch 通过“位置＋法线方向”查找"></a>4.2 Patch 通过“位置＋法线方向”查找</h3><p><code>PatchUtil.hlsl</code> 的 <code>GetCellIndex</code> 并不是用三角形 ID 或 Lightmap UV 定位缓存，而是组合三个信息：<strong>级联编号、三维网格坐标、表面法线方向桶</strong>。</p>
+<p>源码先对法线做固定旋转，再通过八面体映射投影到二维区域，量化为 <code>4 × 4</code>，即 16 个方向桶。固定旋转用于缓解常见轴对齐表面落在方向分区边界的问题。</p>
+<p>所以同一个空间格子里，朝上的地板和朝侧面的墙可以拥有不同索引。但它仍然是量化表示：空间位置和法线都足够接近的不同表面，可能落进同一个 Cell。它不会天然保留每一片独立几何的身份。</p>
+<p>这里有两层结构：稠密的 Cell 表记录 Patch 索引，实际 Patch 数据从容量有限的环形列表中按需分配。<strong>16 个法线方向桶不等于每处表面发射 16 条射线，也不等于每个 Cell 都分配了 Patch。</strong></p>
+<h3 id="4-3-一个-Patch-不只存一个-RGB-亮度"><a href="#4-3-一个-Patch-不只存一个-RGB-亮度" class="headerlink" title="4.3 一个 Patch 不只存一个 RGB 亮度"></a>4.3 一个 Patch 不只存一个 RGB 亮度</h3><p><code>Common.hlsl</code> 的 <code>SphericalHarmonics::RGBL1</code> 包含：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs hlsl">struct RGBL1<br>&#123;<br>    float3 l0;<br>    float3 l1s[3];<br>&#125;;<br></code></pre></td></tr></table></figure>
+
+<p>这是到 l&#x3D;1 的低阶球谐表示：每个颜色通道有 4 个系数，共 12 个浮点数。它可以表达平缓的方向变化，但无法保留高频的锐利光照分布。</p>
+<p>要区分两个“方向”：前面的法线桶决定<strong>查询哪个缓存</strong>；这里的球谐系数决定<strong>拿到缓存后如何按方向求值</strong>。二者不能混为一谈。</p>
+<p><code>Estimation.compute</code> 会把采样得到的入射辐亮度投影到球谐，再调用 <code>CosineConvolve</code> 与余弦核卷积，得到用于漫反射的辐照度表示。最后的上采样 Shader 会用材质着色法线求值，因此法线贴图仍能影响 GI；只是它调制的是低频光照，不能凭空恢复缓存没有记录的精细遮挡。</p>
+<h3 id="4-4-从分配公式估算内存"><a href="#4-4-从分配公式估算内存" class="headerlink" title="4.4 从分配公式估算内存"></a>4.4 从分配公式估算内存</h3><p><code>SurfaceCache.cs</code> 中，每个缓存的 Patch 容量固定为 <strong>65536</strong>。提高 Volume Resolution 并不会把这个常量一起提高。每个 Patch 的几何、Cell 索引、三份球谐缓冲和统计数据分别占 24、4、144、32 字节，合计 204 字节；完整 Patch 列表的这些缓冲约为 <strong>12.75 MiB</strong>。</p>
+<p>另一方面，Cell 表规模会随分辨率立方增长：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">Cell 数 = Resolution³ × 16 × CascadeCount<br>两个 uint Cell 表的字节数 = Cell 数 × 8<br></code></pre></td></tr></table></figure>
+
+<p>若保持默认的 4 个级联，只计算 <code>CellAllocationMarks</code> 与 <code>CellPatchIndices</code>：</p>
+<table>
+<thead>
+<tr>
+<th>预设</th>
+<th>Resolution</th>
+<th>两张 Cell 表合计</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Low</td>
+<td>16</td>
+<td>2 MiB</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>32</td>
+<td>16 MiB</td>
+</tr>
+<tr>
+<td>High</td>
+<td>48</td>
+<td>54 MiB</td>
+</tr>
+<tr>
+<td>Ultra</td>
+<td>64</td>
+<td>128 MiB</td>
+</tr>
+</tbody></table>
+<p>这些是根据缓冲元素数量推导的分配量，<strong>不是实测显存总量</strong>。场景追踪结构、网格、材质纹理、屏幕缓冲和驱动开销还需另计；Renderer Feature 又按摄像机及 XR multipass ID 管理独立缓存，多摄像机不能直接套用单缓存预算。</p>
+<h2 id="5-从-RenderGraph-看一帧究竟做什么"><a href="#5-从-RenderGraph-看一帧究竟做什么" class="headerlink" title="5. 从 RenderGraph 看一帧究竟做什么"></a>5. 从 RenderGraph 看一帧究竟做什么</h2><h3 id="5-1-世界更新与缓存准备"><a href="#5-1-世界更新与缓存准备" class="headerlink" title="5.1 世界更新与缓存准备"></a>5.1 世界更新与缓存准备</h3><p>Renderer Feature 把 World Pass 放在 <code>AfterRenderingPrePasses</code>，Camera Pass 紧随其后。前者通过 <code>SurfaceCacheWorldAdapter</code> 同步网格、Terrain、材质、光源与环境变化，再提交追踪世界；后者要求深度、法线和运动矢量作为输入。</p>
+<p>这意味着“免预计算”仍然需要在运行时维护一份适合射线查询的场景表示。CPU 侧的变化收集与提交、GPU 侧的追踪维护，都是整帧预算的一部分。</p>
+<p>Camera Pass 先从深度重建几何法线，然后调用 <code>RecordPreparation</code>，依次执行 Scrolling、Eviction、Defrag。滚动级联会保留仍在范围内的映射并清除移出区域的映射；回收通过心跳和 Rank 判断缓存是否仍有用；整理则让有限的环形列表继续容纳新 Patch。</p>
+<h3 id="5-2-可见表面分配与历史播种"><a href="#5-2-可见表面分配与历史播种" class="headerlink" title="5.2 可见表面分配与历史播种"></a>5.2 可见表面分配与历史播种</h3><p>URP 的 <code>PatchAllocation.compute</code> 每个低分辨率线程选取一个全分辨率像素，由深度重建世界位置，再结合几何法线求 Cell 索引。已有 Patch 会刷新位置、法线和心跳；新 Patch 会尝试从运动矢量重投影到上一帧低分辨率球谐缓冲，经过深度相关检查后，用历史光照播种。</p>
+<p>所以新分配的 Patch 并非必然从黑色起步。但历史无效、重投影失败或刚显露的区域仍然需要新采样，这也是高速运动时质量变化的来源。</p>
+<h3 id="5-3-光照估计、过滤与反弹分配"><a href="#5-3-光照估计、过滤与反弹分配" class="headerlink" title="5.3 光照估计、过滤与反弹分配"></a>5.3 光照估计、过滤与反弹分配</h3><p><code>RecordUpdate</code> 先执行 Estimation，再执行可选空间过滤和可选时间后过滤；开启 Bounce Patch Allocation 时，额外反弹 Patch 在过滤后才分配，避免本帧无意义地过滤刚建立的黑色缓存。</p>
+<p><code>Estimation.compute</code> 的估计也不只有一种射线：它分别处理环境与方向光反弹、多次反弹、点光源／聚光灯反弹，以及自发光三角形采样。点光相关路径包含 RIS（Resampled Importance Sampling，重采样重要性采样），自发光路径使用 MIS（Multiple Importance Sampling，多重重要性采样）组合不同采样方式。</p>
+<p>因此，Inspector 中的 Sample Count 不应直接读成“每个 Patch 总共只发这么多条射线”。估计分支、可见性查询、候选采样和新 Patch 的预热倍率，都会影响实际工作量。源码中只有未获得有效更新且 Rank 为 0 的 Patch 才进入对应的加倍预热路径。</p>
+<h3 id="5-4-四分之一宽高查询，再还原到全分辨率"><a href="#5-4-四分之一宽高查询，再还原到全分辨率" class="headerlink" title="5.4 四分之一宽高查询，再还原到全分辨率"></a>5.4 四分之一宽高查询，再还原到全分辨率</h3><p>本版 <code>k_UpscaleFactor = 4</code>。低分辨率宽高分别为 <code>ceil(width / 4)</code>、<code>ceil(height / 4)</code>；1920×1080 对应 480×270，即约 <strong>1&#x2F;16 的像素数</strong>。</p>
+<p>屏幕查询在这些位置重建世界坐标，并在切平面位置和法线方向附近扰动查询，以混合邻近 Patch。结果存成一张 L0 与三张压缩 L1 纹理，之后进行可配置的屏幕降噪。</p>
+<p>上采样不是简单拉伸 RGB 图：<code>ScreenResolveUpsampling.compute</code> 会结合几何法线相似度、表面平面距离与双线性权重混合球谐，再使用全分辨率着色法线求值，写入最终间接光纹理。深度与法线边界有助于保留几何轮廓，但不能弥补上游错误的缓存关联。</p>
+<h2 id="6-多次反弹为什么可以逐步传播"><a href="#6-多次反弹为什么可以逐步传播" class="headerlink" title="6. 多次反弹为什么可以逐步传播"></a>6. 多次反弹为什么可以逐步传播</h2><p>下面是帮助理解的迭代模型，不对应具体的 Unity 更新顺序：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">本轮表面出射光 = 自发光 + 直接光反射 + 其他表面上一轮出射光带来的反射<br></code></pre></td></tr></table></figure>
+
+<p>把直接光和自发光合并记成 D，把表面之间的反射传输记成算子 T，可以写为：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs text">L(k+1) = D + T[L(k)]<br><br>初始：L(0) = D<br>第一轮：L(1) = D + T[D]<br>第二轮：L(2) = D + T[D] + T²[D]<br></code></pre></td></tr></table></figure>
+
+<p>每一轮都在已有结果上增加更长的光传播路径。实际系统还会受到采样、过滤、更新调度和缓存有效性的影响，不能理解为“一帧严格增加一次反弹”。</p>
+<p>以开门为例，室外光先改变门内一片地面的光照，再通过缓存复用影响更深处的墙面。复用减少了每次从头计算所有反弹的工作，也意味着变化要经过更新过程才能完整传播。</p>
+<p>这解释了两个现象：稳定的多次反弹可以用有限的每帧预算逐渐形成；关灯后，旧光照也可能需要一段时间才能退去。</p>
+<p>源码中的实现还要更精确一些：<code>PathTracing.hlsl</code> 的 <code>OutgoingDirectionalBounceAndMultiBounceRadiance</code> 在命中处查询 Patch，把该处缓存辐照度加入光照，再乘命中材质的 <code>albedo / π</code>，估计反弹回来的辐亮度。</p>
+<p>但它读取的是主缓冲 <code>Patches.Irradiances[0]</code>，而 Estimation 也向同一缓冲写入。这里没有为多次反弹建立严格的“上一帧只读、当前帧只写”双缓冲契约，不能保证每次查询都只看到上一帧结果。前面的迭代式用于解释光照反馈，不代表线程更新顺序。可选空间过滤和时间后过滤使用另外两份缓冲，不能把它们误当成多次反弹所读取的独立上一帧快照。</p>
+<h2 id="7-时间累积、空间滤波与画面稳定性"><a href="#7-时间累积、空间滤波与画面稳定性" class="headerlink" title="7. 时间累积、空间滤波与画面稳定性"></a>7. 时间累积、空间滤波与画面稳定性</h2><h3 id="7-1-时间累积：用响应速度换噪声"><a href="#7-1-时间累积：用响应速度换噪声" class="headerlink" title="7.1 时间累积：用响应速度换噪声"></a>7.1 时间累积：用响应速度换噪声</h3><p>少量随机射线的单帧结果会波动。一个常见的时间平滑模型是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">缓存(t) = (1 - α) × 缓存(t-1) + α × 当前估计(t)<br></code></pre></td></tr></table></figure>
+
+<p>这是示意公式，α 不等同于 Unity Inspector 中的参数值。</p>
+<p>α 小，历史占比高，画面更稳定，却需要更久才能追上新光照；α 大，变化响应快，但随机采样更容易显露。若 α 为 0.1，突变后经过 10 次更新仍约有 0.9¹⁰，即 35% 的旧历史权重。实际 SCGI 的收敛不能由这个例子直接预测，但取舍方向相同。</p>
+<p>具体实现存在两层缓存域时间处理。第一层在 <code>Estimation.compute</code> 中完成：<code>ProcessAndStoreRadianceSample</code> 维护短期均值、方差和更新次数，<code>FilterTemporallyVarianceGuided</code> 根据短期均值与长期估计之间的偏移，自适应调整历史权重。稳定阶段的长期历史权重常量为 0.995；当短期估计发生显著漂移时，权重向短期值靠拢，以加快反应。更新次数尚未达到内部上限时，则使用采样计数权重。</p>
+<p>第二层是可选的 <code>TemporalFiltering.compute</code> 后过滤，历史权重为 <code>lerp(0.9, 0.95, TemporalSmoothing)</code>，首次初始化不混历史。因此把 Temporal Smoothing 设为 0，并不意味着所有时间历史都被关闭：估计阶段仍有自适应累积，后过滤若开启也仍有 0.9 的历史权重。</p>
+<h3 id="7-2-空间滤波：用细节换平滑"><a href="#7-2-空间滤波：用细节换平滑" class="headerlink" title="7.2 空间滤波：用细节换平滑"></a>7.2 空间滤波：用细节换平滑</h3><p>空间滤波借用邻近 Patch 的结果降低噪声。在光照平缓的大平面上，这种共享很有效；靠近薄墙、墙角和狭窄开口时，两块空间相近的表面可能属于完全不同的光照环境，过度混合就会造成模糊或漏光。</p>
+<p>因此，漏光需要分别检查几何厚度、Patch 尺寸和过滤强度。盲目扩大滤波范围可能让噪声减少，同时把错误光照扩散得更远。</p>
+<h3 id="7-3-新显露区域：缺的可能是采样，也可能是槽位"><a href="#7-3-新显露区域：缺的可能是采样，也可能是槽位" class="headerlink" title="7.3 新显露区域：缺的可能是采样，也可能是槽位"></a>7.3 新显露区域：缺的可能是采样，也可能是槽位</h3><p>官方区分两类容易混淆的问题：新区域先噪后稳，可能是采样历史不足；完全变黑再恢复，则可能是 Patch 容量周转不及时。前者可以检查预热采样和提前分配，后者应检查缓存规模与回收速度。两类现象不应该都靠增加降噪解决。<a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/lighting/surface-cache-gi/troubleshoot">故障排查</a></p>
+<h2 id="8-级联精度和覆盖范围如何取舍"><a href="#8-级联精度和覆盖范围如何取舍" class="headerlink" title="8. 级联精度和覆盖范围如何取舍"></a>8. 级联精度和覆盖范围如何取舍</h2><p>假设要照亮角色附近的小房间和远处街道，如果全程使用同样细小的 Patch，就会把大量预算花在远处不显眼的细节上。</p>
+<p>级联为近处保留较细的表面表示，并让远处逐步变粗。理解它时可以借用级联阴影的精度分配思路，但两者存储的数据和算法不同。</p>
+<p>调参时先确定必须准确表现的近景范围，再考虑级联和远景近似。Distance Fallback 使用实时全局探针为覆盖范围外提供近似环境照明；它能降低远景成本，却不能保留每个远处房间独立的细致间接光。</p>
+<p>还需要注意：增加级联，相比对同样距离全程维持近景精度更节省；但它同时增加 Cell 表，活跃 Patch 分布和容量压力也会改变。不能把“级联更高效”理解成“级联数量越多越省”。<a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/lighting/surface-cache-gi/tune">覆盖范围调优</a></p>
+<p>源码中的最小格子尺寸为 <code>Size / (Resolution × 2^(CascadeCount-1))</code>，第 i 级的尺寸再乘 <code>2^i</code>。因此固定 Size 时增加级联会提高最近一级的精度；固定近景精度时，则可以用更多级联覆盖更远范围。这两个实验条件不能混用。</p>
+<h2 id="9-性能成本应该怎么拆"><a href="#9-性能成本应该怎么拆" class="headerlink" title="9. 性能成本应该怎么拆"></a>9. 性能成本应该怎么拆</h2><p>为了定位瓶颈，可以建立下面的工程模型。它描述成本来源，不是精确计时公式：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">GI 总成本 ≈ 场景追踪数据维护 + Patch 管理与采样<br>           + Patch 过滤 + 屏幕查询、还原与降噪<br></code></pre></td></tr></table></figure>
+
+<h3 id="9-1-射线数量与场景复杂度"><a href="#9-1-射线数量与场景复杂度" class="headerlink" title="9.1 射线数量与场景复杂度"></a>9.1 射线数量与场景复杂度</h3><p>追踪压力通常同时受参与更新的 Patch 数、每个 Patch 的采样数，以及单条射线的遍历与命中成本影响。动态几何还意味着追踪所依赖的场景表示需要跟随变化；具体维护成本应通过实际版本的 GPU 和 CPU 数据判断。</p>
+<p>小型室内场景和高密度城市，即使使用相同 Sample Count，也不应该期待相同耗时。</p>
+<h3 id="9-2-屏幕成本与分辨率"><a href="#9-2-屏幕成本与分辨率" class="headerlink" title="9.2 屏幕成本与分辨率"></a>9.2 屏幕成本与分辨率</h3><p>官方把主要成本分为场景追踪和屏幕过滤，前者更受场景复杂度影响，后者随分辨率变化。</p>
+<p>例如把宽高都降到原来的 75%，像素数量约变成 56.25%。这有助于减少像素相关工作，但不会把 GI 总成本也自动压到 56.25%，因为 Patch 与场景追踪仍然存在。<a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/lighting/surface-cache-gi/tune">性能调优说明</a></p>
+<h3 id="9-3-显存和平台后端"><a href="#9-3-显存和平台后端" class="headerlink" title="9.3 显存和平台后端"></a>9.3 显存和平台后端</h3><p>显存不能只看最终间接光纹理，还需要考虑 Patch 缓存、历史数据和追踪相关资源。官方特别提醒 SCGI 保留自身所需的网格与表面颜色数据副本，会占用可观显存。<a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/direct-and-indirect-lighting/lightmapping/surface-cache-gi-introduction">资源需求</a></p>
+<p>当前 6.7 文档明确：硬件光追路径仅支持 DirectX 12，其他图形 API 使用较慢的 Compute Shader 回退。源码的选择逻辑是先检查 Hardware 后端是否提供 <code>InlineRayTracing</code> 能力，再尝试 Compute 后端，并非在 Renderer Feature 里硬编码显卡型号。设备、引擎版本和 API 暴露的能力共同决定最终路径，因此“手机 GPU 硬件支持光追”并不能直接证明这里会使用相应硬件加速。</p>
+<p>Low 档也不只是采样更少：它仅计算一次反弹，并采用更强的时间平滑。跨质量档比较时，应该同时记录画面响应与功能变化。<a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/lighting/surface-cache-gi/volume-override-reference">质量与平台设置</a></p>
+<h2 id="10-接入项目时必须知道的边界"><a href="#10-接入项目时必须知道的边界" class="headerlink" title="10. 接入项目时必须知道的边界"></a>10. 接入项目时必须知道的边界</h2><h3 id="10-1-光照来源会切换"><a href="#10-1-光照来源会切换" class="headerlink" title="10.1 光照来源会切换"></a>10.1 光照来源会切换</h3><p>SCGI 开启后，不透明表面的间接光不再来自 Lightmap 或 APV（Adaptive Probe Volumes，自适应探针体积）。这会改变整个场景的光照基础，不能按“给现有烘焙结果补一点动态亮度”评估。</p>
+<p>透明材质不接收 SCGI，使用环境探针。Reflection Probe 可以与它同时使用，但不会捕获 SCGI 的贡献。玻璃、金属与墙面之间的光照一致性，需要单独检查。<a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/direct-and-indirect-lighting/lightmapping/surface-cache-gi-introduction">光照范围与限制</a></p>
+<h3 id="10-2-栅格化看到的场景不一定等于追踪看到的场景"><a href="#10-2-栅格化看到的场景不一定等于追踪看到的场景" class="headerlink" title="10.2 栅格化看到的场景不一定等于追踪看到的场景"></a>10.2 栅格化看到的场景不一定等于追踪看到的场景</h3><p>Alpha Clip 材质按完整三角形参与追踪，因此叶片卡片的透明区域也可能遮挡光。Skinned Mesh 可以接收间接光，但不会把光反弹给周围环境。</p>
+<p>标准 Lit 材质属性变化可以更新，但依赖 <code>_Time</code> 或全局变量的自定义材质、天空变化可能无法被检测。这些限制说明，接入 GI 需要核对材质表达能否被追踪系统正确理解，不能只检查最终 Shader 是否显示正常。<a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/direct-and-indirect-lighting/lightmapping/surface-cache-gi-introduction">材质与几何限制</a></p>
+<h3 id="10-3-工程设置与手写-Shader"><a href="#10-3-工程设置与手写-Shader" class="headerlink" title="10.3 工程设置与手写 Shader"></a>10.3 工程设置与手写 Shader</h3><p>配置步骤为：关闭 Static Batching；在 Graphics 的 Mesh Settings 中把 Default Mesh Buffer Target 设为 Raw；向 Universal Renderer 添加 Surface Cache Global Illumination Renderer Feature；再添加对应 Volume Override，并设置覆盖范围。Scene 视图应开启 Always Refresh，才能连续积累光照。<a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/lighting/surface-cache-gi/set-up">官方接入步骤</a></p>
+<p>这里的 Raw 设置让 Shader 能访问网格缓冲，不等同于要求逐个模型打开 CPU Read&#x2F;Write。关闭静态批处理的影响也应纳入整帧对照。</p>
+<p>手写 Shader 若沿用旧版 GI 初始化方式，可能正常编译，却没有接收到 SCGI。官方 6.7 接口要求相应光照 Pass 包含：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs hlsl">#pragma multi_compile_fragment _ _SCREEN_SPACE_IRRADIANCE<br></code></pre></td></tr></table></figure>
+
+<p>并通过 <code>GIParams</code> 向 <code>InitializeBakedGI</code> 传入屏幕像素坐标。下面是接入片段，需要放入已有正确输入与包含文件的 URP Shader 中，并非完整 Shader：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs hlsl">GIParams giParams = (GIParams)0;<br>giParams.positionWS = inputData.positionWS;<br>giParams.normalWS = inputData.normalWS;<br>giParams.viewDirWS = inputData.viewDirectionWS;<br>giParams.positionSS = input.positionCS.xy;<br>giParams.isSurfaceTypeTransparent = IsSurfaceTypeTransparent();<br><br>InitializeBakedGI(giParams, inputData.bakedGI, inputData.shadowMask);<br></code></pre></td></tr></table></figure>
+
+<p>这里片元阶段的 <code>input.positionCS</code> 来自 <code>SV_POSITION</code>，已经是像素坐标，不需要再除屏幕尺寸。如果还保留 Lightmap、APV 等分支，必须同时填写对应字段。Shader Graph 的 Lit target 已处理接收路径，完全自写光照的 Shader 则需要自行设计集成。<a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/lighting/surface-cache-gi/custom-shader">自定义 Shader 文档</a></p>
+<h2 id="11-怎样验证它是否适合自己的项目"><a href="#11-怎样验证它是否适合自己的项目" class="headerlink" title="11. 怎样验证它是否适合自己的项目"></a>11. 怎样验证它是否适合自己的项目</h2><h3 id="11-1-本地测试视频"><a href="#11-1-本地测试视频" class="headerlink" title="11.1 本地测试视频"></a>11.1 本地测试视频</h3><p>下面是我在本地录制的 Surface Cache GI 测试视频。<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1JSyWzAE2h">在哔哩哔哩观看</a></p>
+<iframe src="https://player.bilibili.com/player.html?bvid=BV1JSyWzAE2h&amp;autoplay=0" title="Unity Surface Cache GI 本地测试视频" style="display:block;width:100%;aspect-ratio:16/9;border:0" loading="lazy" allowfullscreen></iframe>
+
+<h3 id="11-2-项目验证方法"><a href="#11-2-项目验证方法" class="headerlink" title="11.2 项目验证方法"></a>11.2 项目验证方法</h3><p>下面是基于技术机制提出的测试建议，并非 Unity 官方性能保证。</p>
+<p>先做一个可控房间：白墙与红墙用于观察颜色反弹，可开关的门用于改变可见性，移动灯用于测试响应，薄墙用于暴露漏光，再加入裁切植被、透明物体和蒙皮角色检查边界。</p>
+<table>
+<thead>
+<tr>
+<th>测试</th>
+<th>观察重点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>镜头静止、等待稳定</td>
+<td>暗部层次、噪声、颜色反弹与细节</td>
+</tr>
+<tr>
+<td>快速转身或切镜头</td>
+<td>新区域的黑块、闪烁与恢复时间</td>
+</tr>
+<tr>
+<td>开关灯、开关门</td>
+<td>直接光变化后的间接光延迟</td>
+</tr>
+<tr>
+<td>移动和删除墙体</td>
+<td>遮挡更新与历史残留</td>
+</tr>
+<tr>
+<td>穿过狭窄空间</td>
+<td>薄墙、墙角和级联精度问题</td>
+</tr>
+<tr>
+<td>真机持续运行</td>
+<td>GPU 毫秒、显存、温度与持续帧率</td>
+</tr>
+</tbody></table>
+<p>测性能时固定镜头、分辨率、曝光、阴影和其他后处理，再比较 GI 开关。把 Intensity 设为 0 只能隐藏贡献，系统仍会计算；要停止缓存计算，可以通过 Volume 的 State 禁用，同时知道重新启用会重建历史。</p>
+<p><strong>但这份源码中，Volume 的 Disabled 不等于恢复原来的烘焙光照。</strong> <code>AddRenderPasses</code> 在可支持 SCGI 的设备上仍会提交 <code>SurfaceCacheZeroGIPass</code>，给 <code>irradianceTexture</code> 绑定黑色纹理；代码注释明确要求让 DrawObjects／GBuffer 留在屏幕 GI 路径，避免退回 Lightmap、APV 或 SH。若要比较“原有烘焙方案”和“SCGI 方案”，必须分别验证 Renderer Feature 配置与实际 GI 分支，不能只切换 State 后依据画面下结论。</p>
+<p>调优应先检查覆盖范围和 Patch 尺寸，然后定位追踪与屏幕过滤哪个更贵，再在采样和滤波之间寻找平衡。需要让运动画面达到可接受质量后，才能判断静止画面中节约的预算是否有意义。</p>
+<p>对于建造、破坏、程序化关卡，SCGI 能解决预计算难以覆盖的问题；对于几何和灯光基本不变的关卡，则应认真比较 Lightmap 或 APV 的运行时收益。移动端即使具备运行前提，也需要独立验证带宽、功耗和持续性能，桌面演示无法代替这些数据。</p>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>Surface Cache GI 把漫反射间接光计算组织为表面 Patch，通过射线获取光照、通过缓存复用传播反弹，再通过时间和空间过滤形成可显示的结果。它用有限的每帧工作，逐步逼近不断变化的场景光照。</p>
+<p>这种设计的价值与代价来自同一个地方：共享缓存减少重复计算，也限制了空间细节；历史累积稳定画面，也延缓变化；围绕摄像机分配精度提高利用率，也让新区域需要重新收敛。</p>
+<p>评估它时，最有说服力的证据是动态过程中光照是否可信，以及达到这一质量所需的整帧成本。只有把画质、响应速度、显存和目标设备放在一起比较，才能判断免烘焙带来的工作流收益是否值得。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><p>源码基线：Unity <code>6000.7.0b9 (2e2e237e2443)</code>；Universal <code>17.7.0 / 8fe6d4978527</code>；Core RP <code>17.7.0 / 201d15e007d0</code>。下表行号对应本文检查的本地快照，后续包版本可能变化。路径相对前文定义的包根目录。</p>
+<table>
+<thead>
+<tr>
+<th>核对内容</th>
+<th>源码位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>后端选择、黑色 GI 路径、低分辨率倍率</td>
+<td><code>URP/Runtime/RendererFeatures/SurfaceCacheGIRendererFeature/SurfaceCacheGIRendererFeature.cs</code>：105、110、313、451 行附近</td>
+</tr>
+<tr>
+<td>可见表面分配、运动矢量重投影播种</td>
+<td>同目录 <code>PatchAllocation.compute</code>：96、165 行附近</td>
+</tr>
+<tr>
+<td>球谐查询、双边上采样与着色法线</td>
+<td>同目录 <code>ScreenResolveLookup.compute</code>：79 行；<code>ScreenResolveUpsampling.compute</code>：126 行附近</td>
+</tr>
+<tr>
+<td>Patch 缓冲、Cell 表规模、准备与更新顺序</td>
+<td><code>Core/Runtime/Lighting/SurfaceCache/SurfaceCache.cs</code>：90、136、562、631 行附近</td>
+</tr>
+<tr>
+<td>方向分桶、几何和统计结构</td>
+<td>同目录 <code>PatchUtil.hlsl</code>：43、48、216、226 行附近</td>
+</tr>
+<tr>
+<td>RGB L1 球谐及余弦卷积</td>
+<td>同目录 <code>Common.hlsl</code>：49、114 行附近</td>
+</tr>
+<tr>
+<td>方差引导时间累积与各类采样入口</td>
+<td>同目录 <code>Estimation.compute</code>：78、101、469 行附近</td>
+</tr>
+<tr>
+<td>命中位置多次反弹读取与材质反射</td>
+<td>同目录 <code>PathTracing.hlsl</code>：452 行附近</td>
+</tr>
+<tr>
+<td>时间后过滤</td>
+<td>同目录 <code>TemporalFiltering.compute</code>：19 行附近</td>
+</tr>
+<tr>
+<td>质量档具体参数</td>
+<td><code>URP/Runtime/Overrides/SurfaceCacheGIVolumeOverride.cs</code>：217 行附近</td>
+</tr>
+</tbody></table>
+<p>官方说明：</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/direct-and-indirect-lighting/lightmapping/surface-cache-gi-introduction">Unity：Real-time global illumination with Surface Cache</a></li>
+<li><a target="_blank" rel="noopener" href="https://discussions.unity.com/t/surface-cache-gi-preview/1720494">Unity 开发团队：Surface Cache GI Preview</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/lighting/surface-cache-gi/set-up">Unity：Set up Surface Cache Global Illumination</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/lighting/surface-cache-gi/volume-override-reference">Unity：Volume Override reference</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/lighting/surface-cache-gi/tune">Unity：Tune quality and performance</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/lighting/surface-cache-gi/troubleshoot">Unity：Troubleshooting Surface Cache Global Illumination</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.unity.com/en-us/engine/6000.7/manual/lighting-overview/lighting/surface-cache-gi/custom-shader">Unity：Add Surface Cache lighting to a custom shader</a></li>
+</ul>
+
+    </div>
+
+    <footer class="post__footer">
+      
+        
+<section class="comments" aria-labelledby="commentsTitle">
+  <div class="comments__header">
+    <p class="comments__eyebrow">DISCUSSION</p>
+    <h2 class="comments__title" id="commentsTitle">评论与交流</h2>
+    <p class="comments__description">使用 GitHub 账号参与讨论；首次评论时会自动创建对应话题。</p>
+  </div>
+  <div class="giscus"></div>
+  <script src="https://giscus.app/client.js"
+          data-repo="AHappyFun/AHappyFun.github.io"
+          data-repo-id="R_kgDOJAassQ"
+          data-category="Announcements"
+          data-category-id="DIC_kwDOJAassc4DCUGK"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="preferred_color_scheme"
+          data-lang="zh-CN"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+  </script>
+</section>
+
+      
+
+      <div class="post__nav">
+        
+          <a href="/2026/11/19/Mind-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%8B%E5%8F%8B%E5%9C%88%E9%87%8C%E7%9A%84%E4%B8%8D%E6%98%AF%E4%BD%A0%E2%80%94%E2%80%94%E5%8D%B0%E8%B1%A1%E7%AE%A1%E7%90%86/" class="post__nav-link post__nav-prev">
+            <span class="post__nav-label">← 上一篇</span>
+            <span class="post__nav-title">Mind-为什么朋友圈里的不是你——印象管理</span>
+          </a>
+        
+        
+          <a href="/2026/11/18/Art-%E6%8A%BD%E8%B1%A1%E4%B8%8E%E7%AE%80%E5%8C%96/" class="post__nav-link post__nav-next">
+            <span class="post__nav-label">下一篇 →</span>
+            <span class="post__nav-title">Art-抽象与简化——决定形体要保留什么</span>
+          </a>
+        
+      </div>
+    </footer>
+  </div>
+</article>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__social">
+      
+        <a href="https://github.com/ahappyfun" target="_blank" rel="noopener" class="footer__social-link">GitHub</a>
+      
+    </div>
+    <div class="footer__copy">
+      &copy; 2020 - 2026 <a href="/">锅巴</a>.
+      Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a>.
+      Theme <a href="#">Magazine</a>.
+      
+    </div>
+  </div>
+</footer>
+
+  <script src="/js/main.js?v=20260909-category-state"></script>
+<script src="/js/search.js"></script>
+
+  <script src="https://cn.vercount.one/js" defer></script>
+
+
+
+</body>
+</html>
